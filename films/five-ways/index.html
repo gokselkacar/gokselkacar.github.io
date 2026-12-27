@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One scene, five ways to code it | A film made with code</title>
+<meta name="description" content="The same ten seconds, coded with Manim, HyperFrames, Remotion, Three.js and Blender. A 46-second film and what each tool made easy or hard.">
+<meta name="theme-color" content="#071826">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="canonical" href="https://gokselkacar.github.io/films/five-ways/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Goksel Kacaroglu">
+<meta property="og:title" content="One scene, five ways to code it">
+<meta property="og:description" content="Watch the same three cartons fall five ways and see which ones feel heavy.">
+<meta property="og:url" content="https://gokselkacar.github.io/films/five-ways/">
+<meta property="og:image" content="https://gokselkacar.github.io/films/five-ways/media/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The same three broken cartons in five looks, made with Manim, HyperFrames, Remotion, Three.js and Blender.">
+<style>
+:root{--navy:#071826;--navy2:#10283a;--cream:#f3e2bd;--paper:#fbf4e6;--ink:#152230;--soft:#51606b;--red:#c8301b;--line:#15223030;
+--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;--hand:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1.0625rem/1.55 var(--body);overflow-wrap:break-word}
+h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 32px}
+.top{background:var(--navy);color:var(--cream);padding-bottom:72px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}
+.bar a{min-height:44px;display:inline-flex;align-items:center}
+h1{max-width:11em;text-wrap:balance;font:800 clamp(2.75rem,7.4vw,5.75rem)/.98 var(--head);letter-spacing:-.045em;margin-top:min(5vh,44px)}
+.lead{font-size:clamp(1.1875rem,2.2vw,1.5rem);line-height:1.35;max-width:32em;margin:18px 0 32px}
+video{background:#000;aspect-ratio:16/9;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:20px;font-size:1rem;color:#d9cba9}
+.meta p{max-width:36em}
+.meta a{color:var(--cream);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+details{margin-top:14px;color:#d9cba9;max-width:46em}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--cream)}
+summary::before{content:"+";font-size:1.4em;line-height:1;width:.7em}
+details[open] summary::before{content:"\2212"}
+details p+p{margin-top:12px}
+h2{font:800 clamp(2rem,4.6vw,3.25rem)/1.05 var(--head);letter-spacing:-.03em;text-wrap:balance}
+.made{padding:80px 0 0}
+.part{margin-top:64px}
+.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:start;margin-bottom:28px}
+h3{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em;text-wrap:balance}
+figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.looks b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.looks img+img{margin-top:12px}
+.looks img,.strip img{border-radius:3px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strip b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.brief{background:#fff;border-left:6px solid var(--red);padding:28px 32px}
+.brief p{font:italic 400 clamp(1.25rem,2.4vw,1.625rem)/1.4 var(--hand)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:32px;border-top:2px solid var(--ink);padding-top:20px}
+.who dt{font:700 1.1875rem/1.2 var(--head);margin-bottom:8px}
+.end{background:var(--navy);color:var(--cream);margin-top:104px;padding:80px 0 88px}
+.end p{font:700 clamp(1.5rem,3.4vw,2.375rem)/1.25 var(--head);letter-spacing:-.02em;max-width:26em;margin-top:18px}
+.end h2{font-size:1.125rem;letter-spacing:0;color:#d9cba9}
+.end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
+@media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.strip,.who{grid-template-columns:1fr}.who{gap:22px}
+.looks{grid-template-columns:1fr;gap:24px}.looks div>span{display:grid;grid-template-columns:1fr 1fr;gap:8px}.looks img+img{margin-top:0}.made{padding-top:72px}.part{margin-top:52px}.brief{padding:22px 20px}.top .film{margin:0 -20px}video{border-radius:0}}
+.task{padding:80px 0 0}.task p{font-size:clamp(1.1875rem,2vw,1.4375rem);line-height:1.45;max-width:36em;margin-top:18px}
+.tool{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;margin-top:72px}
+.tool h2{margin-bottom:10px}.say{font:700 1.25rem/1.3 var(--head);margin-bottom:14px}.use{font-weight:700;margin-top:14px}
+.num{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}.num dt{font-size:1rem;color:var(--soft)}.num dd{font:700 1.25rem/1.3 var(--head)}
+.notes{padding-top:40px}.notes .txt{margin:56px 0 0}
+@media(max-width:760px){.tool{grid-template-columns:1fr;margin-top:56px}.tool video{margin:0 -20px;width:calc(100% + 40px)}.task{padding-top:56px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><a href="../twelve/">The film Twelve</a></div>
+<h1>One scene, five ways to code it</h1>
+<p class="lead">Watch the same three cartons fall five ways and see which ones feel heavy.</p>
+<div class="film"><video controls playsinline preload="none" poster="media/poster.webp" aria-label="One scene, five ways to code it, a 46-second film with sound">
+<source src="media/five-ways-480.mp4" type="video/mp4" media="(max-width:760px)"><source src="media/five-ways-1080.mp4" type="video/mp4"></video></div>
+<div class="meta"><p>46 seconds, with sound. Each card's scene comes from the tool it names. Python added the words and the changes between cards, plus the arrow and the last pull in Three.js.</p></div>
+<details><summary>Read a description of the film</summary>
+<p>The film has music and sound effects, but no voice. Five strips show the same fall. In each, the last of four columns tips over and three cartons break. The film then runs through all five looks. The broken cartons disappear. A red pencil crosses out 12 and writes 9.</p>
+<p>Each tool gets a card. Manim measures the lean in degrees. HyperFrames changes the weight and width of the letters. In Remotion, two numbers in a list change and the stack builds itself again. In Three.js, a pointer pulls the stack over. In Blender, a lamp moves over torn cardboard. Pencil lines show the render times on one scale, from five seconds to 22 minutes. At the end the five strips return, with nine cartons still standing in each. The last words are "Same story. Pick the tool that fits."</p></details>
+</div></header>
+<main>
+<section class="task"><div class="wrap"><h2>The same ten seconds</h2><p>We used five free tools to code the same ten seconds from the story of my film <a href="../twelve/">Twelve</a>. One drawing set the layout and the timing for all of them. Play the scenes below and compare.</p>
+<article class="tool"><video controls muted playsinline preload="none" poster="media/manim.webp" aria-label="Even pen lines draw three broken cartons beside nine that still stand."><source src="media/manim.mp4" type="video/mp4"></video>
+<div><h2>Manim</h2><p class="say">Explains. Every line is placed by number.</p><p>We could put each line exactly where we wanted it. Turning one shape into another came easily too. A hand-drawn look was harder, because Manim's lines keep the same width from start to finish.</p><p class="use">Use it for explaining a number or an idea.</p><dl class="num"><div><dt>Render time</dt><dd>About 2 minutes</dd></div><div><dt>Lines of code</dt><dd>571</dd></div></dl></div></article>
+<article class="tool"><video controls muted playsinline preload="none" poster="media/hyperframes.webp" aria-label="The scene as a printed poster in dark blue and brown. Three cartons are crushed beside the other nine."><source src="media/hyperframes.mp4" type="video/mp4"></video>
+<div><h2>HyperFrames</h2><p class="say">Designs. Type and posters in motion.</p><p>We could try a print effect and see the result in seconds. Giving the cartons weight took more work. We wrote every fall by hand as a curve.</p><p class="use">Use it for titles or posters you need to change quickly.</p><dl class="num"><div><dt>Render time</dt><dd>About 5 seconds</dd></div><div><dt>Lines of code</dt><dd>440</dd></div></dl></div></article>
+<article class="tool"><video controls muted playsinline preload="none" poster="media/remotion.webp" aria-label="The scene in cut paper. Three paper cartons are torn beside the other nine."><source src="media/remotion.mp4" type="video/mp4"></video>
+<div><h2>Remotion</h2><p class="say">Builds from data. One component draws every carton.</p><p>We only had to describe a carton once. Twelve sets of data gave us twelve cartons. Making them feel heavy was harder, because Remotion has no physics to work out a fall.</p><p class="use">Use it for making many versions from a list.</p><dl class="num"><div><dt>Render time</dt><dd>About 30 seconds</dd></div><div><dt>Lines of code</dt><dd>672</dd></div></dl></div></article>
+<article class="tool"><video controls muted playsinline preload="none" poster="media/threejs.webp" aria-label="The scene in window light. Three crushed cartons lie beside the standing columns."><source src="media/threejs.mp4" type="video/mp4"></video>
+<div><h2>Three.js</h2><p class="say">Runs live. The same scene plays in a browser.</p><p>Light and shadow came easily, and the scene ran live at 60 frames a second on my Mac. We worked out the fall and the crushed cardboard point by point.</p><p class="use">Use it for something people can touch in a browser.</p><dl class="num"><div><dt>Render time</dt><dd>About 40 seconds</dd></div><div><dt>Lines of code</dt><dd>1,145</dd></div></dl></div></article>
+<article class="tool"><video controls muted playsinline preload="none" poster="media/blender.webp" aria-label="The scene like a photo. Light catches the torn edges of three crushed cartons."><source src="media/blender.mp4" type="video/mp4"></video>
+<div><h2>Blender</h2><p class="say">Looks real. Light, weight, damage.</p><p>It was easy to show the thickness of the cardboard along a tear. Matching the drawing took more work, and so did the fall. Each change took a long time to see.</p><p class="use">Use it for scenes that need to feel real.</p><dl class="num"><div><dt>Render time</dt><dd>About 22 minutes</dd></div><div><dt>Lines of code</dt><dd>1,488, of which 606 are new</dd></div></dl></div></article>
+</div></section>
+<section class="notes"><div class="wrap">
+<article class="txt"><h3>What the numbers do not say</h3><p>We timed 300 frames on one Mac while other renders ran, so the times are rough. Each version has a different level of detail, and Blender reused code from Twelve. For the lines of code we counted only the scene files, without blank lines and comment lines.</p></article>
+<article class="txt"><h3>What we changed</h3><div><p>Our first cards only said what each tool is good for. An AI viewer asked for proof. Now you can watch Manim measure the lean.</p><p style="margin-top:14px">In one version, a program of our own had drawn the Remotion card and a plain browser the HyperFrames card. The light on the Blender card was added afterwards. A film that compares tools should be made with them, so we made all three again.</p><p style="margin-top:14px">We also took the lines of code out of the film. Side by side, they looked like a fair race.</p></div></article>
+<article class="txt"><h3>Who did what</h3><p>I had the idea and set the standard. One AI model directed the film: it wrote the story and the briefs and checked the work. Other AI models wrote the scene code. An AI tool made the sound. Six AI viewers who knew nothing about the project told us what was unclear. We used no picture or video generator.</p></article>
+</div></section>
+</main>
+<footer class="end"><div class="wrap"><h2>What I learned</h2><p>All five tools could tell this story. None of them gave us a believable fall for free. In every version, somebody had to work out how a heavy box falls.</p></div></footer>
+</body>
+</html>

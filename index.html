@@ -279,8 +279,14 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .film .uses { grid-area: u; margin-top: 8px; font-size: .9375rem; color: #cfc3a4; }
 .film .links { grid-area: l; align-self: start; margin-top: 10px; }
 .film a { color: #f3e2bd; }
+.film.light { grid-template: "t v" 1fr "w v" auto "f v" auto "u v" auto "l v" 1fr / minmax(0, 1fr) minmax(0, 1.72fr); margin-top: 28px; padding: 0 0 0 40px; background: var(--plate); color: var(--ink); }
+.film.light h3 { font-size: 1.75rem; }
+.film.light .to { stroke: var(--green); }
+.film.light .what, .film.light .uses { color: var(--soft); }
+.film.light a { color: var(--green); }
+.film.light .screen span { background: #fffefae6; }
 @media (max-width: 30em) { .top nav { order: 3; width: 100%; margin-left: 0; } }
-@media (max-width: 60em) { .film { display: flex; flex-direction: column; padding: 0 0 20px; } .film > :not(.screen) { margin-left: 22px; margin-right: 22px; } .film .screen { order: -1; } .film h3 { margin-top: 20px; align-self: stretch; } }
+@media (max-width: 60em) { .film, .film.light { display: flex; flex-direction: column; padding: 0 0 20px; } .film > :not(.screen) { margin-left: 22px; margin-right: 22px; } .film .screen { order: -1; } .film h3 { margin-top: 20px; align-self: stretch; } }
 .five { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 32px; margin-top: 60px; padding: 16px 0; border: solid var(--line); border-width: 1px 0; }
 .five h2 { font-size: 1.375rem; letter-spacing: -.012em; }
 .five .go { font-weight: 500; }
@@ -760,6 +766,14 @@ footer { margin-top: 26px; }
   <p class="found">The order, the delivery note and the invoice all say 12 cartons. The invoice is still $151.01 too high. Can you spot what ten automatic checks missed?</p>
   <p class="uses">Made with Blender, Python and AI, including the sound.</p>
   <div class="links"><a class="go" href="films/twelve/">Watch the film</a><a class="code" href="how-i-work/invoice-check/">See the test</a></div>
+</article>
+<article class="film light item" aria-labelledby="five-ways">
+  <h3 id="five-ways">One scene, five ways to code it<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h3>
+  <div class="screen"><video muted playsinline preload="none" poster="films/five-ways/media/fall.webp" src="films/five-ways/media/fall.mp4" data-once aria-hidden="true" tabindex="-1"></video><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>0:46</span></div>
+  <p class="what">A 46-second film comparing five free tools</p>
+  <p class="found">I had the same 10-second scene of falling cartons coded five ways. See what each tool made easy, what was hard and how long each scene took to render.</p>
+  <p class="uses">Made with Manim, HyperFrames, Remotion, Three.js, Blender and AI</p>
+  <div class="links"><a class="go" href="films/five-ways/">Watch the film</a></div>
 </article>
 </section>
 
