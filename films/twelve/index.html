@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twelve | A one-minute film made with code</title>
+<meta name="description" content="A 66-second film about an invoice that ten automatic checks passed. Every picture is made with code.">
+<meta name="theme-color" content="#071826">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="canonical" href="https://gokselkacar.github.io/films/twelve/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Goksel Kacaroglu">
+<meta property="og:title" content="Twelve, a one-minute film made with code">
+<meta property="og:description" content="Can you spot the $151.01 mistake that ten automatic checks missed?">
+<meta property="og:url" content="https://gokselkacar.github.io/films/twelve/">
+<meta property="og:image" content="https://gokselkacar.github.io/films/twelve/media/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A delivery note says 12 cartons. Under it, in pencil: 3 cartons crushed. Sent back with the driver.">
+<style>
+:root{--navy:#071826;--navy2:#10283a;--cream:#f3e2bd;--paper:#fbf4e6;--ink:#152230;--soft:#51606b;--red:#c8301b;--line:#15223030;
+--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;--hand:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1.0625rem/1.55 var(--body);overflow-wrap:break-word}
+h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 32px}
+.top{background:var(--navy);color:var(--cream);padding-bottom:72px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}
+.bar a{min-height:44px;display:inline-flex;align-items:center}
+h1{font:800 clamp(3.25rem,10vw,7.5rem)/.95 var(--head);letter-spacing:-.045em;margin-top:min(5vh,44px)}
+.lead{font-size:clamp(1.1875rem,2.2vw,1.5rem);line-height:1.35;max-width:32em;margin:18px 0 32px}
+video{background:#000;aspect-ratio:16/9;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:20px;font-size:1rem;color:#d9cba9}
+.meta p{max-width:36em}
+.meta a{color:var(--cream);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+details{margin-top:14px;color:#d9cba9;max-width:46em}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--cream)}
+summary::before{content:"+";font-size:1.4em;line-height:1;width:.7em}
+details[open] summary::before{content:"\2212"}
+details p+p{margin-top:12px}
+h2{font:800 clamp(2rem,4.6vw,3.25rem)/1.05 var(--head);letter-spacing:-.03em;text-wrap:balance}
+.made{padding:80px 0 0}
+.part{margin-top:64px}
+.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:start;margin-bottom:28px}
+h3{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em;text-wrap:balance}
+figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.looks b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.looks img+img{margin-top:12px}
+.looks img,.strip img{border-radius:3px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strip b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.brief{background:#fff;border-left:6px solid var(--red);padding:28px 32px}
+.brief p{font:italic 400 clamp(1.25rem,2.4vw,1.625rem)/1.4 var(--hand)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:32px;border-top:2px solid var(--ink);padding-top:20px}
+.who dt{font:700 1.1875rem/1.2 var(--head);margin-bottom:8px}
+.end{background:var(--navy);color:var(--cream);margin-top:104px;padding:80px 0 88px}
+.end p{font:700 clamp(1.5rem,3.4vw,2.375rem)/1.25 var(--head);letter-spacing:-.02em;max-width:26em;margin-top:18px}
+.end h2{font-size:1.125rem;letter-spacing:0;color:#d9cba9}
+.end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
+@media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.strip,.who{grid-template-columns:1fr}.who{gap:22px}
+.looks{grid-template-columns:1fr;gap:24px}.looks div>span{display:grid;grid-template-columns:1fr 1fr;gap:8px}.looks img+img{margin-top:0}.made{padding-top:72px}.part{margin-top:52px}.brief{padding:22px 20px}.top .film{margin:0 -20px}video{border-radius:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><a href="https://gokselkacar.github.io/how-i-work/invoice-check/">The project behind the film</a></div>
+<h1>Twelve</h1>
+<p class="lead">Can you spot the $151.01 mistake that ten automatic checks missed?</p>
+<div class="film"><video controls playsinline preload="none" poster="media/poster.webp" aria-label="Twelve, a 66-second film with sound">
+<source src="media/twelve-480.mp4" type="video/mp4" media="(max-width:760px)"><source src="media/twelve-1080.mp4" type="video/mp4"></video></div>
+<div class="meta"><p>66 seconds, with sound. Code draws every picture. An AI sound tool made the music and the sound effects.</p><a href="https://gokselkacar.github.io/how-i-work/invoice-check/">See the test: Does this invoice match?</a></div>
+<details><summary>Read a description of the film</summary>
+<p>The film has music and sound effects, but no voice. It begins like a print in two inks. An order, a delivery note and an invoice land on a desk. Each says 12 cartons. "Every number matched." The lamp goes out. "The bill was still wrong."</p>
+<p>A truck unloads 12 cartons in the rain. The last column tips over and three cartons break. A pencil writes on the delivery note: "3 cartons crushed. Sent back with the driver." The truck takes them away.</p>
+<p>A brass machine makes ten checks. It looks only at the printed 12s, with the pencil note right below them, and stamps "Checks passed". A large brass sign says "Eight AI models. Same papers." The camera goes into the pencilled 3 and the world becomes real: nine cartons and three empty places. The pencil shows what the bill should say: 9 cartons, $453.03. A paper strip lights seven of its eight holes, one for each model that caught the mistake. On a board in the bakery stands: "That was one invoice. See how eight AI models did on all 30."</p></details>
+</div></header>
+<main>
+<section class="made"><div class="wrap"><h2>How I made it</h2>
+<article class="part"><div class="txt"><h3>Two ways to read the paper</h3><p>The story uses one case from my test with 30 fictional invoices for a fictional bakery. I compared three looks for the same two moments and couldn't choose between the realistic one and the print in two inks. So the story changed to use both. Ink is what the system reads. When the camera enters the pencil line, we see what happened.</p></div>
+<figure><div class="looks">
+<div><b>Realistic</b><span><img src="media/look1.webp" width="800" height="450" loading="lazy" alt="Realistic look: a stack of cartons falls beside a truck in the rain."><img src="media/note1.webp" width="800" height="450" loading="lazy" alt="Realistic look: the delivery note with the pencil note."></span></div>
+<div><b>Handmade</b><span><img src="media/look2.webp" width="800" height="450" loading="lazy" alt="Handmade look: the same fall, like a small model made of card and string."><img src="media/note2.webp" width="800" height="450" loading="lazy" alt="Handmade look: the same delivery note on green board."></span></div>
+<div><b>Two inks</b><span><img src="media/look3.webp" width="800" height="450" loading="lazy" alt="Two-ink look: the same fall as a print in dark blue and cream, with red."><img src="media/note3.webp" width="800" height="450" loading="lazy" alt="Two-ink look: the same delivery note as a print."></span></div>
+</div><figcaption>The same two moments in each look.</figcaption></figure></article>
+<article class="part"><div class="txt"><h3>A rough film in grey</h3><p>The whole story first ran in grey blocks, with the timing and the sound already in. Light and texture came later. If a scene doesn't work as plain blocks, better pictures won't save it.</p></div>
+<figure><div class="looks">
+<div><b>The unloading</b><span><img src="media/rough1.webp" width="960" height="540" loading="lazy" alt="Rough film: grey blocks in four columns, the last one leaning."><img src="media/now1.webp" width="960" height="540" loading="lazy" alt="The film now: cartons in the rain behind a truck, the last column leaning."></span></div>
+<div><b>The checks</b><span><img src="media/rough2.webp" width="960" height="540" loading="lazy" alt="Rough film: papers on a grey belt under small lamps."><img src="media/now2.webp" width="960" height="540" loading="lazy" alt="The film now: brass frames show three 12s, with the pencil note right below them."></span></div>
+<div><b>The empty places</b><span><img src="media/rough3.webp" width="960" height="540" loading="lazy" alt="Rough film: nine grey blocks and three outlines."><img src="media/now3.webp" width="960" height="540" loading="lazy" alt="The film now: nine cartons and three empty places in warm light."></span></div>
+</div><figcaption>Three moments in the rough film, and the same moments now.</figcaption></figure></article>
+<article class="part"><div class="txt"><h3>The cartons looked fake</h3><p>The first crushed cartons felt a bit fake to me. The cardboard wrinkled like foil. Every carton had the same damage and was still a perfect cube. Now the card folds in large, flat pieces and each carton breaks in its own way. One is torn open, so you can see the flat takeaway boxes inside.</p></div>
+<figure><div class="strip"><div><b>Before</b><img src="media/boxes-before.webp" width="1280" height="720" loading="lazy" alt="Three cube-shaped cartons with small, soft wrinkles at one corner."></div><div><b>After</b><img src="media/boxes-after.webp" width="1280" height="720" loading="lazy" alt="One carton is dented, one is folded in half and one is torn open."></div></div><figcaption>The first crushed cartons and the ones in the film now.</figcaption></figure></article>
+<article class="part"><div class="txt"><h3>Fresh eyes caught the wrong date</h3><p>In the first full version, the order and the invoice carried the date and number of the delivery note. Everyone who worked on the film had missed it. A new AI viewer caught it. Ten times, a viewer that knew nothing about the project watched the film or looked at pictures from it, told the story back and named what was wrong.</p></div>
+<figure><div class="strip"><div><b>Before</b><img src="media/date-before.webp" width="867" height="194" loading="lazy" alt="The invoice says November 24, 2026, and DN-07170, the number of the delivery note."></div><div><b>After</b><img src="media/date-after.webp" width="867" height="194" loading="lazy" alt="The invoice says November 25, 2026, and S1-62786, its own number."></div></div><figcaption>The top of the invoice, before and after the fix.</figcaption></figure></article>
+<article class="part"><div class="txt"><h3>Who did what</h3><p>I used AI for most of the work and no video or picture generator. Every picture comes from code that runs in Blender, a free 3D program.</p></div>
+<dl class="who"><div><dt>Me</dt><dd>I started the project and set the standard. I chose the look and one of three pieces of music, and I sent back what felt wrong.</dd></div><div><dt>One AI model, as director</dt><dd>It wrote the story and the briefs, checked the facts and reviewed the pictures.</dd></div><div><dt>Other AI models</dt><dd>They wrote the scene code, made the sound and watched the film with fresh eyes.</dd></div></dl>
+<figure><blockquote class="brief"><p>The most important irony is large. While the lamp for "Not more than delivered." lights, the handwriting fills at least a third of the picture's width, and stays readable on a phone.</p></blockquote><figcaption>One of the briefs, shortened.</figcaption></figure></article>
+</div></section>
+</main>
+<footer class="end"><div class="wrap"><h2>What I learned</h2><p>The film is about a wrong number that all the papers agreed on. My own film had a wrong date on two papers, right in the first two seconds. Only a viewer who didn't know the story saw it.</p>
+<a href="https://gokselkacar.github.io/how-i-work/invoice-check/">See the test: Does this invoice match?</a></div></footer>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Goksel Kacaroglu, AI Solution Developer</title>
 <meta name="description" content="I build AI workflows and test where they fail. Try each project yourself. All the data is fictional.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
@@ -265,6 +265,22 @@ thead th { font-size: .9375rem; color: var(--soft); }
   .second-row .itm-art > .itm-cap:nth-of-type(2) { text-anchor: end; transform: translateX(95px); }
 }
 
+.films { margin-top: 72px; scroll-margin-top: 24px; }
+.films > h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
+.film { display: grid; grid-template: "v t" 1fr "v w" auto "v f" auto "v u" auto "v l" 1fr / minmax(0, 1.72fr) minmax(0, 1fr); column-gap: 48px; margin-top: 20px; padding: 0 44px 0 0; background: #071826; color: #f3e2bd; border-radius: 4px; overflow: hidden; }
+.film .screen { grid-area: v; position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #071826; }
+.film .screen span { position: absolute; left: 18px; bottom: 16px; display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; border-radius: 99px; background: #071826d9; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.film .screen svg { width: 15px; height: 15px; fill: currentColor; }
+.film h3 { grid-area: t; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 2.125rem; line-height: 1.12; letter-spacing: -.024em; }
+.film .to { stroke: #f3e2bd; }
+.film .what { grid-area: w; margin-top: 8px; color: #cfc3a4; }
+.film .found { grid-area: f; margin-top: 12px; text-wrap: pretty; }
+.film .uses { grid-area: u; margin-top: 8px; font-size: .9375rem; color: #cfc3a4; }
+.film .links { grid-area: l; align-self: start; margin-top: 10px; }
+.film a { color: #f3e2bd; }
+@media (max-width: 30em) { .top nav { order: 3; width: 100%; margin-left: 0; } }
+@media (max-width: 60em) { .film { display: flex; flex-direction: column; padding: 0 0 20px; } .film > :not(.screen) { margin-left: 22px; margin-right: 22px; } .film .screen { order: -1; } .film h3 { margin-top: 20px; align-self: stretch; } }
 .five { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 32px; margin-top: 60px; padding: 16px 0; border: solid var(--line); border-width: 1px 0; }
 .five h2 { font-size: 1.375rem; letter-spacing: -.012em; }
 .five .go { font-weight: 500; }
@@ -516,7 +532,7 @@ footer { margin-top: 26px; }
 <header class="top">
   <span class="name">Goksel Kacaroglu</span>
   <span class="role">AI Solution Developer</span>
-  <nav aria-label="Profiles"><a href="https://github.com/gokselkacar">GitHub</a><a href="https://www.linkedin.com/in/gokselkacaroglu/">LinkedIn</a></nav>
+  <nav aria-label="Films and profiles"><a href="#films">Films</a><a href="https://github.com/gokselkacar">GitHub</a><a href="https://www.linkedin.com/in/gokselkacaroglu/">LinkedIn</a></nav>
 </header>
 <main>
 <div class="hello">
@@ -725,13 +741,26 @@ footer { margin-top: 26px; }
   <p class="what">Where did AI and ten fixed checks disagree?</p>
   <p>I tried both on 30 fictional bakery invoices. Seven of eight AI models caught all three errors the checks missed. The clues were in the notes. Three of the seven missed a tax error the checks caught.</p>
   <p class="uses">Built with SQL and Python</p>
-  <div class="links"><a class="go" href="how-i-work/invoice-check/">Open the invoices</a><a class="code" href="https://github.com/gokselkacar/invoice-check" aria-label="Code for Does this invoice match on GitHub">Code</a></div>
+  <div class="links"><a class="go" href="how-i-work/invoice-check/">Open the invoices</a><a class="code" href="films/twelve/">Film</a><a class="code" href="https://github.com/gokselkacar/invoice-check" aria-label="Code for Does this invoice match on GitHub">Code</a></div>
 </section>
 </div>
 
 <section class="five item" aria-labelledby="five">
   <h2 id="five"><a class="go" href="how-i-work/comparison/">Compare five tasks</a></h2>
   <p>See where the models disagreed on guide checks, past decisions, product listings, returns and the tone of customer messages. One model ran locally and two ran on a provider's computers.</p>
+</section>
+
+<!-- Films. The short clip plays once, without sound. Add the next film as another article. -->
+<section class="films" id="films" aria-labelledby="films-title">
+  <h2 id="films-title">Films</h2>
+<article class="film item" aria-labelledby="twelve">
+  <h3 id="twelve">Twelve<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h3>
+  <div class="screen"><video muted playsinline preload="none" poster="films/twelve/media/dive.webp" src="films/twelve/media/dive.mp4" data-once aria-hidden="true" tabindex="-1"></video><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>1:06</span></div>
+  <p class="what">A one-minute film made with code</p>
+  <p class="found">The order, the delivery note and the invoice all say 12 cartons. The invoice is still $151.01 too high. Can you spot what ten automatic checks missed?</p>
+  <p class="uses">Made with Blender, Python and AI, including the sound.</p>
+  <div class="links"><a class="go" href="films/twelve/">Watch the film</a><a class="code" href="how-i-work/invoice-check/">See the test</a></div>
+</article>
 </section>
 
 <section class="flow" aria-labelledby="workflow">
@@ -788,6 +817,16 @@ if (matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
     if (s.isIntersecting) { s.target.classList.add("play"); watch.unobserve(s.target); }
   }), { threshold: .55 });
   document.querySelectorAll(".plate, .demos li").forEach((e) => watch.observe(e));
+}
+// The clip of a film plays once when it comes into view, and again on hover. Never with reduced motion.
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+  const roll = new IntersectionObserver((seen) => seen.forEach((s) => {
+    if (s.isIntersecting) { s.target.play().catch(() => {}); roll.unobserve(s.target); }
+  }), { threshold: .6 });
+  document.querySelectorAll("video[data-once]").forEach((v) => {
+    roll.observe(v);
+    v.closest(".film").addEventListener("mouseenter", () => { if (v.ended) v.play().catch(() => {}); });
+  });
 }
 </script>
 </body>
