@@ -292,10 +292,45 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .film a { color: #f3e2bd; }
 @media (max-width: 30em) { .top nav { order: 3; width: 100%; margin-left: 0; } }
 @media (max-width: 60em) { .film { display: flex; flex-direction: column; padding: 0 0 20px; } .film > :not(.screen) { margin-left: 22px; margin-right: 22px; } .film .screen { order: -1; } .film h3 { margin-top: 20px; align-self: stretch; } }
-.five { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 32px; margin-top: 60px; padding: 16px 0; border: solid var(--line); border-width: 1px 0; }
-.five h2 { font-size: 1.375rem; letter-spacing: -.012em; }
-.five .go { font-weight: 500; }
-.five p { color: var(--soft); }
+/* Five tasks, three models. Every red dot is one miss. */
+.five { display: grid; grid-template: "t p" 1fr "w p" auto "f p" auto "l p" 1fr / minmax(0, 4fr) minmax(0, 8fr); column-gap: 56px; margin-top: 72px; }
+.five h2 { grid-area: t; align-self: end; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.five .what { grid-area: w; margin-top: 10px; color: var(--soft); }
+.five .found { grid-area: f; margin-top: 12px; text-wrap: pretty; }
+.five .links { grid-area: l; align-self: start; margin-top: 10px; }
+.five .board { grid-area: p; padding: 22px 32px 20px; }
+.five th, .five td { width: 22%; padding: 11px 0; vertical-align: middle; line-height: 1.3; }
+.five th:first-child { width: 34%; padding-right: 16px; }
+.five thead th { padding: 0 0 12px; border-top: 0; vertical-align: bottom; }
+.five thead b { display: block; font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.five td b { font-weight: 600; }
+.miss { display: flex; align-items: center; gap: 4px; height: 14px; margin-top: 3px; }
+.miss i { width: 10px; height: 10px; border-radius: 50%; background: var(--rust); }
+.miss svg { width: 15px; height: 15px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.five .key { font-size: .9375rem; line-height: 1.4; color: var(--soft); }
+.five table + .key { padding-top: 12px; border-top: 1px solid var(--line); }
+.key .miss { display: inline-flex; height: auto; margin: 0 4px 0 0; }
+.five sup { font-size: .7em; line-height: 0; margin-left: 2px; }
+.five .key sup { margin-left: 0; }
+@container page (max-width: 60em) {
+  .five { display: flex; flex-direction: column; }
+  .five h2 { align-self: start; }
+  .five .board { order: 1; margin-top: 16px; }
+}
+@container page (max-width: 20em) { .five .board { padding-inline: 14px; } .five thead th, .five thead b { font-size: .8125rem !important; } }
+/* Phones: the task on its own line, the three scores under it */
+@container page (max-width: 36em) {
+  .five .board { padding: 6px 18px 16px; }
+  .five table, .five thead, .five tbody { display: block; }
+  .five tr { display: grid; grid-template: "a a a" auto "b c d" auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 1rem; }
+  .five thead tr { grid-template-rows: auto; grid-template-areas: "b c d"; border-top: 0; }
+  .five th, .five td, .five th:first-child { width: auto; padding: 0; border: 0; white-space: normal; }
+  .five thead th { font-size: .875rem; vertical-align: top; }
+  .five thead b { font-size: 1rem; }
+  .five tr { column-gap: 8px; }
+  .five thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .five tbody th { grid-area: a; }
+}
 
 .flow { margin-top: 72px; }
 .flow h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
@@ -435,7 +470,7 @@ footer { margin-top: 26px; }
   .tools { margin-top: 48px; }
   .tools dl div { grid-template-columns: minmax(0, 1fr); }
   .shelf .links { align-self: start; }
-  .five { margin-top: 44px; }
+  .five { margin-top: 48px; } .five h2 { font-size: 1.5rem; }
   .flow { margin-top: 48px; }
   .demos a { padding: 20px 16px 16px; }
 }
@@ -757,8 +792,25 @@ footer { margin-top: 26px; }
 </div>
 
 <section class="five item" aria-labelledby="five">
-  <h2 id="five"><a class="go" href="how-i-work/comparison/">Compare five tasks</a></h2>
-  <p>See where the models disagreed on guide checks, past decisions, product listings, returns and the tone of customer messages. One model ran locally and two ran on a provider's computers.</p>
+  <h2 id="five">Can the AI on my Mac keep up?</h2>
+  <p class="what">Three AI models did the same five tasks.</p>
+  <p class="found">The one on my Mac tied for best on four. It fell behind when the rule depended on the date.</p>
+  <div class="links"><a class="go" href="how-i-work/comparison/">Compare five tasks</a></div>
+  <div class="plate board">
+    <table role="table" aria-label="Correct answers in five tasks">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Task</th><th role="columnheader" scope="col"><b>Qwen4</b> On my Mac</th><th role="columnheader" scope="col"><b>DeepSeek</b> Company servers</th><th role="columnheader" scope="col"><b>GLM</b> Company servers</th></tr></thead>
+      <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Check a how-to guide<sup>1</sup></th><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Find the rule for a date</th><td role="cell"><b>36/40</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>39/40</b><span class="miss" aria-hidden="true"><i></i></span></td><td role="cell"><b>39/40</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Catch a wrong product fact<sup>2</sup></th><td role="cell"><b>20/20</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>16/20</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>20/20</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Sort customer messages</th><td role="cell"><b>33/34</b><span class="miss" aria-hidden="true"><i></i></span></td><td role="cell"><b>29/34</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>33/34</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Judge risk, not tone</th><td role="cell"><b>64/64</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>64/64</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>63/64</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
+      </tbody>
+    </table>
+    <p class="key"><span class="miss" aria-hidden="true"><i></i></span> One red dot is one miss.</p>
+    <p class="key"><sup>1</sup> With help from software checks.</p>
+    <p class="key"><sup>2</sup> All four product pairs DeepSeek missed were disputed.</p>
+  </div>
 </section>
 
 <!-- Films. The short clip plays once, without sound. Add the next film as another article. -->
