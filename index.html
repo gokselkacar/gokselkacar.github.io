@@ -269,6 +269,11 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .films > h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
 .film { display: grid; grid-template: "v t" 1fr "v w" auto "v f" auto "v u" auto "v l" 1fr / minmax(0, 1.72fr) minmax(0, 1fr); column-gap: 48px; margin-top: 20px; padding: 0 44px 0 0; background: #071826; color: #f3e2bd; border-radius: 4px; overflow: hidden; }
 .film + .film { margin-top: 28px; }
+/* Each film card takes a dark colour from its own film. The default is dark blue. */
+.film[aria-labelledby="twelve"] { background: #2a1a12; }
+.film[aria-labelledby="above-water"] { background: #062c36; }
+.film[aria-labelledby="five-ways"] { background: #1b2a35; }
+.film[aria-labelledby="up-one-dollar"] { background: #0c2419; }
 .film .screen { grid-area: v; position: relative; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #071826; }
 .film .screen span { position: absolute; left: 18px; bottom: 16px; display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; border-radius: 99px; background: #071826d9; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -280,14 +285,8 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .film .uses { grid-area: u; margin-top: 8px; font-size: .9375rem; color: #cfc3a4; }
 .film .links { grid-area: l; align-self: start; margin-top: 10px; }
 .film a { color: #f3e2bd; }
-.film.light { grid-template: "t v" 1fr "w v" auto "f v" auto "u v" auto "l v" 1fr / minmax(0, 1fr) minmax(0, 1.72fr); margin-top: 28px; padding: 0 0 0 40px; background: var(--plate); color: var(--ink); }
-.film.light h3 { font-size: 1.75rem; }
-.film.light .to { stroke: var(--green); }
-.film.light .what, .film.light .uses { color: var(--soft); }
-.film.light a { color: var(--green); }
-.film.light .screen span { background: #fffefae6; }
 @media (max-width: 30em) { .top nav { order: 3; width: 100%; margin-left: 0; } }
-@media (max-width: 60em) { .film, .film.light { display: flex; flex-direction: column; padding: 0 0 20px; } .film > :not(.screen) { margin-left: 22px; margin-right: 22px; } .film .screen { order: -1; } .film h3 { margin-top: 20px; align-self: stretch; } }
+@media (max-width: 60em) { .film { display: flex; flex-direction: column; padding: 0 0 20px; } .film > :not(.screen) { margin-left: 22px; margin-right: 22px; } .film .screen { order: -1; } .film h3 { margin-top: 20px; align-self: stretch; } }
 .five { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 32px; margin-top: 60px; padding: 16px 0; border: solid var(--line); border-width: 1px 0; }
 .five h2 { font-size: 1.375rem; letter-spacing: -.012em; }
 .five .go { font-weight: 500; }
@@ -776,7 +775,7 @@ footer { margin-top: 26px; }
   <p class="uses">Made with JavaScript, Python and AI, including the sound.</p>
   <div class="links"><a class="go" href="films/above-water/">Watch the film</a><a class="code" href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">See the project</a></div>
 </article>
-<article class="film light item" aria-labelledby="five-ways">
+<article class="film item" aria-labelledby="five-ways">
   <h3 id="five-ways">One scene, five ways to code it<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h3>
   <div class="screen"><video muted playsinline preload="none" poster="films/five-ways/media/fall.webp" src="films/five-ways/media/fall.mp4" data-once aria-hidden="true" tabindex="-1"></video><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>0:46</span></div>
   <p class="what">A 46-second film comparing five free tools</p>
