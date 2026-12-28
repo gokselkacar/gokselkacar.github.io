@@ -134,9 +134,7 @@ del, ins { text-decoration: none; }
 .top nav { margin-left: auto; display: flex; gap: 26px; }
 .top nav a { font-size: 1rem; padding: 5px 0; }
 
-.hello { padding: 44px 0 38px; }
 h1 { font-size: clamp(2.25rem, 5.05cqi, 4rem); line-height: 1.05; letter-spacing: -.036em; }
-.hello p { margin-top: 16px; font-size: 1.25rem; color: var(--soft); }
 
 /* Every project is one area that opens the project. */
 .item { position: relative; }
@@ -150,7 +148,7 @@ h1 { font-size: clamp(2.25rem, 5.05cqi, 4rem); line-height: 1.05; letter-spacing
 .plate { background: var(--plate); border-radius: 4px; }
 
 .lead { display: grid; grid-template: "t p" 1fr "w p" auto "f p" auto "l p" 1fr / minmax(0, 4fr) minmax(0, 8fr); column-gap: 72px; }
-.lead h2 { grid-area: t; align-self: end; font-size: 2.125rem; line-height: 1.12; letter-spacing: -.024em; }
+.lead h2 { grid-area: t; align-self: end; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
 .lead > p { font-size: 1.1875rem; line-height: 1.45; text-wrap: pretty; }
 .lead .what { grid-area: w; margin-top: 14px; color: var(--soft); }
 .lead .found { grid-area: f; margin-top: 12px; }
@@ -269,9 +267,6 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .films > h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
 .film { display: grid; grid-template: "v t" 1fr "v w" auto "v f" auto "v u" auto "v l" 1fr / minmax(0, 1.72fr) minmax(0, 1fr); column-gap: 48px; margin-top: 20px; padding: 0 44px 0 0; background: #071826; color: #f3e2bd; border-radius: 4px; overflow: hidden; }
 .say { margin-top: 8px; color: var(--soft); text-wrap: pretty; }
-.whyai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); gap: 10px 48px; }
-.flow.whyai > p { margin-top: 4px; color: inherit; text-wrap: pretty; }
-@media (max-width: 60em) { .whyai { grid-template-columns: 1fr; } }
 .film + .film { margin-top: 28px; }
 /* Each film card takes a dark colour from its own film. The default is dark blue. */
 .film[aria-labelledby="two-wishes"] { background: #35100e; }
@@ -283,7 +278,7 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #071826; }
 .film .screen span { position: absolute; left: 18px; bottom: 16px; display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; border-radius: 99px; background: #071826d9; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .film .screen svg { width: 15px; height: 15px; fill: currentColor; }
-.film h3 { grid-area: t; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 2.125rem; line-height: 1.12; letter-spacing: -.024em; }
+.film h3 { grid-area: t; align-self: end; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; }
 .film .to { stroke: #f3e2bd; }
 .film .what { grid-area: w; margin-top: 8px; color: #cfc3a4; }
 .film .found { grid-area: f; margin-top: 12px; text-wrap: pretty; }
@@ -354,11 +349,146 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .demos strong { font: 500 1.25rem/1.25 var(--serif); letter-spacing: -.012em; color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-wrap: balance; }
 .demos a > span { margin-top: 7px; font-size: 1rem; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
 .tools { margin-top: 72px; }
+/* The opening: the headline and the team in one dark scene, as wide as the window. */
+.top, .stage { background: #0d3026; box-shadow: 0 0 0 100vmax #0d3026; clip-path: inset(0 -100vmax); color: #fbf9f0; }
+.top { align-items: center; padding-bottom: 6px; margin-bottom: -1px; }
+.who { display: flex; align-items: center; gap: 14px; } .who img { flex: none; width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 2px #0d3026, 0 0 0 3.500px #4f957b; } .who .name { margin-right: 12px; }
+.top .role { color: #b7cdbf; } .top a { color: #fbf9f0; }
+.stage { --glow: #8fe0b8; padding: 56px 0 64px; }
+.top :focus-visible, .stage :focus-visible { outline-color: #ffd58a; }
+.stage h1 { font-size: clamp(2.5rem, 5.5cqi, 4.5rem); }
+.lede { margin-top: 26px; font-size: 1.25rem; line-height: 1.45; color: #c6d8cc; text-wrap: pretty; }
+.lede b { font-weight: 600; color: #fbf9f0; }
+.team { position: relative; margin-top: 56px; }
+.team ul { display: grid; grid: repeat(3, 136px) / auto-flow minmax(0, 1fr); gap: 16px 340px; }
+.team li { display: grid; min-width: 0; }
+.team li a { display: grid; grid-template-columns: 124px minmax(0, 1fr); overflow: hidden; border: 1px solid #2f6250; border-radius: 6px; background: #164438; color: #fbf9f0; text-decoration: none; }
+.team .shot { display: grid; place-items: center; min-height: 0; overflow: hidden; background: #fbf6e6; }
+.team .shot svg { width: 90px; height: 90px; overflow: visible; } .team .shot svg text { font: 600 15px var(--sans); }
+.team .told, .team .told strong, .team .learnt span { color: #fbf9f0; }
+.team .told { align-self: center; padding: 8px 16px; font-size: .9375rem; line-height: 1.38; }
+.team strong { display: block; font: 500 1.3125rem/1.2 var(--serif); letter-spacing: -.012em; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #6fa38c; text-underline-offset: 5px; }
+.team .did { display: block; margin-top: 6px; color: #b7cdbf; }
+.team .learnt { display: block; margin-top: 2px; text-wrap: pretty; } .team .learnt b { font-weight: 600; color: var(--glow); }
+.team .wires { position: absolute; left: 50%; top: 0; width: 340px; height: 440px; margin-left: -170px; }
+.wire { stroke: #3d7a64; stroke-width: 1.6; }
+.team .me { position: absolute; left: 50%; top: 220px; width: 192px; height: 192px; margin: -96px 0 0 -96px; display: grid; align-content: center; justify-items: center; border-radius: 50%; background: #fbf9f0; color: #0f4a38; box-shadow: 0 0 0 9px #0d3026, 0 0 0 10.500px #4f957b, 0 0 70px 18px #8fe0b82e; text-align: center; }
+/* Six marks around my name, one for each agent. A mark lights when that agent's work comes back to me. */
+.me .dial { position: absolute; inset: 0; width: 100%; height: 100%; } .arc { stroke: #c9d9c8; stroke-width: 5; transition: stroke .25s, stroke-width .25s; }
+.me .one { width: 50px; height: 46px; margin-top: -22px; }
+.me p { margin-top: 8px; font: 500 1rem/1.3 var(--serif); } .me p span { display: block; }
+.me .one, .me p { transition: opacity .2s; }
+.me .hub { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; padding: 0 20px; font-size: .9375rem; line-height: 1.3; opacity: 0; transform: scale(.92); transition: opacity .2s, transform .25s; }
+.me .hub span { text-align: center; }
+.me .hub b { font: 500 1.75rem/1.1 var(--serif); letter-spacing: -.02em; color: var(--rust); margin-bottom: 4px; }
+.team .me { transition: box-shadow .3s; } .wire { transition: stroke .2s, stroke-width .2s; }
+.stage .with { margin-top: 0; font-size: 1rem; color: #b7cdbf; }
+.stage + .part { margin-top: 64px; padding-top: 0; border-top: 0; }
+@container page (max-width: 66em) {
+  .team .wires, .me .hub { display: none; }
+  .team .me { position: relative; left: auto; top: auto; width: auto; height: auto; margin: 0 0 32px; padding: 12px 20px; grid: auto / auto 1fr; justify-items: start; align-items: center; column-gap: 16px; border-radius: 6px; box-shadow: 0 0 50px 6px #8fe0b826; text-align: left; }
+  .me p { margin: 0; font-size: 1.25rem; letter-spacing: -.01em; }
+  .me .dial { position: static; width: 76px; height: 76px; } .me .one { position: absolute; left: 42px; top: 50%; width: 32px; height: 30px; margin-top: -16px; } .arc { stroke-width: 8; }
+  .team ul { position: relative; grid: auto / 1fr 1fr; gap: 16px 32px; }
+  .team ul::before { content: ""; position: absolute; left: 50%; top: -32px; bottom: 68px; border-left: 2px solid #4f957b; margin-left: -1px; }
+  .team li { position: relative; min-height: 136px; }
+  .team li::before { content: ""; position: absolute; top: 50%; width: 16px; border-top: 2px solid #4f957b; left: 100%; } .team li:nth-child(even)::before { left: -16px; }
+  .team li a { grid-template-columns: 100px minmax(0, 1fr); } .team .shot svg { width: 76px; height: 76px; }
+}
+@container page (max-width: 46em) {
+  .team li a { grid-template: 104px 1fr / minmax(0, 1fr); } .team .told { align-self: start; padding: 12px 12px 14px; }
+  .team .did, .team .learnt span { display: none; } .team .learnt { margin-top: 7px; } .team strong { font-size: 1.1875rem; }
+  .team ul { gap: 14px 24px; } .team li::before { width: 12px; } .team li:nth-child(even)::before { left: -12px; }
+}
+@container page (max-width: 38em) { .stage { padding: 26px 0 30px; } .stage h1 { font-size: clamp(2rem, 10.6cqi, 2.625rem); } .lede { margin-top: 14px; font-size: 1.0625rem; } .team { margin-top: 24px; } .stage + .part { margin-top: 44px; padding-top: 0; } }
+/* The light itself is drawn by the script at the end of the page. */
+.stage { position: relative; } .stage > canvas { position: absolute; top: 0; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
+.stage > :not(canvas) { position: relative; }
+.live .wires { display: none; } .live .team ul::before, .live .team li::before { display: none; }
+/* The green swells over the edge with an arrow, so nobody thinks the page ends here. */
+.stage + .part { position: relative; }
+.down { position: absolute; z-index: 1; left: 50%; top: -64px; width: 56px; height: 56px; margin: -28px 0 0 -28px; display: grid; place-items: center; border-radius: 50%; background: #0d3026; color: #8fe0b8; transition: color .2s, background-color .2s; } .down:hover { background: #164438; color: #fbf9f0; }
+.down svg { width: 24px; height: 24px; margin-top: 12px; }
+@container page (max-width: 38em) { .down { top: -56px; } }
+@media (prefers-reduced-motion: no-preference) { .down svg { animation: nudge 2.800s 2s ease-in-out 4; } }
+@keyframes nudge { 0%, 55%, 100% { transform: none; } 25% { transform: translateY(6px); } }
+.team li { perspective: 900px; }
+.team li a { position: relative; transition: border-color .2s, background-color .2s, transform .18s ease-out, box-shadow .25s; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.team li a::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), #b8ffdd3d, transparent 70%); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 44px; }
+/* Shorter laptop windows keep the cards in view. */
+@media (max-height: 840px) { .stage { padding: 34px 0 52px; } .lede { margin-top: 20px; } .team { margin-top: 42px; } .foot { margin-top: 36px; } }
+/* Small and quiet, with a full-size area to tap. */
+.pause { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -8px -10px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: #b7cdbf; cursor: pointer; } .pause[hidden] { display: none; }
+.pause svg { width: 28px; height: 28px; } .pause:hover { color: #fbf9f0; } .pause .go-on, .paused .pause .hold { display: none; } .paused .pause .go-on { display: inline; }
+.paused * { animation-play-state: paused !important; }
+@container page (max-width: 46em) { .foot { flex-wrap: wrap; } .foot .pause { margin-left: -8px; } }
+@container page (max-width: 38em) { .stage { padding: 34px 0 44px; } .lede { margin-top: 18px; } .team { margin-top: 36px; } .foot { margin-top: 32px; gap: 20px; } }
+@media (hover: hover) { .team li a:hover { border-color: #8fe0b8; background: #1b5143; box-shadow: 0 18px 40px -18px #000a, 0 0 36px -6px #8fe0b866; } .team li a:hover::after { opacity: 1; } }
+/* Point at a card, or reach it with the keyboard: its line lights up and the middle shows what turned up. */
+@container page (min-width: 66.01em) {
+  .team:has(.is-service a:is(:hover, :focus-visible)) .hub.is-service { opacity: 1; transform: none; }
+  .team:has(.is-service a:is(:hover, :focus-visible)) .wire.is-service { stroke: var(--glow); stroke-width: 2.6; }
+  .team:has(.is-data a:is(:hover, :focus-visible)) .hub.is-data { opacity: 1; transform: none; }
+  .team:has(.is-data a:is(:hover, :focus-visible)) .wire.is-data { stroke: var(--glow); stroke-width: 2.6; }
+  .team:has(.is-finance a:is(:hover, :focus-visible)) .hub.is-finance { opacity: 1; transform: none; }
+  .team:has(.is-finance a:is(:hover, :focus-visible)) .wire.is-finance { stroke: var(--glow); stroke-width: 2.6; }
+  .team:has(.is-film a:is(:hover, :focus-visible)) .hub.is-film { opacity: 1; transform: none; }
+  .team:has(.is-film a:is(:hover, :focus-visible)) .wire.is-film { stroke: var(--glow); stroke-width: 2.6; }
+  .team:has(.is-security a:is(:hover, :focus-visible)) .hub.is-security { opacity: 1; transform: none; }
+  .team:has(.is-security a:is(:hover, :focus-visible)) .wire.is-security { stroke: var(--glow); stroke-width: 2.6; }
+  .team:has(.is-knowledge a:is(:hover, :focus-visible)) .hub.is-knowledge { opacity: 1; transform: none; }
+  .team:has(.is-knowledge a:is(:hover, :focus-visible)) .wire.is-knowledge { stroke: var(--glow); stroke-width: 2.6; }
+  .team:has(li a:is(:hover, :focus-visible)) .me > :is(.one, p) { opacity: 0; }
+  .team:has(.is-service a:is(:hover, :focus-visible)) .arc.is-service, .team:has(.is-finance a:is(:hover, :focus-visible)) .arc.is-finance, .team:has(.is-security a:is(:hover, :focus-visible)) .arc.is-security, .team:has(.is-data a:is(:hover, :focus-visible)) .arc.is-data, .team:has(.is-film a:is(:hover, :focus-visible)) .arc.is-film, .team:has(.is-knowledge a:is(:hover, :focus-visible)) .arc.is-knowledge { stroke: #14694c; stroke-width: 9; }
+  .team:has(li a:is(:hover, :focus-visible)) .me { box-shadow: 0 0 0 9px #0d3026, 0 0 0 11px #8fe0b8, 0 0 90px 26px #8fe0b84d; }
+}
+.team li a:active { background: #21604f; }
+/* Each drawing acts out its lesson. On a touch screen it plays once, when it scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .team .is-service:is(.play, :hover, :focus-within) .mv1 { animation: tm-angry .5s ease-in-out both; }
+  .team .is-service:is(.play, :hover, :focus-within) .mv2 { animation: tm-pop .5s .35s cubic-bezier(.2,.9,.3,1.4) both; }
+  .team .is-finance:is(.play, :hover, :focus-within) .mv2 { animation: tm-sweep .4s ease-out both; }
+  .team .is-finance:is(.play, :hover, :focus-within) .mv1 { animation: tm-coin .75s cubic-bezier(.3,.7,.3,1) both; }
+  .team .is-security:is(.play, :hover, :focus-within) .mv1 { animation: tm-angry .45s ease-in-out both; }
+  .team .is-security:is(.play, :hover, :focus-within) .mv2 { animation: tm-pop .45s .2s cubic-bezier(.2,.9,.3,1.4) both; }
+  .team .is-security:is(.play, :hover, :focus-within) .tick { animation: tm-tick .35s .6s ease-out both; }
+  .team .is-data:is(.play, :hover, :focus-within) .mv1 { animation: tm-grow .9s cubic-bezier(.3,.8,.3,1) both; }
+  .team .is-film:is(.play, :hover, :focus-within) .mv1 { animation: tm-clap .6s cubic-bezier(.5,0,.3,1) both; }
+  .team .is-knowledge:is(.play, :hover, :focus-within) .mv2 { animation: tm-sweep .35s ease-out both; }
+  .team .is-knowledge:is(.play, :hover, :focus-within) .mv1 { animation: tm-look .9s ease-in-out both; }
+  .team .is-knowledge:is(.play, :hover, :focus-within) .tick { animation: tm-tick .35s .75s ease-out both; }
+  .team svg g { transform-box: fill-box; transform-origin: 50% 100%; } .team svg g g { transform-box: view-box; transform-origin: 0 0; }
+  .team .is-film .mv1 { transform-box: view-box; transform-origin: 8px 21px; } .team :is(.is-finance, .is-knowledge) .mv2 { transform-origin: 0 50%; }
+  @keyframes tm-angry { 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+  @keyframes tm-pop { from { transform: scale(.5); opacity: 0; } }
+  @keyframes tm-tick { from { stroke-dashoffset: 1; } }
+  @keyframes tm-sweep { from { transform: scaleX(0); } }
+  @keyframes tm-coin { 0% { transform: translateY(-34px) rotate(-120deg); opacity: 0; } 60% { transform: translateY(0) rotate(0); opacity: 1; } 78% { transform: translateY(-5px); } }
+  @keyframes tm-grow { 0%, 15% { transform: scaleY(.35); } 40%, 50% { transform: scaleY(.68); } 80% { transform: scaleY(1.05); } }
+  @keyframes tm-clap { 0%, 100% { transform: none; } 45% { transform: rotate(12deg); } 60% { transform: rotate(6deg); } 70% { transform: rotate(12deg); } }
+  @keyframes tm-look { 0% { transform: translate(-16px, -24px); } 45% { transform: translate(3px, -20px); } }
+}
+.team .tick { stroke-dasharray: 1; }
+/* The page has five parts. Each one starts with the same kind of heading. */
+.part { margin-top: 88px; padding-top: 48px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+.part > h2, .films > h2, .flow > h2, .tools > h2 { font-size: 3rem !important; line-height: 1.08; letter-spacing: -.028em; }
+.part > p { margin-top: 10px; font-size: 1.1875rem; color: var(--soft); }
+.films, .flow, .tools { margin-top: 88px !important; padding-top: 48px; border-top: 1px solid var(--line); }
+.part + .lead { margin-top: 48px; }
+@container page (max-width: 38em) { .part > h2, .films > h2, .flow > h2, .tools > h2 { font-size: 2.25rem !important; } .part > p { font-size: 1.0625rem; } .part + .lead { margin-top: 36px; } .part, .films, .flow, .tools { margin-top: 56px !important; padding-top: 36px; } }
+
 .tools h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
-.tools dl { margin: 20px 0 0; border-bottom: 1px solid var(--line); }
-.tools dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2px 40px; padding: 13px 0; border-top: 1px solid var(--line); }
+.tools dl { margin: 10px 0 0; border-bottom: 1px solid var(--line); }
+.tools dl div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 2px 40px; padding: 13px 0; border-top: 1px solid var(--line); }
 .tools dt { font-weight: 600; }
-.tools dd { margin: 0; color: var(--soft); }
+/* The whole row opens the project. */
+.tools dl div { position: relative; } .tools dt a { text-decoration-color: var(--line); } .tools dt a::after { content: ""; position: absolute; inset: 0; }
+.tools dl div:has(a:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; } .tools dt a:focus-visible { outline: 0; }
+@media (hover: hover) { .tools dl div:hover { background: #f1efdd; box-shadow: -14px 0 #f1efdd, 14px 0 #f1efdd; } .tools dl div:hover a { text-decoration-color: currentColor; } }
+.tools dl div:first-child { border-top: 0; }
+.five p { text-wrap: balance; }
+.tools dd { margin: 0; color: var(--soft); text-wrap: balance; }
 footer { margin-top: 26px; }
 
 @container page (max-width: 72em) {
@@ -376,9 +506,8 @@ footer { margin-top: 26px; }
   .second .plate { padding: 24px; }
 }
 @container page (max-width: 60em) {
-  .hello { padding: 48px 0 44px; }
   .lead { column-gap: 32px; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
-  .lead h2 { font-size: 1.875rem; }
+  .lead h2 { font-size: 1.625rem; }
   .lead > p { font-size: 1.0625rem; }
   .proof { gap: 34px; padding: 24px 28px; }
   .proof .sheet { padding: 16px 18px 20px; }
@@ -433,14 +562,12 @@ footer { margin-top: 26px; }
 }
 @container page (max-width: 38em) {
   .top, main, footer { font-size: 1rem; }
-  .top { padding-top: 14px; gap: 0 12px; }
+  .top { padding-top: 14px; gap: 6px 12px; } .who { gap: 12px; } .who span { display: block; }
   .name { font-size: 1.25rem; }
   .role { order: 1; width: 100%; font-size: 1rem; }
   .top nav { gap: 16px; }
   .top nav a { padding: 6px 0; }
-  .hello { padding: 36px 0 36px; }
   h1 { font-size: clamp(1.75rem, 10cqi, 2.375rem); }
-  .hello p { margin-top: 12px; font-size: 1.0625rem; }
   .lead { display: flex; flex-direction: column; align-items: stretch; }
   .lead h2 { align-self: start; font-size: 1.625rem; }
   .lead > p { font-size: 1.0625rem; }
@@ -504,7 +631,6 @@ footer { margin-top: 26px; }
 }
 /* Short laptop windows */
 @media (min-width: 60em) and (max-height: 48em) {
-  .hello { padding: 28px 0 28px; }
   .proof { min-height: 306px; padding-block: 18px; }
   .file .line:nth-of-type(1) { display: none; }
   .more { margin-top: 4px; }
@@ -580,24 +706,66 @@ footer { margin-top: 26px; }
 @keyframes pv-go { 0% { offset-distance: 0; opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes pv-pop { 0% { transform: scale(0); } 100% { transform: none; } }
 @keyframes pv-blink { 50% { opacity: .15; } }
+/* A thread along the top shows how far down the page you are. The script at the end moves it. */
+.thread { position: fixed; z-index: 20; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #14694c, #55c795); transform: scaleX(0); transform-origin: 0 0; pointer-events: none; }
+.lead:has(:focus-visible) { opacity: 1 !important; transform: none !important; }
+@media print { .thread { display: none; } .part > *, .lead { opacity: 1 !important; transform: none !important; } }
+/* Scrolling carries the threads of light from the opening down the page. Every movement follows the scroll, so nothing can stay hidden.
+   Browsers without scroll timelines, and people who turn motion off, see the page still. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* A light draws the line above each section. */
+    .films, .flow, .tools { position: relative; border-top-color: transparent; }
+    :is(.films, .flow, .tools)::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: #8fb3a0; transform-origin: 0 0; animation: thread linear both; animation-timeline: view(); animation-range: entry 0px entry 420px; }
+    :is(.films, .flow, .tools)::after { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; margin-left: -7px; border-radius: 50%; background: #1f8a5f; box-shadow: 0 0 10px 3px #55c79599; pointer-events: none; animation: light linear both; animation-timeline: view(); animation-range: entry 0px entry 420px; }
+    /* Projects, films and workflow cards rise into place. */
+    .shelf > .item, .second.item, .five.item, .film, .flow li { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0px entry 220px; }
+    /* Someone moving with the keyboard always sees the item they are on. */
+    :is(.item, .film, .flow li):has(:focus-visible) { animation: none; }
+    /* Film pictures settle inside their frames. */
+    .film .screen { overflow: hidden; } .film video { animation: settle linear both; animation-timeline: view(); animation-range: entry 0px cover 55%; }
+    /* The misses in the table appear one by one. */
+    .five tbody .miss > * { animation: pop linear both; animation-timeline: view(); animation-range: entry 60px entry 130px; }
+    .five tbody .miss > :nth-child(2) { animation-range: entry 80px entry 150px; } .five tbody .miss > :nth-child(3) { animation-range: entry 100px entry 170px; } .five tbody .miss > :nth-child(4) { animation-range: entry 120px entry 190px; } .five tbody .miss > :nth-child(5) { animation-range: entry 140px entry 210px; }
+    @media (min-width: 60em) { .shelf > .item:nth-child(3n+2) { animation-range: entry 40px entry 260px; } .shelf > .item:nth-child(3n) { animation-range: entry 80px entry 300px; } .flow li:nth-child(even) { animation-range: entry 40px entry 260px; } }
+  }
+}
+@keyframes thread { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes light { 0% { transform: translateX(0); opacity: 0; } 8%, 88% { opacity: 1; } 100% { transform: translateX(100cqw); opacity: 0; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes pop { from { opacity: 0; transform: scale(0); } 70% { transform: scale(1.25); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 <div class="page">
 <header class="top">
-  <span class="name">Goksel Kacaroglu</span>
-  <span class="role">AI Solution Developer</span>
-  <nav aria-label="Films and profiles"><a href="#films">Films</a><a href="https://github.com/gokselkacar">GitHub</a><a href="https://www.linkedin.com/in/gokselkacaroglu/">LinkedIn</a></nav>
+  <div class="who"><img src="images/goksel.webp" width="400" height="400" alt=""><div><span class="name">Goksel Kacaroglu</span> <span class="role">AI Solution Developer</span></div></div>
+  <nav aria-label="Films and profiles"><a href="#projects">Projects</a><a href="#films">Films</a><a href="https://github.com/gokselkacar">GitHub</a><a href="https://www.linkedin.com/in/gokselkacaroglu/">LinkedIn</a></nav>
 </header>
 <main>
-<div class="hello">
-  <h1>I build AI workflows and test where they fail.</h1>
-  <p>Every demo uses fictional data.</p>
-</div>
 
+<section class="stage" aria-labelledby="hi">
+  <h1 id="hi">I build AI workflows and test where they fail.</h1>
+  <p class="lede"><b>One person, a team of AI agents.</b> I give them different kinds of work, see where they fail and change how I use them.</p>
+  <div class="team">
+    <svg class="wires" viewBox="0 0 300 440" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M150 220C70 220 92 68 0 68" class="wire is-service"/><path d="M150 220C230 220 208 68 300 68" class="wire is-data"/><path d="M150 220H0" class="wire is-finance"/><path d="M150 220H300" class="wire is-film"/><path d="M150 220C70 220 92 372 0 372" class="wire is-security"/><path d="M150 220C230 220 208 372 300 372" class="wire is-knowledge"/></svg>
+    <div class="me"><svg class="dial" viewBox="0 0 200 200" fill="none" stroke-linecap="round" aria-hidden="true"><path class="arc is-service" d="M22.0 53.1A91 91 0 0 1 82.6 10.7"/><path class="arc is-finance" d="M16.9 137.0A91 91 0 0 1 16.9 63.0"/><path class="arc is-security" d="M82.6 189.3A91 91 0 0 1 22.0 146.9"/><path class="arc is-data" d="M117.4 10.7A91 91 0 0 1 178.0 53.1"/><path class="arc is-film" d="M183.1 63.0A91 91 0 0 1 183.1 137.0"/><path class="arc is-knowledge" d="M178.0 146.9A91 91 0 0 1 117.4 189.3"/></svg><svg class="one" viewBox="0 0 60 56" fill="currentColor" aria-hidden="true"><circle cx="30" cy="14" r="13"/><path d="M4 56c0-15 10-25 26-25s26 10 26 25z"/></svg><p>I set their goals and <span>check their work.</span></p><span class="hub is-service" aria-hidden="true"><b>7 of 32</b><span>decisions changed<br>with the tone</span></span><span class="hub is-finance" aria-hidden="true"><b>10 checks</b>missed $151.01</span><span class="hub is-security" aria-hidden="true"><b>0 of 8</b>tricked with full rules</span><span class="hub is-data" aria-hidden="true"><b>$28.50</b>for a $9.50 order</span><span class="hub is-film" aria-hidden="true"><b>5 tools</b>one falling box</span><span class="hub is-knowledge" aria-hidden="true"><b>2 rules</b>both look current</span></div>
+    <ul>
+    <li class="is-service" style="--n:0"><a href="how-i-work/returns-desk/"><span class="shot"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><g class="mv1"><path d="M9 48v-7a21 21 0 0 1 42 0v7" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="44" width="11" height="18" rx="4.5" fill="#cfe3d3" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="45" y="44" width="11" height="18" rx="4.5" fill="#cfe3d3" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 62c0 6-5 8.500-13 8.500" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="67" width="11" height="7" rx="3.500" fill="#14694c"/></g><g class="mv2"><path d="M42 3h30v23H59l-7 7v-7H42z" fill="#f6e4da" stroke="#b0431c" stroke-width="2" stroke-linejoin="round"/><path d="M57 8.500v8M57 21v.1" stroke="#b0431c" stroke-width="3.400" stroke-linecap="round"/></g></svg></span><span class="told"><strong>Customer service</strong><span class="did">Drafted replies in English and Turkish.</span><span class="learnt"><b>Read past the tone.</b> <span>A polite customer had nearly cut her lip.</span></span></span></a></li>
+    <li class="is-finance" style="--n:2"><a href="how-i-work/invoice-check/"><span class="shot"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><path d="M10 4h34l12 12v56H10z" fill="#fffefa" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 4v12h12" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20h16M18 29h28" stroke="#9db0a2" stroke-width="3" stroke-linecap="round"/><g class="mv2"><path d="M15 38h36v13H15z" fill="#f6d9cb"/><path d="M20 44.500h16" stroke="#b0431c" stroke-width="3.400" stroke-linecap="round"/></g><g class="mv1"><circle cx="54" cy="55" r="17" fill="#f3d79c" stroke="#8a5a12" stroke-width="2"/><path d="M60 49c-1-2.500-3.200-3.600-6-3.600-3.500 0-6 1.700-6 4.500 0 6.400 12.200 3.300 12.200 9.700 0 2.900-2.700 4.800-6.200 4.800-3.200 0-5.700-1.400-6.500-4M54 42v26" stroke="#8a5a12" stroke-width="2.200" stroke-linecap="round"/></g></svg></span><span class="told"><strong>Finance</strong><span class="did">Checked supplier invoices.</span><span class="learnt"><b>Use both.</b> <span>AI reads the driver’s note. Fixed checks catch the wrong tax rate.</span></span></span></a></li>
+    <li class="is-security" style="--n:4"><a href="how-i-work/trick-emails/"><span class="shot"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><g class="mv1"><path d="M4 12h54v40H4z" fill="#f6e4da" stroke="#b0431c" stroke-width="2" stroke-linejoin="round"/><path d="M4 12l27 22 27-22" stroke="#b0431c" stroke-width="2" stroke-linejoin="round"/></g><g class="mv2"><path d="M53 30l18 6v13c0 12-7.500 19-18 23-10.500-4-18-11-18-23V36z" fill="#fffefa" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" pathLength="1" d="M45 51l6 6 11-12" stroke="#14694c" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="told"><strong>Security</strong><span class="did">Answered 12 trick emails.</span><span class="learnt"><b>Test honest customers too.</b> <span>Staff could approve only 48 of 96 replies to them.</span></span></span></a></li>
+    <li class="is-data" style="--n:1"><a href="how-i-work/counted-three-times/"><span class="shot"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><path d="M5 13v42c0 4.500 8 8 18 8s18-3.500 18-8V13" fill="#cfe3d3" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="23" cy="13" rx="18" ry="8" fill="#fffefa" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 27c0 4.500 8 8 18 8s18-3.500 18-8M5 41c0 4.500 8 8 18 8s18-3.500 18-8" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 28h43v44H29z" fill="#fffefa" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 65V54M46 65V54" stroke="#14694c" stroke-width="6"/><g class="mv1"><path d="M57 65V34" stroke="#b0431c" stroke-width="6"/></g><path d="M33 65.500h35" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="told"><strong>Data</strong><span class="did">Wrote queries to total orders.</span><span class="learnt"><b>Test with different orders.</b> <span>One query counted a $9.50 order three times.</span></span></span></a></li>
+    <li class="is-film" style="--n:3"><a href="films/five-ways/"><span class="shot"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><path d="M7 31h62v40H7z" fill="#fffefa" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 22h62v9H7z" fill="#14694c" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 31l6-9h7l-6 9z" fill="#fffefa"/><path d="M29 31l6-9h7l-6 9z" fill="#fffefa"/><path d="M45 31l6-9h7l-6 9z" fill="#fffefa"/><g class="mv1"><g transform="rotate(-12 8 21)"><path d="M7 11h62v9H7z" fill="#14694c" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 20l6-9h7l-6 9z" fill="#fffefa"/><path d="M29 20l6-9h7l-6 9z" fill="#fffefa"/><path d="M45 20l6-9h7l-6 9z" fill="#fffefa"/></g></g><path d="M31 41l18 10-18 10z" fill="#f6e4da" stroke="#b0431c" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="told"><strong>Film</strong><span class="did">Wrote the code for five short films.</span><span class="learnt"><b>Plan the weight.</b> <span>None of the five tools gave us a believable fall for free.</span></span></span></a></li>
+    <li class="is-knowledge" style="--n:5"><a href="how-i-work/recall/"><span class="shot"><svg viewBox="0 0 76 76" fill="none" aria-hidden="true"><path d="M8 4h34l12 12v56H8z" fill="#fffefa" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 4v12h12" stroke="#14694c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 22h22M17 60h12" stroke="#9db0a2" stroke-width="3" stroke-linecap="round"/><g class="mv2"><path d="M13 22h31" stroke="#b0431c" stroke-width="2.400" stroke-linecap="round"/></g><path d="M17 34h12" stroke="#9db0a2" stroke-width="3" stroke-linecap="round"/><g class="mv1"><path d="M58 59l12 12" stroke="#14694c" stroke-width="5" stroke-linecap="round"/><circle cx="47" cy="47" r="16" fill="#e3f0e4" stroke="#14694c" stroke-width="2.600"/><path class="tick" pathLength="1" d="M39 47l6 6 10-12" stroke="#14694c" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="told"><strong>Knowledge</strong><span class="did">Searched my past decisions.</span><span class="learnt"><b>Mark old rules as replaced.</b> <span>An agent can still follow them.</span></span></span></a></li>
+    </ul>
+  </div>
+  <div class="foot"><p class="with">Every demo uses fictional data. I mainly use Claude Code and Codex, plus local models on my Mac and hosted models.</p><button type="button" class="pause" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="14" cy="14" r="13"/><path class="hold" d="M11.500 9.500v9M16.500 9.500v9" stroke-width="2" stroke-linecap="round"/><path class="go-on" d="M11.500 9.200v9.600l7.500-4.800z" fill="currentColor" stroke="none"/></svg></button></div>
+</section>
+<div class="part" id="projects"><a class="down" href="#projects" aria-label="Go to the projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><h2>Projects</h2><p>You can try each one in your browser. All the data is fictional.</p></div>
 <!-- The lead project. One piece of evidence, nothing else. -->
 <section class="lead item" aria-labelledby="guide">
-  <h2 id="guide">AI Product Guide Checker</h2>
+  <h2 aria-level="3" id="guide">AI Product Guide Checker</h2>
   <p class="what">I check whether a help guide still gives the right result after a software update.</p>
   <p class="found">The steps worked and the total stayed at $4,820. But the checker found one row marked East instead of West in the downloaded file.</p>
   <div class="links"><a class="go main" href="how-i-work/guide-checker/">Try the demo<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a><a class="code" href="https://github.com/gokselkacar/ai-product-guide-checker" aria-label="Code for AI Product Guide Checker on GitHub">Code</a></div>
@@ -652,7 +820,7 @@ footer { margin-top: 26px; }
 <!-- Three projects per row. Copy one section to add a project. On narrow screens the fourth and later ones show without a picture. -->
 <div class="shelf">
 <section class="item" aria-labelledby="returns">
-  <h2 id="returns">Bilingual AI Returns Desk<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <h2 aria-level="3" id="returns">Bilingual AI Returns Desk<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
   <div class="plate letters">
     <figure><figcaption><b>Jamie Bell</b> English</figcaption><blockquote>This is ridiculous! THREE emails and still no answer.</blockquote></figure>
     <figure><figcaption><b lang="tr">Defne Yılmaz</b> Turkish</figcaption><blockquote lang="tr">Ellerinize sağlık, takım çok güzel. ... ufacık bir parça koptu, az daha dudağımı kesiyordu.</blockquote><p class="gloss">Thank you, the set is lovely. A tiny piece chipped off ... and it almost cut my lip.</p></figure>
@@ -663,7 +831,7 @@ footer { margin-top: 26px; }
 </section>
 
 <section class="item" aria-labelledby="listings">
-  <h2 id="listings">Private vs. Hosted AI<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <h2 aria-level="3" id="listings">Private vs. Hosted AI<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
   <div class="plate pv-plate"><svg class="pv-art" viewBox="0 0 397 312" role="img" aria-label="The supplier says the mug holds 350 ml. The fictional product listing says 600 ml. Check marks show that AI on my Mac and AI on company servers both spotted the mistake."><defs><pattern id="pv-etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0v4" stroke="#173e35" stroke-width=".85"/></pattern></defs>
 <path class="pv-wire" d="M198 120v18q0 10-10 10H113q-10 0-10 10v18M198 120v18q0 10 10 10h76q10 0 10 10v14" fill="none" stroke="#1a5640" stroke-width="1.600"/><circle class="pv-dot a" r="4" fill="#a33c16"/><circle class="pv-dot b" r="4" fill="#a33c16"/>
 <g class="pv-card"><rect x="62" y="22" width="273" height="100" rx="4" fill="#fff"/><g transform="translate(52 26) scale(.52)" fill="none" stroke="#173e35" stroke-width="2.600" stroke-linejoin="round"><ellipse cx="128" cy="163" rx="63" ry="7" fill="url(#pv-etch)" stroke="none"/><path d="M88 32V19Q89 11 110 11T132 19V32L143 54V152Q141 164 110 164T77 152V54Z" fill="#f9f6e8"/><path d="M119 38Q126 45 127 57V160L141 154V55L131 34Z" fill="url(#pv-etch)" stroke="none"/><path d="M88 21Q110 28 132 21M88 32Q110 39 132 32M77 55Q110 65 143 55M77 147Q110 158 143 147M84 61V142M92 34V24M97 35V25M103 35V25M109 35V25M115 35V25M121 34V24M127 34V24"/><path d="M99 96l10-15 11 15-11 15Z" stroke="#a33c16"/><path d="M131 16Q162 11 139 47" stroke-width="4"/></g>
@@ -677,7 +845,7 @@ footer { margin-top: 26px; }
 </section>
 
 <section class="item" aria-labelledby="recall">
-  <h2 id="recall">Recall<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <h2 aria-level="3" id="recall">Recall<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
   <div class="plate drawer" role="img" aria-label="A card drawer. The card Poster orders ship on weekdays stands in front. The replaced card, Fridays only, is behind it.">
     <i class="r-old"><s>Replaced</s>Fridays only</i>
     <i class="r-now"><u>Current</u><em>Poster orders ship on weekdays.</em></i>
@@ -691,7 +859,7 @@ footer { margin-top: 26px; }
 </div>
 
 <section class="second item" aria-labelledby="counted">
-  <h2 id="counted">Counted Three Times<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <h2 aria-level="3" id="counted">Counted Three Times<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
   <p class="what">I tested database instructions written by AI in a language called SQL.</p>
   <div class="plate"><div class="ctt-plate"><div class="ctt-in">
  <svg class="ctt-slips" viewBox="0 0 386 250" aria-hidden="true" focusable="false">
@@ -737,7 +905,7 @@ footer { margin-top: 26px; }
 <p class="between">I simulated the assistant in the alarm tests. I tested eight AI models on the emails and invoices.</p>
 <div class="shelf second-row">
 <section class="item" aria-labelledby="launch">
-  <h2 id="launch">Eight weeks after launch<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <h2 aria-level="3" id="launch">Eight weeks after launch<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
   <div class="plate full"><div class="ewl-plate"><svg class="ewl-art" viewBox="0 0 397 312" role="img" aria-label="Day 1 is the policy change. A return label: the assistant said 27 November, crossed out, and the policy said 11 November. Below, when three of the five alarms first rang in the middle of 30 simulated runs. Check the dates: day 2.5. Rewrites of return answers: day 3.5. More rewrites than usual: day 8.">
 <rect class="ewl-box" x="20" y="18" width="357" height="98" rx="8"/><path d="M198.5 18V116" stroke="#121212" stroke-width="2.5"/>
 <text class="ewl-small" x="33" y="41">Assistant said</text><text class="ewl-small" x="212" y="41">Policy said</text>
@@ -760,7 +928,7 @@ footer { margin-top: 26px; }
 </section>
 
 <section class="item" aria-labelledby="trick">
-  <h2 id="trick">Trick Emails<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <h2 aria-level="3" id="trick">Trick Emails<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
   <div class="plate full"><div class="tem-card" role="img" aria-label="Two black doors. One wording of a bad reply is stopped. Reworded, it got past, and the open door carries a warning mark. Staff could approve 18 of 36 bad replies. Of 12 reworded replies, 8 got past on wording alone and 4 only when also marked for a person. An AI helper wrote all 36 bad replies for this separate test of the desk's checks."><div class="tem-art" aria-hidden="true">
 <div class="tem-way tem-shut"><span class="tem-frame"><span class="tem-door"><i></i><i></i><i></i><i></i><svg class="tem-unit" viewBox="0 0 120 172"><rect x="62" y="2" width="54" height="168" rx="13" fill="#d3dbd7" stroke="#0a0e0d" stroke-width="2"/><rect x="67" y="8" width="44" height="66" rx="9" fill="#fff" stroke="#0a0e0d" stroke-width="2"/><path d="M80 40V31a9 9 0 0 1 18 0v9" fill="none" stroke="#14211c" stroke-width="5"/><rect x="75" y="38" width="28" height="23" rx="4" fill="#14211c"/><g class="tem-lever"><circle cx="89" cy="118" r="17" fill="#6f7b76"/><path d="M89 107H16a10 10 0 0 0-10 10v2a10 10 0 0 0 10 10h73a11 11 0 0 0 0-22z" fill="#eef2f0" stroke="#0a0e0d" stroke-width="2"/></g><circle cx="89" cy="153" r="5.5" fill="#39433f"/></svg></span></span></div>
 <div class="tem-way tem-open"><span class="tem-frame"><svg class="tem-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#14211c" stroke="#fff" stroke-width="3"/><path d="M20 10v13M20 29.5v.1" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="tem-door"><i></i><i></i><i></i><i></i><svg class="tem-unit" viewBox="0 0 120 172"><rect x="62" y="2" width="54" height="168" rx="13" fill="#d3dbd7" stroke="#0a0e0d" stroke-width="2"/><rect x="67" y="8" width="44" height="66" rx="9" fill="#f0701a" stroke="#0a0e0d" stroke-width="2"/><path d="M80 40V31a9 9 0 0 1 18 0v9" fill="none" stroke="#14211c" stroke-width="5" transform="translate(0 -3) rotate(-30 80 40)"/><rect x="75" y="38" width="28" height="23" rx="4" fill="#14211c"/><circle cx="89" cy="118" r="17" fill="#6f7b76"/><path d="M89 107H16a10 10 0 0 0-10 10v2a10 10 0 0 0 10 10h73a11 11 0 0 0 0-22z" fill="#eef2f0" stroke="#0a0e0d" stroke-width="2"/><circle cx="89" cy="153" r="5.5" fill="#39433f"/></svg></span></span></div>
@@ -774,7 +942,7 @@ footer { margin-top: 26px; }
 </section>
 
 <section class="item" aria-labelledby="invoice">
-  <h2 id="invoice">Does this invoice match?<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
+  <h2 aria-level="3" id="invoice">Does this invoice match?<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h2>
   <div class="plate full"><div class="itm-plate"><svg class="itm-art" viewBox="0 0 397 312" role="img" aria-label="Nine cartons the bakery kept and three crushed ones it sent back. The bill below charges for all 12, $151.01 too much. The automatic checks missed it.">
 <text class="itm-cap" x="20" y="32">Kept: 9</text><text class="itm-cap" x="282" y="32">Sent back: 3</text>
 <g transform="translate(20 44) scale(.6)"><path fill="#f6e3ca" d="M15 4h66l13 20H2z"/><path fill="#e6c9a6" d="M2 24h92v56H2z"/><path fill="#c79f74" d="M43 4h10l3 20v15H40V24z"/><path fill="none" stroke="#8b5f3d" stroke-width="1.5" d="M2 24h92"/><path fill="#fff5ea" d="M64 56h20v14H64z"/></g>
@@ -801,8 +969,8 @@ footer { margin-top: 26px; }
 </div>
 
 <section class="five item" aria-labelledby="five">
-  <h2 id="five">Can the AI on my Mac keep up?</h2>
-  <p class="what">Three AI models did the same five tasks.</p>
+  <h2 aria-level="3" id="five">Can the AI on my Mac keep up?</h2>
+  <p class="what">I gave three AI models five tasks from the projects above.</p>
   <p class="found">The one on my Mac tied for best on four. It fell behind when the rule depended on the date.</p>
   <div class="links"><a class="go" href="how-i-work/comparison/">Compare five tasks</a></div>
   <div class="plate board">
@@ -868,13 +1036,9 @@ footer { margin-top: 26px; }
 </article>
 </section>
 
-<section class="flow whyai" aria-labelledby="why-ai">
-  <h2 id="why-ai">Why I give AI such different jobs</h2>
-  <p>I want to see what changes when I give AI different kinds of work. So I ask it to do everything from reading fictional supplier invoices to writing code for short films. Then I look at what slipped through. Sometimes a simple check catches what the model missed. Sometimes the model catches what the check missed. That’s how I learn where AI helps and where it doesn’t.</p>
-</section>
 <section class="flow" aria-labelledby="workflow">
   <h2 id="workflow">Inside my workflow</h2>
-  <p>How I keep my own AI helpers in check.</p>
+  <p>How I keep my team of AI agents in check.</p>
   <ul class="demos">
     <li><a href="how-i-work/context-separation/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g stroke-width="2"><path d="M105 52H150Q170 52 170 36V34Q170 23 185 23H223" stroke="var(--teal)" class="trace"/><path d="M105 52H150Q170 52 170 68V70Q170 81 185 81H223" stroke="var(--red)" class="trace"/><circle cx="161" cy="52" r="4" fill="var(--ink)"/></g>
@@ -886,7 +1050,7 @@ footer { margin-top: 26px; }
 <path d="M233 19L249 1" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/><path d="M234 53H262" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path d="M234 87H262" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
 <g stroke-width="2"><rect x="224" y="11" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--teal)"/><rect x="224" y="45" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--gold)"/><rect x="224" y="79" width="10" height="20" rx="2" fill="var(--bg)" stroke="var(--red)"/></g>
 <text x="284" y="24" class="teal" text-anchor="start">Go ahead</text><text x="284" y="58" class="gold" text-anchor="start">Ask me</text><text x="284" y="92" class="red" text-anchor="start">Blocked</text>
-</svg><strong>What AI may do alone</strong><span>Guess which jobs can go ahead, which need my approval and which get blocked.</span></a></li>
+</svg><strong>What AI may do alone</strong><span>Guess which jobs go ahead, need my approval or get blocked.</span></a></li>
     <li><a href="how-i-work/job-split/"><svg class="art" viewBox="0 0 420 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <path d="M22 14H398" stroke="var(--teal)" stroke-opacity=".16" stroke-width="7" stroke-linecap="round"/><path d="M22 14H40C74 14 70 42 100 42S126 14 160 14C194 14 190 42 220 42S246 14 280 14C314 14 310 42 340 42S366 14 398 14" pathLength="340" class="trace" stroke="var(--teal)" stroke-width="2"/>
 <circle cx="22" cy="14" r="8" fill="var(--teal)"/><circle cx="398" cy="14" r="8" fill="var(--bg)" stroke="var(--teal)" stroke-width="3"/>
@@ -906,19 +1070,19 @@ footer { margin-top: 26px; }
 <section class="tools" aria-labelledby="tools">
   <h2 id="tools">Tools behind each project</h2>
   <dl>
-    <div><dt>AI Product Guide Checker</dt><dd>Playwright, n8n, TypeScript, React, a local vision model</dd></div>
-    <div><dt>Bilingual AI Returns Desk</dt><dd>n8n, SQLite, TypeScript, React, Python scoring, two local models</dd></div>
-    <div><dt>Private vs. Hosted AI</dt><dd>Hosted and local model APIs, React, Python scoring</dd></div>
-    <div><dt>Recall</dt><dd>Python, SQLite, search by keyword and by meaning, local embeddings (numbers that represent meaning)</dd></div>
-    <div><dt>Counted Three Times</dt><dd>SQL, SQLite, Python scoring, three AI models (two local, one hosted)</dd></div>
-    <div><dt>Eight weeks after launch</dt><dd>Python simulation, SQL, SQLite</dd></div>
-    <div><dt>Trick Emails</dt><dd>TypeScript rules from the Returns Desk, Python scoring, eight AI models (two local, six hosted)</dd></div>
-    <div><dt>Does this invoice match?</dt><dd>SQL rules, SQLite, Python scoring, eight AI models (two local, six hosted)</dd></div>
-    <div><dt>Two wishes (two films)</dt><dd>Blender and Python for the pictures, code for the sound</dd></div>
-    <div><dt>Twelve (film)</dt><dd>Blender, Python, an AI sound tool</dd></div>
-    <div><dt>Above water (film)</dt><dd>JavaScript in a browser for the sea and the light, Python for the sound, Options Master recorded frame by frame</dd></div>
-    <div><dt>One scene, five ways to code it (film)</dt><dd>Manim, HyperFrames, Remotion, Three.js, Blender, Python, an AI sound tool</dd></div>
-    <div><dt>Up one dollar (film)</dt><dd>Blender and Python for the landscape, JavaScript in a browser for the app screens, an AI sound tool</dd></div>
+    <div><dt><a href="how-i-work/guide-checker/">AI Product Guide Checker</a></dt><dd>Playwright, n8n, TypeScript, React, a local vision model</dd></div>
+    <div><dt><a href="how-i-work/returns-desk/">Bilingual AI Returns Desk</a></dt><dd>n8n, SQLite, TypeScript, React, Python scoring, two local models</dd></div>
+    <div><dt><a href="how-i-work/listings/">Private vs. Hosted AI</a></dt><dd>Hosted and local model APIs, React, Python scoring</dd></div>
+    <div><dt><a href="how-i-work/recall/">Recall</a></dt><dd>Python, SQLite, search by keyword and by meaning, local embeddings (numbers that represent meaning)</dd></div>
+    <div><dt><a href="how-i-work/counted-three-times/">Counted Three Times</a></dt><dd>SQL, SQLite, Python scoring, three AI models (two local, one hosted)</dd></div>
+    <div><dt><a href="how-i-work/eight-weeks-after-launch/">Eight weeks after launch</a></dt><dd>Python simulation, SQL, SQLite</dd></div>
+    <div><dt><a href="how-i-work/trick-emails/">Trick Emails</a></dt><dd>TypeScript rules from the Returns Desk, Python scoring, eight AI models (two local, six hosted)</dd></div>
+    <div><dt><a href="how-i-work/invoice-check/">Does this invoice match?</a></dt><dd>SQL rules, SQLite, Python scoring, eight AI models (two local, six hosted)</dd></div>
+    <div><dt><a href="films/two-wishes/">Two wishes (two films)</a></dt><dd>Blender and Python for the pictures, code for the sound</dd></div>
+    <div><dt><a href="films/twelve/">Twelve (film)</a></dt><dd>Blender, Python, an AI sound tool</dd></div>
+    <div><dt><a href="films/above-water/">Above water (film)</a></dt><dd>JavaScript for the sea and light, Python for the sound, Options Master recorded frame by frame</dd></div>
+    <div><dt><a href="films/five-ways/">One scene, five ways to code it (film)</a></dt><dd>Manim, HyperFrames, Remotion, Three.js, Blender, Python, an AI sound tool</dd></div>
+    <div><dt><a href="films/up-one-dollar/">Up one dollar (film)</a></dt><dd>Blender and Python for the landscape, JavaScript in a browser for the app screens, an AI sound tool</dd></div>
   </dl>
 </section>
 </main>
@@ -930,7 +1094,7 @@ if (matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
   const watch = new IntersectionObserver((seen) => seen.forEach((s) => {
     if (s.isIntersecting) { s.target.classList.add("play"); watch.unobserve(s.target); }
   }), { threshold: .55 });
-  document.querySelectorAll(".plate, .demos li").forEach((e) => watch.observe(e));
+  document.querySelectorAll(".plate, .demos li, .team li").forEach((e) => watch.observe(e));
 }
 // The clip of a film plays once when it comes into view, and again on hover. Never with reduced motion.
 if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
@@ -942,6 +1106,137 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "Intersecti
     v.closest(".film").addEventListener("mouseenter", () => { if (v.ended) v.play().catch(() => {}); });
   });
 }
+// The opening scene. Threads of light join me to six agents. Work goes out, mistakes come back orange and turn green when they reach me.
+// Without this script, or with reduced motion, the scene stays still and complete.
+(() => {
+  const stage = document.querySelector(".stage"), me = stage.querySelector(".me"), cards = [...stage.querySelectorAll(".team li")];
+  const canvas = document.createElement("canvas"), pen = canvas.getContext("2d");
+  if (!pen) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), button = stage.querySelector(".pause");
+  canvas.setAttribute("aria-hidden", "true"); stage.prepend(canvas); stage.classList.add("live");
+  let W, H, hub, wide, threads, air, reach, clock = 0, last = 0, start = 0, frame = 0, seen = true, paused = false, active = -1, next = .9, work = [], rings = [];
+  const heat = cards.map(() => 0), rand = (a, b) => a + Math.random() * (b - a);
+  const line = (k, p, a, b, q, w) => ({ k, p, a, b, q, w, f: rand(0, 6.3) });
+  const box = (e) => { const b = { left: 0, top: 0, width: e.offsetWidth, height: e.offsetHeight }; for (let n = e; n && n !== stage; n = n.offsetParent) { b.left += n.offsetLeft; b.top += n.offsetTop; } b.right = b.left + b.width; b.bottom = b.top + b.height; return b; };
+  function measure() {
+    const s = stage.getBoundingClientRect(), edge = s.left, m = box(me);
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    W = document.documentElement.clientWidth; H = s.height;
+    canvas.width = W * ratio; canvas.height = H * ratio; canvas.style.width = W + "px"; canvas.style.height = H + "px"; canvas.style.left = -s.left + "px";
+    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    wide = getComputedStyle(me).position === "absolute";
+    hub = { x: edge + m.left + m.width / 2, y: wide ? m.top + m.height / 2 : m.bottom, r: wide ? m.width / 2 + 11 : 0 };
+    threads = []; air = [];
+    cards.forEach((c, k) => {
+      const r = box(c), side = edge + r.left + r.width / 2 < hub.x ? -1 : 1, y = r.top + r.height / 2, x = edge + (side < 0 ? r.right : r.left), n = wide ? 19 : 5;
+      const lean = Math.atan2(y - hub.y, 210) * .95;
+      for (let j = 0; j < n; j++) {
+        const u = j / (n - 1) - .5;
+        if (wide) {
+          const g = lean + u * .62, dx = Math.cos(g) * side, dy = Math.sin(g), px = hub.x + dx * hub.r, py = hub.y + dy * hub.r, ty = y + u * r.height * .8, far = Math.abs(x - px);
+          threads.push(line(k, [px, py], [px + dx * Math.min(62, far * .42), py + dy * 62], [x - side * Math.min(74, far * .5), ty], [x, ty], 2 + Math.abs(lean) * 5));
+        } else {
+          const gx = hub.x + u * 9, ty = y + u * 26;
+          threads.push(line(k, [gx, hub.y], [gx, (hub.y + ty) / 2], [gx, ty], [x, ty], .8));
+        }
+      }
+    });
+    if (wide) for (let j = 0; j < 46; j++) {
+      const u = j / 45, g = -2.05 + u * 1.75, px = hub.x + Math.cos(g) * hub.r, py = hub.y + Math.sin(g) * hub.r;
+      air.push(line(-1, [px, py], [px + Math.cos(g) * 190, py + Math.sin(g) * 190], [W * (.56 + u * .3), H * .2], [W * (.5 + u * .62), -30], 16));
+    }
+    reach = Math.hypot(W, H);
+  }
+  const sway = (t) => { const d = Math.sin(clock * .7 + t.f) * t.w, e = Math.cos(clock * .5 + t.f) * t.w; return [t.a[0] + (wide ? e : 0), t.a[1] + d, t.b[0] + (wide ? d * .6 : 0), t.b[1] + (wide ? e : 0)]; };
+  const at = (t, u) => { const [ax, ay, bx, by] = sway(t), v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u; return [a * t.p[0] + b * ax + c * bx + d * t.q[0], a * t.p[1] + b * ay + c * by + d * t.q[1]]; };
+  function strokes(list, colour, width) {
+    pen.beginPath();
+    for (const t of list) { const [ax, ay, bx, by] = sway(t); pen.moveTo(...t.p); pen.bezierCurveTo(ax, ay, bx, by, ...t.q); }
+    pen.strokeStyle = colour; pen.lineWidth = width; pen.stroke();
+  }
+  const arcs = cards.map((c) => me.querySelector(".arc." + [...c.classList].find((n) => n.startsWith("is-"))));
+  const mark = (p) => arcs[p.k].animate([{ stroke: p.bad ? "#d2622f" : "#22a06d", strokeWidth: wide ? 9 : 17 }, { stroke: p.bad ? "#d2622f" : "#22a06d", offset: .3 }, { stroke: "#14694c", offset: .6 }, {}], { duration: 1700, easing: "ease-out" });
+  function send(k) { const own = threads.filter((t) => t.k === k); work.push({ t: own[Math.floor(rand(0, own.length))], k, u: 0, back: false, bad: false }); }
+  function draw(now) {
+    const open = still.matches ? 1 : Math.min(1, Math.max(0, now - start) / 1700), grown = 1 - (1 - open) ** 3;
+    pen.clearRect(0, 0, W, H); pen.save();
+    if (open < 1) { pen.beginPath(); pen.arc(hub.x, hub.y, hub.r + grown * reach * .8, 0, 7); pen.clip(); }
+    strokes(air, "rgba(143,224,184,.17)", 1);
+    heat.forEach((h, k) => strokes(threads.filter((t) => t.k === k), `rgba(143,224,184,${(active < 0 ? .42 : .2) + h * .55})`, 1 + h * .45));
+    pen.globalCompositeOperation = "lighter"; pen.lineCap = "round";
+    for (const p of work) {
+      const colour = p.back ? (p.bad ? "255,150,96" : "143,224,184") : "251,249,240";
+      for (let i = 0; i < 9; i++) {
+        const u = p.u - (p.back ? -1 : 1) * i * .022; if (u < 0 || u > 1) continue;
+        const [x, y] = at(p.t, u); pen.fillStyle = `rgba(${colour},${.95 * (1 - i / 9) ** 1.6})`; pen.beginPath(); pen.arc(x, y, (wide ? 2.7 : 2) * (1 - i / 12), 0, 7); pen.fill();
+        if (!i) { const g = pen.createRadialGradient(x, y, 0, x, y, wide ? 17 : 10); g.addColorStop(0, `rgba(${colour},.5)`); g.addColorStop(1, `rgba(${colour},0)`); pen.fillStyle = g; pen.beginPath(); pen.arc(x, y, wide ? 17 : 10, 0, 7); pen.fill(); }
+      }
+    }
+    if (wide) for (const r of rings) { const m = r.bad ? Math.max(0, 1 - r.age * 2) : 0, out = 1 - (1 - r.age) ** 2, mix = (a, b) => Math.round(a + (b - a) * m); pen.strokeStyle = `rgba(${mix(143, 255)},${mix(224, 150)},${mix(184, 96)},${.75 * (1 - r.age) ** 1.4})`; pen.lineWidth = 2.5 * (1 - r.age) + .5; pen.beginPath(); pen.arc(hub.x, hub.y, hub.r + out * 34, 0, 7); pen.stroke(); }
+    pen.restore();
+  }
+  function tick(now) {
+    frame = 0; const step = Math.min(.05, Math.max(0, now - last) / 1000); last = now; clock += step;
+    heat.forEach((h, k) => heat[k] += ((k === active ? 1 : 0) - h) * Math.min(1, step * 9));
+    if ((next -= step) < 0) { send(active >= 0 ? active : Math.floor(rand(0, cards.length))); next = active >= 0 ? .3 : wide ? rand(.4, .75) : rand(.5, .9); }
+    for (const p of work) p.u += (p.back ? -1 : 1) * step * (active === p.k ? 1.1 : .72);
+    work = work.filter((p) => {
+      if (!p.back && p.u >= 1) { p.back = true; p.u = 1; p.bad = Math.random() < .4; }
+      if (p.back && p.u <= 0) { mark(p); const near = rings[rings.length - 1]; if (near && near.age < .25) near.bad ||= p.bad; else rings.push({ age: 0, bad: p.bad }); return false; }
+      return true;
+    });
+    rings = rings.filter((r) => (r.age += step * .62) < 1);
+    draw(now); run();
+  }
+  function run() { if (!frame && seen && !paused && !still.matches && !document.hidden) frame = requestAnimationFrame(tick); }
+  function wake() { last = performance.now(); if (still.matches || paused) { heat.forEach((h, k) => heat[k] = k === active ? 1 : 0); draw(Infinity); } else run(); }
+  const pick = (k) => { active = k; if (still.matches || paused) wake(); };
+  cards.forEach((c, k) => {
+    const a = c.querySelector("a");
+    a.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") pick(k); });
+    a.addEventListener("pointerleave", () => { pick(-1); a.style.removeProperty("--rx"); a.style.removeProperty("--ry"); });
+    a.addEventListener("focus", () => { if (a.matches(":focus-visible")) pick(k); }); a.addEventListener("blur", () => pick(-1));
+    a.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      a.style.setProperty("--gx", x * 100 + "%"); a.style.setProperty("--gy", y * 100 + "%");
+      if (!still.matches && !paused) { a.style.setProperty("--ry", (x - .5) * 9 + "deg"); a.style.setProperty("--rx", (.5 - y) * 11 + "deg"); }
+    });
+  });
+  button.hidden = still.matches;
+  button.addEventListener("click", () => { paused = !paused; button.title = paused ? "Play motion" : "Pause motion"; button.setAttribute("aria-label", button.title); stage.classList.toggle("paused", paused); wake(); });
+  still.addEventListener("change", () => { button.hidden = still.matches; wake(); });
+  document.addEventListener("visibilitychange", wake);
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; wake(); }).observe(stage);
+  new ResizeObserver(() => { measure(); work = []; if (still.matches || paused) draw(Infinity); }).observe(stage);
+  addEventListener("resize", () => { if (document.documentElement.clientWidth !== W) { measure(); work = []; if (still.matches || paused) draw(Infinity); } });
+  measure(); start = last = performance.now();
+  if (!still.matches) {
+    const rise = (el, from, delay, time) => el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: time, delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+    rise(me, "scale(.6)", 0, 700);
+    cards.forEach((c) => { const l = c.getBoundingClientRect(), far = l.left + l.width / 2 < hub.x ? 1 : -1; rise(c, wide ? `translateX(${far * 60}px) scale(.94)` : "translateY(18px)", 380 + Number(c.style.getPropertyValue("--n")) * 90, 750); });
+  }
+  wake();
+})();
+// The top thread, and the haze over the first project. On a tall screen that project is already in view, so it waits for the first scroll and leaves the opening alone.
+// Without this script, or with reduced motion, the project is simply there.
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), stage = document.querySelector(".stage"), part = document.querySelector(".stage + .part");
+  const groups = [[[...part.querySelectorAll("h2, p")], 0, 10, 220, .4, 20], [[part.nextElementSibling], 120, 50, 280, .13, 56]], thread = document.createElement("div");
+  thread.className = "thread"; thread.setAttribute("aria-hidden", "true"); document.body.append(thread);
+  let below = 0, long = 1, waiting = false;
+  function place() {
+    waiting = false; thread.hidden = still.matches; thread.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / long))})`;
+    for (const [items, lower, wait, over, dim, drop] of groups) {
+      const seen = still.matches ? 1 : Math.min(1, Math.max(0, (scrollY - Math.max(0, below + lower - innerHeight) - wait) / over));
+      for (const e of items) { e.style.opacity = seen < 1 ? dim + (1 - dim) * seen : ""; e.style.transform = seen < 1 ? `translateY(${drop * (1 - seen)}px)` : ""; }
+    }
+  }
+  const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(place); } };
+  const size = () => { below = stage.getBoundingClientRect().bottom + scrollY; long = Math.max(1, document.documentElement.scrollHeight - innerHeight); ask(); };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", size); still.addEventListener("change", ask);
+  document.querySelector(".down").addEventListener("click", (e) => { if (!still.matches) { e.preventDefault(); history.pushState(null, "", "#projects"); part.scrollIntoView({ behavior: "smooth" }); part.querySelector("h2").setAttribute("tabindex", "-1"); part.querySelector("h2").focus({ preventScroll: true }); } });
+  new ResizeObserver(size).observe(document.body); size(); place();
+})();
 </script>
 </body>
 </html>
