@@ -268,8 +268,13 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .films { margin-top: 72px; scroll-margin-top: 24px; }
 .films > h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
 .film { display: grid; grid-template: "v t" 1fr "v w" auto "v f" auto "v u" auto "v l" 1fr / minmax(0, 1.72fr) minmax(0, 1fr); column-gap: 48px; margin-top: 20px; padding: 0 44px 0 0; background: #071826; color: #f3e2bd; border-radius: 4px; overflow: hidden; }
+.say { margin-top: 8px; color: var(--soft); text-wrap: pretty; }
+.whyai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); gap: 10px 48px; }
+.flow.whyai > p { margin-top: 4px; color: inherit; text-wrap: pretty; }
+@media (max-width: 60em) { .whyai { grid-template-columns: 1fr; } }
 .film + .film { margin-top: 28px; }
 /* Each film card takes a dark colour from its own film. The default is dark blue. */
+.film[aria-labelledby="two-wishes"] { background: #35100e; }
 .film[aria-labelledby="twelve"] { background: #2a1a12; }
 .film[aria-labelledby="above-water"] { background: #062c36; }
 .film[aria-labelledby="five-ways"] { background: #1b2a35; }
@@ -759,6 +764,15 @@ footer { margin-top: 26px; }
 <!-- Films. The short clip plays once, without sound. Add the next film as another article. -->
 <section class="films" id="films" aria-labelledby="films-title">
   <h2 id="films-title">Films</h2>
+  <p class="say">I manage AI agents that build products, software and workflows. My films show a creative side of AI that many people haven’t seen yet.</p>
+<article class="film item" aria-labelledby="two-wishes">
+  <h3 id="two-wishes">Two wishes<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h3>
+  <div class="screen"><video muted playsinline preload="none" poster="films/two-wishes/media/both.webp" src="films/two-wishes/media/both.mp4" data-once aria-hidden="true" tabindex="-1"></video><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>2 × 0:20</span></div>
+  <p class="what">Two 20-second films made with code</p>
+  <p class="found">One wish was to want a pencil and the other was to feel an idea become real. Both grew wings.</p>
+  <p class="uses">Made with Blender, Python and AI, including the sound.</p>
+  <div class="links"><a class="go" href="films/two-wishes/">Watch the films</a></div>
+</article>
 <article class="film item" aria-labelledby="twelve">
   <h3 id="twelve">Twelve<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h3>
   <div class="screen"><video muted playsinline preload="none" poster="films/twelve/media/dive.webp" src="films/twelve/media/dive.mp4" data-once aria-hidden="true" tabindex="-1"></video><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>1:06</span></div>
@@ -793,6 +807,10 @@ footer { margin-top: 26px; }
 </article>
 </section>
 
+<section class="flow whyai" aria-labelledby="why-ai">
+  <h2 id="why-ai">Why I give AI such different jobs</h2>
+  <p>I want to see what changes when I give AI different kinds of work. So I ask it to do everything from reading fictional supplier invoices to writing code for short films. Then I look at what slipped through. Sometimes a simple check catches what the model missed. Sometimes the model catches what the check missed. That’s how I learn where AI helps and where it doesn’t.</p>
+</section>
 <section class="flow" aria-labelledby="workflow">
   <h2 id="workflow">Inside my workflow</h2>
   <p>How I keep my own AI helpers in check.</p>
@@ -835,6 +853,7 @@ footer { margin-top: 26px; }
     <div><dt>Eight weeks after launch</dt><dd>Python simulation, SQL, SQLite</dd></div>
     <div><dt>Trick Emails</dt><dd>TypeScript rules from the Returns Desk, Python scoring, eight AI models (two local, six hosted)</dd></div>
     <div><dt>Does this invoice match?</dt><dd>SQL rules, SQLite, Python scoring, eight AI models (two local, six hosted)</dd></div>
+    <div><dt>Two wishes (two films)</dt><dd>Blender and Python for the pictures, code for the sound</dd></div>
     <div><dt>Twelve (film)</dt><dd>Blender, Python, an AI sound tool</dd></div>
     <div><dt>Above water (film)</dt><dd>JavaScript in a browser for the sea and the light, Python for the sound, Options Master recorded frame by frame</dd></div>
     <div><dt>One scene, five ways to code it (film)</dt><dd>Manim, HyperFrames, Remotion, Three.js, Blender, Python, an AI sound tool</dd></div>

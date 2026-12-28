@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two wishes | Two short films made with code</title>
+<meta name="description" content="One wish was to want a pencil and the other was to feel an idea become real. Both grew wings.">
+<meta name="theme-color" content="#071826">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="canonical" href="https://gokselkacar.github.io/films/two-wishes/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Goksel Kacaroglu">
+<meta property="og:title" content="Two wishes">
+<meta property="og:description" content="They had nothing in common, and both grew wings.">
+<meta property="og:url" content="https://gokselkacar.github.io/films/two-wishes/">
+<meta property="og:image" content="https://gokselkacar.github.io/films/two-wishes/media/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Left, a butterfly made of pencil shavings. Right, a red moth made of thread looks at us.">
+<style>
+:root{--navy:#071826;--navy2:#10283a;--cream:#f3e2bd;--paper:#fbf4e6;--ink:#152230;--soft:#51606b;--red:#c8301b;--line:#15223030;
+--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;--hand:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1.0625rem/1.55 var(--body);overflow-wrap:break-word}
+h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 32px}
+.top{background:var(--navy);color:var(--cream);padding-bottom:72px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}
+.bar a{min-height:44px;display:inline-flex;align-items:center}
+h1{max-width:11em;text-wrap:balance;font:800 clamp(2.75rem,7.4vw,5.75rem)/.98 var(--head);letter-spacing:-.045em;margin-top:min(5vh,44px)}
+.lead{font-size:clamp(1.1875rem,2.2vw,1.5rem);line-height:1.35;max-width:32em;margin:18px 0 32px}
+video{background:#000;aspect-ratio:16/9;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:20px;font-size:1rem;color:#d9cba9}
+.meta p{max-width:36em}
+.meta a{color:var(--cream);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+details{margin-top:14px;color:#d9cba9;max-width:46em}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--cream)}
+summary::before{content:"+";font-size:1.4em;line-height:1;width:.7em}
+details[open] summary::before{content:"\2212"}
+details p+p{margin-top:12px}
+h2{font:800 clamp(2rem,4.6vw,3.25rem)/1.05 var(--head);letter-spacing:-.03em;text-wrap:balance}
+.made{padding:80px 0 0}
+.part{margin-top:64px}
+.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:start;margin-bottom:28px}
+h3{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em;text-wrap:balance}
+figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.looks b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.looks img+img{margin-top:12px}
+.looks img,.strip img{border-radius:3px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strip b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.brief{background:#fff;border-left:6px solid var(--red);padding:28px 32px}
+.brief p{font:italic 400 clamp(1.25rem,2.4vw,1.625rem)/1.4 var(--hand)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:32px;border-top:2px solid var(--ink);padding-top:20px}
+.who dt{font:700 1.1875rem/1.2 var(--head);margin-bottom:8px}
+.end{background:var(--navy);color:var(--cream);margin-top:104px;padding:80px 0 88px}
+.end p{font:700 clamp(1.5rem,3.4vw,2.375rem)/1.25 var(--head);letter-spacing:-.02em;max-width:26em;margin-top:18px}
+.end h2{font-size:1.125rem;letter-spacing:0;color:#d9cba9}
+.end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
+@media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.strip,.who{grid-template-columns:1fr}.who{gap:22px}
+.looks{grid-template-columns:1fr;gap:24px}.looks div>span{display:grid;grid-template-columns:1fr 1fr;gap:8px}.looks img+img{margin-top:0}.made{padding-top:72px}.part{margin-top:52px}.brief{padding:22px 20px}.top .film{margin:0 -20px}video{border-radius:0}}
+.task{padding:80px 0 0}.task p{font-size:clamp(1.1875rem,2vw,1.4375rem);line-height:1.45;max-width:36em;margin-top:18px}
+.tool{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;margin-top:72px}
+.tool h2{margin-bottom:10px}.say{font:700 1.25rem/1.3 var(--head);margin-bottom:14px}.use{font-weight:700;margin-top:14px}
+.num{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}.num dt{font-size:1rem;color:var(--soft)}.num dd{font:700 1.25rem/1.3 var(--head)}
+.notes{padding-top:40px}.notes .txt{margin:56px 0 0}
+@media(max-width:760px){.tool{grid-template-columns:1fr;margin-top:56px}.tool video{margin:0 -20px;width:calc(100% + 40px)}.task{padding-top:56px}}
+.body p{max-width:36em}.body p+p{margin-top:14px}
+.why{padding-top:80px}.why .txt{margin:0}
+.read{padding-top:32px}.read img{border-radius:4px}.read h2{margin-bottom:18px}.read p+p{margin-top:14px}
+.chart{padding-top:104px}.chart img{border:1px solid var(--line);border-radius:4px}
+.changed{padding-top:104px}.changed .part{margin-top:40px}.changed .part+.part{margin-top:64px}.changed .part>p{font-size:1.1875rem;line-height:1.45;max-width:36em;margin-bottom:24px}
+.chart figure{max-width:860px}.phone{display:none}
+.notes h2{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em}
+mark{background:#ffd84d;color:#152230;padding:1px 5px}.slot{outline:2px dashed var(--red);outline-offset:14px}
+@media(max-width:640px){.chart .phone{display:block;width:66%;margin-top:12px}}
+@media(max-width:760px){.paid figure{display:none}.changed .paid>p{margin-bottom:0}.why .txt,.chart .txt{row-gap:18px}.why{padding-top:56px}.why .txt{margin:0}.read{padding-top:0}.read .tool{margin-top:56px}.chart,.changed{padding-top:72px}.changed .part+.part{margin-top:48px}.read .tool>img{margin:0 -20px;width:calc(100% + 40px);max-width:none;border-radius:0}}
+.one+.one{margin-top:88px}.one h2{font-size:clamp(1.75rem,3.6vw,2.75rem)}.one .wish{font-size:clamp(1.0625rem,2vw,1.375rem);line-height:1.4;margin:8px 0 22px;color:#d9cba9;max-width:38em}.one .wish i{font:italic 400 1em/1.4 var(--hand);color:var(--cream)}.one .len{margin-top:16px;color:#d9cba9}.one details{margin-top:4px}
+@media(max-width:760px){.one+.one{margin-top:60px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><a href="https://gokselkacar.github.io/#films">All my films</a></div>
+<h1>Two wishes</h1>
+<p class="lead">They had nothing in common, and both grew wings.</p>
+<section class="one"><h2>One More Turn</h2><p class="wish">The wish: <i>“Make me want a pencil.”</i></p>
+<div class="film"><video controls playsinline preload="none" poster="media/pencil-poster.webp" aria-label="One More Turn, a 20-second film with sound">
+<source src="media/pencil-480.mp4" type="video/mp4" media="(max-width:760px)"><source src="media/pencil-1080.mp4" type="video/mp4"></video></div>
+<p class="len">20 seconds, with sound</p><details><summary>Read a description of the film</summary><p>In warm daylight a yellow pencil turns in a brass sharpener. A shaving curls out and falls beside the other shavings. Together they open into the wings of a butterfly.</p><p>The butterfly flies the length of the pencil. It lands on the freshly cut wood and touches the black point with its tongue.</p></details></section>
+<section class="one"><h2>The Last Stitch</h2><p class="wish">The wish: <i>“Make me feel the moment an idea stops being only in my head and becomes real.”</i></p>
+<div class="film"><video controls playsinline preload="none" poster="media/moth-poster.webp" aria-label="The Last Stitch, a 20-second film with sound">
+<source src="media/moth-480.mp4" type="video/mp4" media="(max-width:760px)"><source src="media/moth-1080.mp4" type="video/mp4"></video></div>
+<p class="len">20 seconds, with sound</p><details><summary>Read a description of the film</summary><p>A wooden hoop holds dark green cloth. A red moth is stitched on it. A loose red thread pulls away and the whole moth comes apart.</p><p>One stitch catches in the cloth. It sinks almost out of sight, then rises again. The loop splits into two feelers.</p><p>The moth builds itself around them. It struggles to its feet, looks straight at us and opens its wings.</p></details></section>
+</div></header>
+<main>
+<section class="why"><div class="wrap"><div class="txt"><h2>How I made them</h2><div class="body"><p>I used to divide a list of shots among several AI agents. This time I gave each wish to two agents. No list. Each made a whole film without seeing the other’s work. I had four films to choose from.</p><p>I asked each agent to make the best 20 seconds it could. Then watch it with sound, name the three weakest parts and make them again. Do that at least four times. The final pictures for the moth film alone took almost eight hours on one Mac.</p></div></div></div></section>
+<section class="changed"><div class="wrap"><h2>What changed</h2>
+<div class="part"><p>In the first version the butterfly landed and the film was over. And the pencil I was supposed to want? It was small and in the shade. Now the camera comes close. The cut wood glows and the butterfly tastes the point.</p><figure><div class="strip"><div><b>First version</b><img src="media/pencil-1.webp" width="960" height="540" loading="lazy" alt="The butterfly sits on the pencil. The pencil is small and its point is in the shade."></div><div><b>Final version</b><img src="media/pencil-2.webp" width="960" height="540" loading="lazy" alt="Close up. The cut wood glows in the sun and the butterfly touches the black point with its tongue."></div></div></figure></div>
+<div class="part"><p>We kept the order of the shots in the moth film. In the first version the last loop of thread disappeared and two feelers grew in its place. Now the loop itself splits. A few fibres stretch between the ends and break. The two ends are the feelers.</p><figure><div class="strip"><div><b>First version</b><img src="media/moth-1.webp" width="960" height="540" loading="lazy" alt="A smooth red loop of thread stands on a small red body like a handle."></div><div><b>Final version</b><img src="media/moth-2.webp" width="960" height="540" loading="lazy" alt="The loop has parted. The two red ends stand up like feelers, and a few last fibres stretch between their tips."></div></div></figure></div>
+</div></section>
+<section class="changed"><div class="wrap"><div class="txt"><h2>The two I didn’t choose</h2><div class="body"><p>In “Height marks” a child’s shadow grows taller each year. The pencil marking the door frame gets shorter. I liked the story and the way one shot led to the next. But I never once went “wow”.</p><p>In “The foal” there’s a foal’s shadow on the wall before there’s a foal. Then a little wooden foal stands up into its shadow. I got halfway to “wow”. The shadows looked a little fake to me.</p></div></div>
+<figure><div class="strip"><div><b>Height marks</b><img src="media/not-1.webp" width="960" height="540" loading="lazy" alt="The shadow of a child against a painted wall and a white door frame. The shadow of a hand draws a pencil line above the child’s head."></div><div><b>The foal</b><img src="media/not-2.webp" width="960" height="540" loading="lazy" alt="A small wooden foal stands in the sun beside its own dark shadow on an old wall."></div></div></figure></div></section>
+<section class="notes"><div class="wrap">
+<div class="txt"><h2>Who did what</h2><div class="body"><p>I wanted the films to make me go “wow” without explaining a product. I chose a film made with code to show the level I wanted. I set the goal. An AI agent that plans the work with me used that goal to write the wishes and the rules. I watched the films at normal speed and chose two.</p><p>For each film, one AI agent came up with the idea, wrote the code and did the editing. The agent used code to build, colour, light and move everything in Blender. It wrote code for the sound too.</p></div></div>
+</div></section>
+</main>
+<footer class="end"><div class="wrap"><h2>What I learned</h2><p>The agent that plans the work with me suggested leaving one film out because both had wings. I saw two ways of being creative. I asked to show them side by side.</p>
+<a href="https://gokselkacar.github.io/#films">See all my films</a></div></footer>
+</body>
+</html>
