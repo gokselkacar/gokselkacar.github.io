@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Up one dollar | A film made with code</title>
+<meta name="description" content="I guessed right. The stock rose to $101. Why did my option lose value?">
+<meta name="theme-color" content="#071826">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIC0yIDM2IDM2IiBmaWxsPSJub25lIj4KICA8cmVjdCB4PSItMiIgeT0iLTIiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgcng9IjgiIGZpbGw9IiMxNDU5NDEiLz4KICA8ZyBzdHJva2U9IiNmYWY4ZWYiIHN0cm9rZS13aWR0aD0iMi42Ij4KICAgIDxwYXRoIGQ9Ik03IDE1aDZhNCA0IDAgMCAwIDQtNHYtMWE0IDQgMCAwIDEgNC00aDRNMTMgMTVhNCA0IDAgMCAxIDQgNHYyYTQgNCAwIDAgMCA0IDRoNCIvPgogICAgPGNpcmNsZSBjeD0iNSIgY3k9IjE1IiByPSIzIi8+CiAgICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjYiIHI9IjMiLz4KICAgIDxjaXJjbGUgY3g9IjI2IiBjeT0iMjUiIHI9IjMiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<link rel="canonical" href="https://gokselkacar.github.io/films/up-one-dollar/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Goksel Kacaroglu">
+<meta property="og:title" content="Up one dollar">
+<meta property="og:description" content="The stock went up a dollar, so why did my option lose $13.75?">
+<meta property="og:url" content="https://gokselkacar.github.io/films/up-one-dollar/">
+<meta property="og:image" content="https://gokselkacar.github.io/films/up-one-dollar/media/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing ball on a slope below a line of light.">
+<style>
+:root{--navy:#071826;--navy2:#10283a;--cream:#f3e2bd;--paper:#fbf4e6;--ink:#152230;--soft:#51606b;--red:#c8301b;--line:#15223030;
+--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;--hand:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 1.0625rem/1.55 var(--body);overflow-wrap:break-word}
+h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 32px}
+.top{background:var(--navy);color:var(--cream);padding-bottom:72px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}
+.bar a{min-height:44px;display:inline-flex;align-items:center}
+h1{max-width:11em;text-wrap:balance;font:800 clamp(2.75rem,7.4vw,5.75rem)/.98 var(--head);letter-spacing:-.045em;margin-top:min(5vh,44px)}
+.lead{font-size:clamp(1.1875rem,2.2vw,1.5rem);line-height:1.35;max-width:32em;margin:18px 0 32px}
+video{background:#000;aspect-ratio:16/9;border-radius:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:20px;font-size:1rem;color:#d9cba9}
+.meta p{max-width:36em}
+.meta a{color:var(--cream);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+details{margin-top:14px;color:#d9cba9;max-width:46em}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--cream)}
+summary::before{content:"+";font-size:1.4em;line-height:1;width:.7em}
+details[open] summary::before{content:"\2212"}
+details p+p{margin-top:12px}
+h2{font:800 clamp(2rem,4.6vw,3.25rem)/1.05 var(--head);letter-spacing:-.03em;text-wrap:balance}
+.made{padding:80px 0 0}
+.part{margin-top:64px}
+.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:start;margin-bottom:28px}
+h3{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em;text-wrap:balance}
+figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.looks b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.looks img+img{margin-top:12px}
+.looks img,.strip img{border-radius:3px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strip b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
+.brief{background:#fff;border-left:6px solid var(--red);padding:28px 32px}
+.brief p{font:italic 400 clamp(1.25rem,2.4vw,1.625rem)/1.4 var(--hand)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:32px;border-top:2px solid var(--ink);padding-top:20px}
+.who dt{font:700 1.1875rem/1.2 var(--head);margin-bottom:8px}
+.end{background:var(--navy);color:var(--cream);margin-top:104px;padding:80px 0 88px}
+.end p{font:700 clamp(1.5rem,3.4vw,2.375rem)/1.25 var(--head);letter-spacing:-.02em;max-width:26em;margin-top:18px}
+.end h2{font-size:1.125rem;letter-spacing:0;color:#d9cba9}
+.end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
+@media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.strip,.who{grid-template-columns:1fr}.who{gap:22px}
+.looks{grid-template-columns:1fr;gap:24px}.looks div>span{display:grid;grid-template-columns:1fr 1fr;gap:8px}.looks img+img{margin-top:0}.made{padding-top:72px}.part{margin-top:52px}.brief{padding:22px 20px}.top .film{margin:0 -20px}video{border-radius:0}}
+.task{padding:80px 0 0}.task p{font-size:clamp(1.1875rem,2vw,1.4375rem);line-height:1.45;max-width:36em;margin-top:18px}
+.tool{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;margin-top:72px}
+.tool h2{margin-bottom:10px}.say{font:700 1.25rem/1.3 var(--head);margin-bottom:14px}.use{font-weight:700;margin-top:14px}
+.num{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}.num dt{font-size:1rem;color:var(--soft)}.num dd{font:700 1.25rem/1.3 var(--head)}
+.notes{padding-top:40px}.notes .txt{margin:56px 0 0}
+@media(max-width:760px){.tool{grid-template-columns:1fr;margin-top:56px}.tool video{margin:0 -20px;width:calc(100% + 40px)}.task{padding-top:56px}}
+.body p{max-width:36em}.body p+p{margin-top:14px}
+.why{padding-top:80px}.why .txt{margin:0}
+.read{padding-top:32px}.read img{border-radius:4px}.read h2{margin-bottom:18px}.read p+p{margin-top:14px}
+.chart{padding-top:104px}.chart img{border:1px solid var(--line);border-radius:4px}
+.changed{padding-top:104px}.changed .part{margin-top:40px}.changed .part+.part{margin-top:64px}.changed .part>p{font-size:1.1875rem;line-height:1.45;max-width:36em;margin-bottom:24px}
+.chart figure{max-width:860px}.phone{display:none}
+.notes h2{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em}
+mark{background:#ffd84d;color:#152230;padding:1px 5px}.slot{outline:2px dashed var(--red);outline-offset:14px}
+@media(max-width:640px){.chart .phone{display:block;width:66%;margin-top:12px}}
+@media(max-width:760px){.paid figure{display:none}.changed .paid>p{margin-bottom:0}.why .txt,.chart .txt{row-gap:18px}.why{padding-top:56px}.why .txt{margin:0}.read{padding-top:0}.read .tool{margin-top:56px}.chart,.changed{padding-top:72px}.changed .part+.part{margin-top:48px}.read .tool>img{margin:0 -20px;width:calc(100% + 40px);max-width:none;border-radius:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><a href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">The project behind the film</a></div>
+<h1>Up one dollar</h1>
+<p class="lead">The stock went up a dollar, so why did my option lose $13.75?</p>
+<div class="film"><video controls playsinline preload="none" poster="media/poster.webp" aria-label="Up one dollar, a 56-second film with sound">
+<source src="media/up-one-dollar-480.mp4" type="video/mp4" media="(max-width:760px)"><source src="media/up-one-dollar-1080.mp4" type="video/mp4"></video></div>
+<div class="meta"><p>56 seconds, with sound. A simulated option trade. We drew every frame with code alone. An AI tool made the sound.</p></div>
+<details><summary>Read a description of the film</summary>
+<p>The Options Master chart rises to $100, then goes dark. A sentence lights up. “I think this stock will go up.” The letters flow into the price line, run along it and become the first glass candle.</p><p>Four glass candles climb to $101. “I was right.” The camera falls to a glowing ball just below a line of light. The label says −$13.75. “I still lost money.” Then the film goes back four days.</p><p>The glowing ball is the option. “I paid $205” marks the line of light. Rocky hills above it show gains. Smooth dark ground below shows losses.</p><p>The candles climb, and the ball rises with them. “If people still expected big moves...” the option would be worth $252.89. Gold strings fan out from the last candle. But as people expect smaller moves, the strings draw together. The ball rolls down their path below the light. After four days the stock is at $101, but the option is worth $191.25, down $13.75.</p><p>The “Profit and loss” chart shows the loss in hatched red. The stock stays at $101. A red glass question mark grows from a copy of the red dot. “What if expected moves had stayed the same?”</p><p>The dot from the question mark lands on the handle of the app’s real “Exit IV (%)” slider. The words “expected swings” appear below the label. A pointer drags the slider from 6% to 10.62%. The chart shifts from a loss in red to a gain in green. Break-even moves from $101.18 to $100.23. The gain is $47.89.</p><p>The camera pulls back to show the whole window. “This was only a test. Now I decide.” The person writes, “The price can rise and I can still lose. I'll wait.” The app says “Pass saved. No position opened.” The film ends with “Change one assumption at a time.”</p></details>
+</div></header>
+<main>
+<section class="why"><div class="wrap"><div class="txt"><h2>Why a right guess can still lose money</h2><div class="body"><p>I pay $205 for an option that can gain value as the stock rises. A big rise could earn me a lot. Even a huge fall can’t cost me more than $205.</p><p>When people expect smaller moves, a big rise looks less likely. So does a big fall, but my loss already has a limit. That smaller chance of a big gain is worth less.</p><p>My app uses “IV” for implied volatility. It measures how much people expect the stock to move.</p><p>In four days the stock climbs from $100 to $101. IV drops from 10.62% to 6%. My option falls to $191.25. With IV unchanged, it would be worth $252.89 at the same stock price.</p></div></div></div></section>
+<section class="read"><div class="wrap"><div class="tool"><img src="media/read.webp" width="1280" height="720" loading="lazy" alt="Rocky hills above a bright line and smooth dark ground below it. A green glowing ball floats above the line. Gold strings fan out from a glass candle. On the line it says “I paid $205”."><div class="body"><h2>How to read the picture</h2><p>The height of the land shows my gain or loss.</p><p>Above the line of light I’m ahead. Below it I’m down.</p><p>The glowing ball is my option.</p><p>Gold strings show possible paths for the stock price. They spread out when people expect big moves. We bring them together in one line, though people still expect some movement.</p></div></div></div></section>
+<section class="chart"><div class="wrap"><div class="txt"><h2>The new “Profit and loss” chart</h2><div class="body"><p>While making the film, I asked why it showed none of the app’s charts. The app drew gains and losses only as thin lines, seen from far away. That’s what led to the new “Profit and loss” chart. Now I can see my break-even point move past $101 while the stock stays put.</p><p>AI viewers seeing the film for the first time had to guess what “Exit IV” meant. We added “expected swings” below the label in the app. Then we recorded that scene again.</p></div></div><figure><picture><source media="(max-width:640px)" srcset="media/chart-near.webp" width="1060" height="956"><img src="media/chart.webp" width="1720" height="1255" loading="lazy" alt="The “Profit and loss” chart in Options Master. The loss side is hatched red, the profit side green. At a stock price of $101 the result is −$13.75. An arrow shows the break-even point moving right, to $101.18. Exit IV is set to 6%."></picture><img class="phone" src="media/chart-iv.webp" width="912" height="288" loading="lazy" alt="The Exit IV control below the chart, set to 6. Under its name stands “expected swings”."></figure></div></section>
+<section class="changed"><div class="wrap"><h2>What I changed</h2>
+<div class="part"><p>To me, a black strip of text under the picture made it look like any demo. We put the words in the picture. Now the first sentence builds the first glass candle.</p><figure><div class="strip"><div><b>Before</b><img src="media/words-before.webp" width="960" height="540" loading="lazy" alt="The older opening. A white price chart, with “I think this stock will go up.” typed below it on black."></div><div><b>After</b><img src="media/words-after.webp" width="960" height="540" loading="lazy" alt="The new opening. The same sentence glows inside the chart, which is now dark green glass."></div></div></figure></div>
+<div class="part paid"><p>Viewers saw the loss but missed what I’d paid. We put “I paid $205” right on the line of light.</p><figure><div class="strip"><div><b>Before</b><img src="media/paid-before.webp" width="960" height="540" loading="lazy" alt="The older film. The ball floats high on a green post beside “+$47.89”. Nothing on the line of light says what the option cost."></div><div><b>After</b><img src="media/paid-after.webp" width="960" height="540" loading="lazy" alt="The film now. The ball stands above the line of light, and “I paid $205” is written along the line."></div></div></figure></div>
+<div class="part"><p>The strings met in one place and the ball fell elsewhere. It felt chaotic to me. Now the strings form the path the ball rolls down.</p><figure><div class="strip"><div><b>Before</b><img src="media/strings-before.webp" width="960" height="540" loading="lazy" alt="The older film. Loose gold strings stretch to the right at the top. The red ball has fallen along a separate line far below them."></div><div><b>After</b><img src="media/strings-after.webp" width="960" height="540" loading="lazy" alt="The film now. The strings have become one straight gold line, and the red ball is at its lower end."></div></div></figure></div>
+<div class="part"><p>I couldn’t finish reading one shot before it disappeared. It had eight pieces of text. The AI viewers missed that problem when they looked at stills. Now that shot has three.</p><figure><div class="strip"><div><b>Before</b><img src="media/crowded-before.webp" width="960" height="540" loading="lazy" alt="The older shot. Eight pieces of text surround the ball: a title, three dollar amounts, two labels and two comparisons."></div><div><b>After</b><img src="media/crowded-after.webp" width="960" height="540" loading="lazy" alt="The shot now. Three pieces of text remain: “I paid $205”, “What happened” and “−$13.75”."></div></div></figure></div>
+</div></section>
+<section class="notes"><div class="wrap">
+<div class="txt"><h2>What is true in it</h2><div class="body"><p>Options Master, my learning app, calculates every number on screen and the ball’s height in every frame. We cropped and lit real app screens. The stock is fictional. The numbers are model estimates. The film gives no investment advice.</p></div></div>
+<div class="txt"><h2>Who did what</h2><div class="body"><p>I had the idea, set the standard and made the final decisions. I pointed out what didn’t work. One AI model directed the film, wrote the story and briefs and checked the work. Others wrote the scene code and made the sound. Fresh AI viewers reviewed the cuts.</p></div></div>
+</div></section>
+</main>
+<footer class="end"><div class="wrap"><h2>What I learned</h2><p>At normal speed, I saw the ball, candles and strings all doing different things at once. Now each action leads to the next. I give people one new thing to read at a time.</p>
+<a href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">See the project: Options Master</a></div></footer>
+</body>
+</html>

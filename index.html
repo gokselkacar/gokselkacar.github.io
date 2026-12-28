@@ -268,6 +268,7 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .films { margin-top: 72px; scroll-margin-top: 24px; }
 .films > h2 { font-size: 1.625rem; line-height: 1.18; letter-spacing: -.018em; }
 .film { display: grid; grid-template: "v t" 1fr "v w" auto "v f" auto "v u" auto "v l" 1fr / minmax(0, 1.72fr) minmax(0, 1fr); column-gap: 48px; margin-top: 20px; padding: 0 44px 0 0; background: #071826; color: #f3e2bd; border-radius: 4px; overflow: hidden; }
+.film + .film { margin-top: 28px; }
 .film .screen { grid-area: v; position: relative; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #071826; }
 .film .screen span { position: absolute; left: 18px; bottom: 16px; display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; border-radius: 99px; background: #071826d9; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -775,6 +776,14 @@ footer { margin-top: 26px; }
   <p class="uses">Made with Manim, HyperFrames, Remotion, Three.js, Blender and AI</p>
   <div class="links"><a class="go" href="films/five-ways/">Watch the film</a></div>
 </article>
+<article class="film item" aria-labelledby="up-one-dollar">
+  <h3 id="up-one-dollar">Up one dollar<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h3>
+  <div class="screen"><video muted playsinline preload="none" poster="films/up-one-dollar/media/roll.webp" src="films/up-one-dollar/media/roll.mp4" data-once aria-hidden="true" tabindex="-1"></video><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>0:56</span></div>
+  <p class="what">A 56-second film about a simulated option trade</p>
+  <p class="found">I guessed right. The stock rose to $101. Why did my option lose value?</p>
+  <p class="uses">Made with Blender, Python, JavaScript and AI, including the sound.</p>
+  <div class="links"><a class="go" href="films/up-one-dollar/">Watch the film</a><a class="code" href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">See the project</a></div>
+</article>
 </section>
 
 <section class="flow" aria-labelledby="workflow">
@@ -821,6 +830,7 @@ footer { margin-top: 26px; }
     <div><dt>Does this invoice match?</dt><dd>SQL rules, SQLite, Python scoring, eight AI models (two local, six hosted)</dd></div>
     <div><dt>Twelve (film)</dt><dd>Blender, Python, an AI sound tool</dd></div>
     <div><dt>One scene, five ways to code it (film)</dt><dd>Manim, HyperFrames, Remotion, Three.js, Blender, Python, an AI sound tool</dd></div>
+    <div><dt>Up one dollar (film)</dt><dd>Blender and Python for the landscape, JavaScript in a browser for the app screens, an AI sound tool</dd></div>
   </dl>
 </section>
 </main>
