@@ -298,12 +298,20 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .five .what { grid-area: w; margin-top: 10px; color: var(--soft); }
 .five .found { grid-area: f; margin-top: 12px; text-wrap: pretty; }
 .five .links { grid-area: l; align-self: start; margin-top: 10px; }
-.five .board { grid-area: p; padding: 22px 32px 20px; }
-.five th, .five td { width: 22%; padding: 11px 0; vertical-align: middle; line-height: 1.3; }
-.five th:first-child { width: 34%; padding-right: 16px; }
-.five thead th { padding: 0 0 12px; border-top: 0; vertical-align: bottom; }
+.five .board { grid-area: p; position: relative; z-index: 2; padding: 22px 32px 20px; pointer-events: none; }
+.five th, .five td { width: auto; padding: 11px 0; border: 0; line-height: 1.3; }
+.five th:first-child { padding-right: 16px; }
+.five thead th { padding: 0 0 12px; }
 .five thead b { display: block; font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
 .five td b { font-weight: 600; }
+/* Each row opens its own task. The rows are grids because Safari cannot place a click area over a table row. */
+.five table, .five thead, .five tbody { display: block; }
+.five tr { position: relative; display: grid; grid-template-columns: 34fr 22fr 22fr 22fr; align-items: center; border-top: 1px solid var(--line); }
+.five thead tr { align-items: end; border-top: 0; }
+.five .open::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.five .open { pointer-events: auto; }
+.five .open:focus-visible { outline: 0; }
+.five .open:focus-visible::after { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 3px; }
 .miss { display: flex; align-items: center; gap: 4px; height: 14px; margin-top: 3px; }
 .miss i { width: 10px; height: 10px; border-radius: 50%; background: var(--rust); }
 .miss svg { width: 15px; height: 15px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -321,9 +329,8 @@ thead th { font-size: .9375rem; color: var(--soft); }
 /* Phones: the task on its own line, the three scores under it */
 @container page (max-width: 36em) {
   .five .board { padding: 6px 18px 16px; }
-  .five table, .five thead, .five tbody { display: block; }
-  .five tr { display: grid; grid-template: "a a a" auto "b c d" auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 1rem; }
-  .five thead tr { grid-template-rows: auto; grid-template-areas: "b c d"; border-top: 0; }
+  .five tr { align-items: start; grid-template: "a a a" auto "b c d" auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 1rem; }
+  .five thead tr { align-items: start; grid-template-rows: auto; grid-template-areas: "b c d"; }
   .five th, .five td, .five th:first-child { width: auto; padding: 0; border: 0; white-space: normal; }
   .five thead th { font-size: .875rem; vertical-align: top; }
   .five thead b { font-size: 1rem; }
@@ -511,6 +518,8 @@ footer { margin-top: 26px; }
   .item:is(:hover, :has(.go:focus-visible)) .to { opacity: 1; }
   .item:is(:hover, :has(.go:focus-visible)) .go:not(.main) { text-decoration-thickness: 2px; }
   .item:is(:hover, :has(.go:focus-visible)) .main { background: #0d392b; }
+  .five tbody tr:hover { background: var(--sheet); }
+  .five tbody tr:hover .open { color: var(--green); text-decoration-thickness: 2px; }
   .demos a:hover { border-color: var(--green); background: #fff; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -800,11 +809,11 @@ footer { margin-top: 26px; }
     <table role="table" aria-label="Correct answers in five tasks">
       <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Task</th><th role="columnheader" scope="col"><b>Qwen4</b> On my Mac</th><th role="columnheader" scope="col"><b>DeepSeek</b> Company servers</th><th role="columnheader" scope="col"><b>GLM</b> Company servers</th></tr></thead>
       <tbody role="rowgroup">
-      <tr role="row"><th role="rowheader" scope="row">Check a how-to guide<sup>1</sup></th><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Find the rule for a date</th><td role="cell"><b>36/40</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>39/40</b><span class="miss" aria-hidden="true"><i></i></span></td><td role="cell"><b>39/40</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Catch a wrong product fact<sup>2</sup></th><td role="cell"><b>20/20</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>16/20</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>20/20</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Sort customer messages</th><td role="cell"><b>33/34</b><span class="miss" aria-hidden="true"><i></i></span></td><td role="cell"><b>29/34</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>33/34</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
-      <tr role="row"><th role="rowheader" scope="row">Judge risk, not tone</th><td role="cell"><b>64/64</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>64/64</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>63/64</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><a class="open" href="how-i-work/comparison/#guide">Check a how-to guide</a><sup>1</sup></th><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>32/32</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><a class="open" href="how-i-work/comparison/#recall">Find the rule for a date</a></th><td role="cell"><b>36/40</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>39/40</b><span class="miss" aria-hidden="true"><i></i></span></td><td role="cell"><b>39/40</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><a class="open" href="how-i-work/comparison/#listings">Catch a wrong product fact</a><sup>2</sup></th><td role="cell"><b>20/20</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>16/20</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>20/20</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><a class="open" href="how-i-work/comparison/#desk">Sort customer messages</a></th><td role="cell"><b>33/34</b><span class="miss" aria-hidden="true"><i></i></span></td><td role="cell"><b>29/34</b><span class="miss" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></td><td role="cell"><b>33/34</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
+      <tr role="row"><th role="rowheader" scope="row"><a class="open" href="how-i-work/comparison/#tone">Judge risk, not tone</a></th><td role="cell"><b>64/64</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>64/64</b><span class="miss" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9"/></svg></span></td><td role="cell"><b>63/64</b><span class="miss" aria-hidden="true"><i></i></span></td></tr>
       </tbody>
     </table>
     <p class="key"><span class="miss" aria-hidden="true"><i></i></span> One red dot is one miss.</p>
