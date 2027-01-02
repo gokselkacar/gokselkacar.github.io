@@ -104,12 +104,13 @@ main section{position:relative}
 .tabs button span{display:block;margin-top:4px;font-size:1rem;line-height:1.45}
 .tabs button[aria-pressed=true]{color:#fff;border-color:#e8562a}
 .unused{background:#171310;color:#f4eee1;padding:clamp(56px,8vw,112px) 0 0}
-.look{margin:0;position:relative}
-.look video{display:block;width:100%;height:100%;object-fit:cover;background:#333}
-.look.one{margin-top:clamp(28px,4vw,56px);height:min(56.25vw,88vh)}
+.look{margin:0;display:flex;flex-direction:column}
+.look video{display:block;width:100%;object-fit:cover;background:#333}
+.look.one{margin-top:clamp(28px,4vw,56px)}
+.look.one video{aspect-ratio:16/9}
 .two{display:grid;grid-template-columns:1fr 1fr}
-.two .look{aspect-ratio:16/10}
-.look figcaption{position:absolute;left:0;bottom:0;max-width:min(30em,86%);padding:16px 22px 18px;background:#171310;color:#f4eee1;font-size:1.05rem;line-height:1.45}
+.two video{aspect-ratio:16/10}
+.look figcaption{padding:18px clamp(20px,3vw,48px) 26px;color:#f4eee1;font-size:1.05rem;line-height:1.45}
 .look figcaption b{display:block;font-size:1.35rem;letter-spacing:-.015em;margin-bottom:2px}
 .sounds{background:#eee7d9;color:#1d1916;padding:clamp(56px,8vw,112px) 0}
 .sounds .board{width:calc(100vw - 2*clamp(20px,3vw,48px));max-width:1720px;margin-left:50%;transform:translateX(-50%)}
@@ -125,7 +126,7 @@ main section{position:relative}
 .sound b{display:block;margin-top:10px;font-size:1.125rem;letter-spacing:-.01em}
 .sound:focus-visible,.tabs button:focus-visible{outline:3px solid #b23a12;outline-offset:4px}
 .tabs button:focus-visible{outline-color:#ffb08f}
-@media(max-width:760px){.tabs{grid-template-columns:1fr 1fr;gap:6px 18px}.look.one{height:auto}.look.one video{aspect-ratio:16/10}.two{grid-template-columns:1fr}.look{display:flex;flex-direction:column}.two .look{aspect-ratio:auto}.two video{aspect-ratio:16/10}.look figcaption{position:static;max-width:none}.board{grid-template-columns:1fr 1fr}.layers canvas{height:auto;aspect-ratio:4/3}}
+@media(max-width:760px){.tabs{grid-template-columns:1fr 1fr;gap:6px 18px}.two{grid-template-columns:1fr}.board{grid-template-columns:1fr 1fr}.layers canvas{height:auto;aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){.sound i{transition:none}}
 .hear{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;font-size:1.0625rem;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .hear svg{width:24px;height:24px;fill:currentColor}.hear .w{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;opacity:.25}.hear[aria-pressed=true] .w{opacity:1}
@@ -151,7 +152,7 @@ main section{position:relative}
 <div class="wrap"><button type="button" class="hear" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z"/><path class="w" d="M13 7.2a4 4 0 010 5.6M15.2 5a7 7 0 010 10"/></svg><span>Turn on the sound</span></button></div>
 <div id="ink"></div></section>
 <section class="layers big"><div class="wrap"><h2>Build the wave</h2><p class="say">Code drew every picture of the ink, without a camera. For this page we took the wave apart, so you can put it back together.</p></div>
-<canvas width="1600" height="900" role="img" aria-label="The wave of orange ink from the start of the film, shown in layers"></canvas><video muted loop playsinline preload="none" data-large="media/layers-2560.mp4" data-small="media/layers-1280.mp4"></video>
+<canvas width="1600" height="900" role="img" aria-label="The wave of orange ink from the start of the film, shown in layers"></canvas><video muted loop playsinline preload="none" data-huge="media/layers-3840.mp4" data-large="media/layers-2560.mp4" data-small="media/layers-1280.mp4"></video>
 <div class="wrap"><input type="range" min="0" max="3" step="0.01" value="0" aria-label="Layers of the wave, from bare shape to finished film"><div class="tabs"><button type="button" data-k="0" aria-pressed="false"><b>Shape</b><span>Formulas push the ink into folds.</span></button><button type="button" data-k="1" aria-pressed="false"><b>Colour</b><span>Orange ink, wood and paper.</span></button><button type="button" data-k="2" aria-pressed="false"><b>Wet ink</b><span>Light from a window, air bubbles and loose paper fibres.</span></button><button type="button" data-k="3" aria-pressed="false"><b>The film</b><span>Each picture blends 96 views through a virtual lens.</span></button></div></div></section>
 <section class="unused big"><div class="wrap"><h2>Three ideas we didn’t use</h2><p class="say">We tried the same mistake in four ways. Ink won, because one plate prints the whole order once for each line, just as the code counted it. The tower and the van were still pictures. We set them in motion for this page.</p></div>
 <figure class="look one"><video muted playsinline loop preload="none" poster="media/look-tower.webp" src="media/look-tower.mp4" aria-label="Floors made of large concrete numbers, each saying $9.50, rise out of the ground beside the receipt of order 324"></video><figcaption><b>Concrete tower</b>Each line of order 324 adds a floor with the whole total. Nothing shows why it grows.</figcaption></figure>

@@ -9,19 +9,19 @@
   let at = +r.value, goal = at, on = false, drag = false, toured = false, tour = 0;
   const cell = (k, x0, x1) => { const w = v.videoWidth / 2, h = v.videoHeight / 2; if (!w || x1 <= x0) return; const a = x0 / cv.width, b = x1 / cv.width; g.drawImage(v, (k % 2 + a) * w + 1, (k >> 1) * h + 1, (b - a) * w - 2, h - 2, x0, 0, x1 - x0, cv.height); };
   const draw = () => { const lo = Math.min(2, Math.floor(at)), f = at - lo, x = Math.round(f * cv.width); cell(lo, x, cv.width); cell(lo + 1, 0, x); if (f > .002 && f < .998) { g.fillStyle = '#fff'; g.fillRect(x - 1.5, 0, 3, cv.height); } const n = Math.round(at); tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === n)); };
-  const size = () => { const w = Math.min(1600, Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1))); if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * 9 / 16); } };
+  const size = () => { const w = Math.min(2560, Math.round(cv.clientWidth * Math.min(2, devicePixelRatio || 1))); if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * 9 / 16); } };
   const go = (n, soft) => { tour = 0; goal = n; if (!soft || still) at = n; r.value = n; if (!on || still) draw(); };
   let last = 0; const loop = t => { if (!on) return; const d = Math.min(.05, (t - last) / 1000 || 0); last = t;
     if (tour) { const s = (t - tour) / 1000, k = Math.min(3, Math.floor(s / 1.7)), q = Math.min(1, Math.max(0, (s - k * 1.7 - .7))); at = goal = Math.min(3, k + q * q * (3 - 2 * q)); r.value = at; if (at >= 3) tour = 0; }
     else if (at !== goal) { const m = goal - at; at = Math.abs(m) < .004 ? goal : at + m * (1 - Math.exp(-d * 7)); }
     draw(); requestAnimationFrame(loop); };
-  const run = async () => { size(); if (!v.src) { v.src = innerWidth < 761 ? v.dataset.small : v.dataset.large; } if (still) { v.addEventListener('loadeddata', () => { v.currentTime = 2.7; }, { once: true }); v.addEventListener('seeked', draw); return; } on = true; v.play().catch(() => {}); if (!toured) { toured = true; await new Promise(f => v.readyState > 1 ? f() : v.addEventListener('loadeddata', f, { once: true })); if (goal === 0) tour = performance.now(); } requestAnimationFrame(loop); };
+  const run = async () => { size(); if (!v.src) { v.src = innerWidth < 761 ? v.dataset.small : cv.clientWidth * (devicePixelRatio || 1) > 1700 && !/^Apple/.test(navigator.vendor) /* Safari draws the largest file too slowly */ ? v.dataset.huge : v.dataset.large; } if (still) { v.addEventListener('loadeddata', () => { v.currentTime = 2.7; }, { once: true }); v.addEventListener('seeked', draw); return; } on = true; v.play().catch(() => {}); if (!toured) { toured = true; await new Promise(f => v.readyState > 1 ? f() : v.addEventListener('loadeddata', f, { once: true })); if (goal === 0) tour = performance.now(); } requestAnimationFrame(loop); };
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) run(); else { on = false; v.pause(); } }), { threshold: .3 }).observe(cv);
   addEventListener('resize', () => { size(); draw(); });
-  r.addEventListener('input', () => { tour = 0; at = goal = +r.value; draw(); });
+  r.addEventListener('input', () => { tour = 0; at = goal = +r.value; if (!on || still) draw(); });
   r.addEventListener('change', () => { const n = Math.round(at); if (Math.abs(at - n) < .12) go(n, true); });
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i, true)));
-  const from = e => { const b = cv.getBoundingClientRect(); tour = 0; at = goal = Math.max(0, Math.min(3, (e.clientX - b.left) / b.width * 3)); r.value = at; draw(); };
+  const from = e => { const b = cv.getBoundingClientRect(); tour = 0; at = goal = Math.max(0, Math.min(3, (e.clientX - b.left) / b.width * 3)); r.value = at; if (!on || still) draw(); };
   cv.addEventListener('pointerdown', e => { drag = true; cv.setPointerCapture(e.pointerId); from(e); }); cv.addEventListener('pointermove', e => { if (drag) from(e); });
   ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { drag = false; }));
 
