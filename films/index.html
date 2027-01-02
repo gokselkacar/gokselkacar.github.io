@@ -20,31 +20,50 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pictures from six videos: a pencil and a moth, a stack of cartons, an app in the sea, falling cartons, $28.50 in wet ink and a landscape made from option prices.">
 <style>
-:root{--bg:#0e0f0e;--fg:#f4eee1;--soft:#b9b3a6;--line:#f4eee126;--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+:root{--bg:#0e0f0e;--fg:#f4eee1;--soft:#b9b3a6;--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--m:56px;--gut:72px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:500 1.0625rem/1.5 var(--body);overflow-wrap:break-word}
-h1,p,ul{margin:0;padding:0}ul{list-style:none}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid #7db4ff;outline-offset:4px;border-radius:4px}
-.wrap{max-width:1320px;margin:auto;padding:0 32px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}
-.bar a{min-height:44px;display:inline-flex;align-items:center}
-h1{font:800 clamp(2.75rem,8vw,6.5rem)/.96 var(--head);letter-spacing:-.045em;margin-top:min(6vh,56px)}
-.lead{max-width:38em;margin:20px 0 44px;color:var(--soft);font-size:1.125rem;text-wrap:pretty}
-.all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.all a{display:flex;flex-direction:column;height:100%;background:var(--c);border-radius:6px;overflow:hidden;text-decoration:none;outline:1px solid var(--line)}
-.all a:focus-visible{outline:3px solid #7db4ff}
-.screen{position:relative;display:block;overflow:hidden}
-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.len{position:absolute;left:16px;bottom:14px;display:flex;align-items:center;gap:8px;padding:6px 13px 6px 10px;border-radius:99px;background:#0e0f0ee0;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums}
-.len svg{width:14px;height:14px;fill:currentColor}
-.txt{display:flex;flex-direction:column;flex:1;padding:22px 26px 26px}
-strong{font:700 clamp(1.5rem,2.3vw,2rem)/1.12 var(--head);letter-spacing:-.025em;text-wrap:balance}
-.what{margin-top:6px;color:var(--soft)}.say{margin-top:12px;max-width:34em;text-wrap:pretty}.uses{margin-top:auto;padding-top:14px;color:var(--soft);font-size:.9375rem}
-@media(hover:hover){.all a:hover video{transform:scale(1.025)}.all a:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
-footer.wrap{margin-top:64px;border-top:1px solid var(--line);padding:20px 0 48px;width:calc(100% - 64px);max-width:1256px}footer a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:760px){.wrap{padding:0 20px}footer.wrap{width:calc(100% - 40px)}.all{grid-template-columns:1fr;gap:24px}.lead{margin-bottom:32px}.txt{padding:18px 20px 22px}}
-@media(prefers-reduced-motion:reduce){video{transition:none}}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 clamp(1.0625rem,.62rem + .5vw,1.3125rem)/1.45 var(--head);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1640px;margin:auto;padding:0 var(--m)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:12px;font-size:1.0625rem}
+.bar a,footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+h1{font:800 clamp(5rem,8.1vw,9.5rem)/.94 var(--head);letter-spacing:-.05em;margin:clamp(10px,1.6vh,26px) 0 0 -.038em}
+.lead{max-width:45em;margin-top:clamp(14px,1.1vw,22px);color:var(--fg);font-size:clamp(1.1875rem,.85rem + .42vw,1.5rem);line-height:1.42;text-wrap:pretty}
+header{padding-bottom:calc(72px + var(--rest))!important;--rest:clamp(62px,4.9vw,88px)}
+.all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:96px var(--gut);padding-bottom:120px!important}
+.all li:nth-child(even){position:relative;top:72px}
+.all a{display:block;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.pic{display:block;aspect-ratio:16/9;background:#1a1a18 center/cover;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+h2{font:800 clamp(2.25rem,3.9vw,4.25rem)/.95 var(--head);letter-spacing:-.045em;margin:20px 0 12px -.012em;max-width:11.5em;text-wrap:balance}
+.what{font-weight:700;display:flex;gap:14px;align-items:baseline}
+.len{white-space:nowrap;font-variant-numeric:tabular-nums}
+.say{margin-top:8px;max-width:27rem;max-width:26em;text-wrap:pretty}
+.uses{margin-top:8px;color:var(--soft);font-size:max(.9375rem,.88em);max-width:30em;text-wrap:pretty}
+.go{display:inline-flex;align-items:center;gap:11px;height:48px;padding:0 22px 0 19px;margin-top:20px;border:2px solid;border-radius:24px;font-size:1.0625rem;font-weight:700;line-height:1;white-space:nowrap}
+.go::before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+html:not(.gl) .all a:is(:hover,:focus-visible) .go{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+footer.wrap{padding-top:72px;padding-bottom:64px;font-size:1.0625rem}
+a:focus-visible{outline:3px solid #7db4ff;outline-offset:4px;border-radius:4px}.all a:focus-visible{outline-offset:8px;border-radius:0}
+#stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;pointer-events:none;z-index:2;visibility:hidden}
+.gl #stage{visibility:visible}
+#ring{position:absolute;z-index:3;pointer-events:none;outline:3px solid #7db4ff;outline-offset:var(--o,8px);box-shadow:0 0 0 calc(var(--o,8px) + 6px) #0e0f0e99;display:none}
+.gl #ring.on{display:block}
+html:not(.gl) .all a:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(max-width:1000px){:root{--m:36px;--gut:40px}h1{font-size:clamp(4.25rem,11vw,7rem)}header{--rest:58px}}
+@media(max-width:760px){
+ :root{--m:20px}
+ .bar{padding-top:4px}
+ header{padding-bottom:calc(40px + var(--rest))!important;--rest:62px}
+ h1{font-size:13.4vw;line-height:.95;margin-top:6px;white-space:nowrap}
+ .lead{font-size:1.125rem;margin-top:12px}
+ .all{display:block;padding-bottom:0!important}.all li{margin-bottom:76px}.all li:nth-child(even){top:0}
+ h2{font-size:11.2vw;margin-top:16px}
+ .what{display:block}.len{display:block}
+ footer.wrap{padding-top:0;padding-bottom:34vh}
+}
 </style>
 </head>
 <body>
@@ -54,33 +73,21 @@ footer.wrap{margin-top:64px;border-top:1px solid var(--line);padding:20px 0 48px
 <p class="lead">My videos show a creative side of AI that many people haven’t seen yet. I direct the AI agents that create them. I set the goal, watch every cut and push the agents to meet my standards.</p>
 </header>
 <main class="wrap"><ul class="all">
-<li style="--c:#35100e"><a href="two-wishes/">
-<span class="screen"><video muted playsinline preload="none" poster="two-wishes/media/both.webp" src="two-wishes/media/both.mp4" aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>2 × 0:20</span></span>
-<span class="txt"><strong>Two wishes</strong><span class="what">Two 20-second films made with code</span><span class="say">One wish was to want a pencil and the other was to feel an idea become real. Both grew wings.</span><span class="uses">Made with Blender, Python and AI, including the sound.</span></span></a></li>
-<li style="--c:#2a1a12"><a href="twelve/">
-<span class="screen"><video muted playsinline preload="none" poster="twelve/media/dive.webp" src="twelve/media/dive.mp4" aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>1:06</span></span>
-<span class="txt"><strong>Twelve</strong><span class="what">A one-minute film made with code</span><span class="say">The order, the delivery note and the invoice all say 12 cartons. The invoice is still $151.01 too high. Can you spot what ten automatic checks missed?</span><span class="uses">Made with Blender, Python and AI, including the sound.</span></span></a></li>
-<li style="--c:#062c36"><a href="above-water/">
-<span class="screen"><video muted playsinline preload="none" poster="above-water/media/days.webp" src="above-water/media/days.mp4" aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>0:34</span></span>
-<span class="txt"><strong>Above water</strong><span class="what">A 34-second demo of my app for simulating option trades</span><span class="say">I drag the days forward in Options Master. The sun races across the sky and my profit shrinks.</span><span class="uses">Made with JavaScript, Python and AI, including the sound.</span></span></a></li>
-<li style="--c:#1b2a35"><a href="five-ways/">
-<span class="screen"><video muted playsinline preload="none" poster="five-ways/media/fall.webp" src="five-ways/media/fall.mp4" aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>0:46</span></span>
-<span class="txt"><strong>One scene, five ways to code it</strong><span class="what">A 46-second film comparing five free tools</span><span class="say">I had the same 10-second scene of falling cartons coded five ways. See what each tool made easy, what was hard and how long each scene took to render.</span><span class="uses">Made with Manim, HyperFrames, Remotion, Three.js, Blender and AI</span></span></a></li>
-<li style="--c:#171310"><a href="wet-ink/">
-<span class="screen"><video muted playsinline preload="none" poster="wet-ink/media/pulls.webp" src="wet-ink/media/pulls.mp4" aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>0:23</span></span>
-<span class="txt"><strong>Wet ink</strong><span class="what">A 23-second film about a real AI mistake</span><span class="say">One $9.50 order became $28.50. Why did the first test pass?</span><span class="uses">Made with Three.js, Metal, Python and AI, including the sound.</span></span></a></li>
-<li style="--c:#0c2419"><a href="up-one-dollar/">
-<span class="screen"><video muted playsinline preload="none" poster="up-one-dollar/media/roll.webp" src="up-one-dollar/media/roll.mp4" aria-hidden="true" tabindex="-1"></video><span class="len"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>0:56</span></span>
-<span class="txt"><strong>Up one dollar</strong><span class="what">A 56-second film about a simulated option trade</span><span class="say">I guessed right. The stock rose to $101. Why did my option lose value?</span><span class="uses">Made with Blender, Python, JavaScript and AI, including the sound.</span></span></a></li>
+<li><a href="wet-ink/" data-world="ink"><span class="pic"><img src="assets/ink0.webp" alt="" width="1280" height="720"></span>
+<h2>Wet ink</h2><p class="what"><span class="len">0:23</span><span>A 23-second film about a real AI mistake</span></p><p class="say">One $9.50 order became $28.50. Why did the first test pass?</p><p class="uses">Made with Three.js, Metal, Python and AI, including the sound.</p><span class="go">Watch the film</span></a></li>
+<li><a href="two-wishes/" data-world="wishes"><span class="pic"><img src="assets/wishes.webp" alt="" width="1280" height="720"></span>
+<h2>Two wishes</h2><p class="what"><span class="len">2 × 0:20</span><span>Two 20-second films made with code</span></p><p class="say">One wish was to want a pencil and the other was to feel an idea become real. Both grew wings.</p><p class="uses">Made with Blender, Python and AI, including the sound.</p><span class="go">Watch the films</span></a></li>
+<li><a href="twelve/" data-world="dust" data-clip="assets/twelve.mp4"><span class="pic"><img src="assets/twelve.webp" alt="" width="1280" height="720"></span>
+<h2>Twelve</h2><p class="what"><span class="len">1:06</span><span>A one-minute film made with code</span></p><p class="say">The order, the delivery note and the invoice all say 12 cartons. The invoice is still $151.01 too high. Can you spot what ten automatic checks missed?</p><p class="uses">Made with Blender, Python and AI, including the sound.</p><span class="go">Watch the film</span></a></li>
+<li><a href="above-water/" data-world="sea"><span class="pic"><img src="assets/sea.webp" alt="" width="1280" height="720"></span>
+<h2>Above water</h2><p class="what"><span class="len">0:34</span><span>A 34-second demo of my app for simulating option trades</span></p><p class="say">I drag the days forward in Options Master. The sun races across the sky and my profit shrinks.</p><p class="uses">Made with JavaScript, Python and AI, including the sound.</p><span class="go">Watch the demo</span></a></li>
+<li><a href="up-one-dollar/" data-world="glass" data-clip="assets/dollar.mp4"><span class="pic"><img src="assets/dollar.webp" alt="" width="1280" height="720"></span>
+<h2>Up one dollar</h2><p class="what"><span class="len">0:56</span><span>A 56-second film about a simulated option trade</span></p><p class="say">I guessed right. The stock rose to $101. Why did my option lose value?</p><p class="uses">Made with Blender, Python, JavaScript and AI, including the sound.</p><span class="go">Watch the film</span></a></li>
+<li><a href="five-ways/" data-world="five" data-clip="assets/five.mp4"><span class="pic"><img src="assets/five.webp" alt="" width="1280" height="720"></span>
+<h2>One scene, five ways to code it</h2><p class="what"><span class="len">0:46</span><span>A 46-second film comparing five free tools</span></p><p class="say">I had the same 10-second scene of falling cartons coded five ways. See what each tool made easy, what was hard and how long each scene took to render.</p><p class="uses">Made with Manim, HyperFrames, Remotion, Three.js, Blender and AI</p><span class="go">Watch the film</span></a></li>
 </ul></main>
 <footer class="wrap"><a href="https://gokselkacar.github.io/">Back to my homepage</a></footer>
-<script>
-// Each short clip plays once, without sound, when it comes into view, and again when you point at it.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
-  const seen = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); play(e.target); } }), { threshold: .6 });
-  document.querySelectorAll("video").forEach((v) => { seen.observe(v); v.closest("a").addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && v.ended) { v.currentTime = 0; play(v); } }); });
-}
-</script>
+<canvas id="stage" aria-hidden="true"></canvas><div id="ring" aria-hidden="true"></div>
+<script type="module" src="stage.js"></script>
 </body>
 </html>

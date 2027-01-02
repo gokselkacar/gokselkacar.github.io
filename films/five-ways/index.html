@@ -19,64 +19,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The same three broken cartons in five looks, made with Manim, HyperFrames, Remotion, Three.js and Blender.">
-<style>
-:root{--navy:#071826;--navy2:#10283a;--cream:#f3e2bd;--paper:#fbf4e6;--ink:#152230;--soft:#51606b;--red:#c8301b;--line:#15223030;
---head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;--hand:Georgia,"Times New Roman",serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 1.0625rem/1.55 var(--body);overflow-wrap:break-word}
-h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}
-p{text-wrap:pretty}
-a{color:inherit;text-underline-offset:4px}
-img,video{display:block;width:100%;height:auto}
-:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
-.wrap{max-width:1160px;margin:auto;padding:0 32px}
-.top{background:var(--navy);color:var(--cream);padding-bottom:72px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}
-.bar a{min-height:44px;display:inline-flex;align-items:center}
-h1{max-width:11em;text-wrap:balance;font:800 clamp(2.75rem,7.4vw,5.75rem)/.98 var(--head);letter-spacing:-.045em;margin-top:min(5vh,44px)}
-.lead{font-size:clamp(1.1875rem,2.2vw,1.5rem);line-height:1.35;max-width:32em;margin:18px 0 32px}
-video{background:#000;aspect-ratio:16/9;border-radius:4px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:20px;font-size:1rem;color:#d9cba9}
-.meta p{max-width:36em}
-.meta a{color:var(--cream);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-details{margin-top:14px;color:#d9cba9;max-width:46em}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--cream)}
-summary::before{content:"+";font-size:1.4em;line-height:1;width:.7em}
-details[open] summary::before{content:"\2212"}
-details p+p{margin-top:12px}
-h2{font:800 clamp(2rem,4.6vw,3.25rem)/1.05 var(--head);letter-spacing:-.03em;text-wrap:balance}
-.made{padding:80px 0 0}
-.part{margin-top:64px}
-.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:start;margin-bottom:28px}
-h3{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em;text-wrap:balance}
-figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
-.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.looks b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
-.looks img+img{margin-top:12px}
-.looks img,.strip img{border-radius:3px}
-.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.strip b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
-.brief{background:#fff;border-left:6px solid var(--red);padding:28px 32px}
-.brief p{font:italic 400 clamp(1.25rem,2.4vw,1.625rem)/1.4 var(--hand)}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:32px;border-top:2px solid var(--ink);padding-top:20px}
-.who dt{font:700 1.1875rem/1.2 var(--head);margin-bottom:8px}
-.end{background:var(--navy);color:var(--cream);margin-top:104px;padding:80px 0 88px}
-.end p{font:700 clamp(1.5rem,3.4vw,2.375rem)/1.25 var(--head);letter-spacing:-.02em;max-width:26em;margin-top:18px}
-.end h2{font-size:1.125rem;letter-spacing:0;color:#d9cba9}
-.end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
-@media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.strip,.who{grid-template-columns:1fr}.who{gap:22px}
-.looks{grid-template-columns:1fr;gap:24px}.looks div>span{display:grid;grid-template-columns:1fr 1fr;gap:8px}.looks img+img{margin-top:0}.made{padding-top:72px}.part{margin-top:52px}.brief{padding:22px 20px}.top .film{margin:0 -20px}video{border-radius:0}}
-.task{padding:80px 0 0}.task p{font-size:clamp(1.1875rem,2vw,1.4375rem);line-height:1.45;max-width:36em;margin-top:18px}
-.tool{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;margin-top:72px}
-.tool h2{margin-bottom:10px}.say{font:700 1.25rem/1.3 var(--head);margin-bottom:14px}.use{font-weight:700;margin-top:14px}
-.num{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}.num dt{font-size:1rem;color:var(--soft)}.num dd{font:700 1.25rem/1.3 var(--head)}
-.notes{padding-top:40px}.notes .txt{margin:56px 0 0}
-@media(max-width:760px){.tool{grid-template-columns:1fr;margin-top:56px}.tool video{margin:0 -20px;width:calc(100% + 40px)}.task{padding-top:56px}}
-</style>
+<link rel="stylesheet" href="fall/fall.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><a href="../twelve/">The film Twelve</a></div>
+<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><nav aria-label="More"><a href="https://gokselkacar.github.io/films/">All my videos</a><a href="../twelve/">The film Twelve</a></nav></div>
 <h1>One scene, five ways to code it</h1>
 <p class="lead">Watch the same three cartons fall five ways and see which ones feel heavy.</p>
 <div class="film"><video controls playsinline preload="none" poster="media/poster.webp" aria-label="One scene, five ways to code it, a 46-second film with sound">
@@ -87,24 +35,21 @@ figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
 <p>Each tool gets a card. Manim measures the lean in degrees. HyperFrames changes the weight and width of the letters. In Remotion, two numbers in a list change and the stack builds itself again. In Three.js, a pointer pulls the stack over. In Blender, a lamp moves over torn cardboard. Pencil lines show the render times on one scale, from five seconds to 22 minutes. At the end the five strips return, with nine cartons still standing in each. The last words are "Same story. Pick the tool that fits."</p></details>
 </div></header>
 <main>
-<section class="task"><div class="wrap"><h2>The same ten seconds</h2><p>We used five free tools to code the same ten seconds from the story of my film <a href="../twelve/">Twelve</a>. One drawing set the layout and the timing for all of them. Play the scenes below and compare.</p>
-<article class="tool"><video controls muted playsinline preload="none" poster="media/manim.webp" aria-label="Even pen lines draw three broken cartons beside nine that still stand."><source src="media/manim.mp4" type="video/mp4"></video>
-<div><h2>Manim</h2><p class="say">Explains. Every line is placed by number.</p><p>We could put each line exactly where we wanted it. Turning one shape into another came easily too. A hand-drawn look was harder, because Manim's lines keep the same width from start to finish.</p><p class="use">Use it for explaining a number or an idea.</p><dl class="num"><div><dt>Render time</dt><dd>About 2 minutes</dd></div><div><dt>Lines of code</dt><dd>571</dd></div></dl></div></article>
-<article class="tool"><video controls muted playsinline preload="none" poster="media/hyperframes.webp" aria-label="The scene as a printed poster in dark blue and brown. Three cartons are crushed beside the other nine."><source src="media/hyperframes.mp4" type="video/mp4"></video>
-<div><h2>HyperFrames</h2><p class="say">Designs. Type and posters in motion.</p><p>We could try a print effect and see the result in seconds. Giving the cartons weight took more work. The code sets every fall as a curve.</p><p class="use">Use it for titles or posters you need to change quickly.</p><dl class="num"><div><dt>Render time</dt><dd>About 5 seconds</dd></div><div><dt>Lines of code</dt><dd>440</dd></div></dl></div></article>
-<article class="tool"><video controls muted playsinline preload="none" poster="media/remotion.webp" aria-label="The scene in cut paper. Three paper cartons are torn beside the other nine."><source src="media/remotion.mp4" type="video/mp4"></video>
-<div><h2>Remotion</h2><p class="say">Builds from data. One component draws every carton.</p><p>We only had to describe a carton once. Twelve sets of data gave us twelve cartons. Making them feel heavy was harder, because Remotion has no physics to work out a fall.</p><p class="use">Use it for making many versions from a list.</p><dl class="num"><div><dt>Render time</dt><dd>About 30 seconds</dd></div><div><dt>Lines of code</dt><dd>672</dd></div></dl></div></article>
-<article class="tool"><video controls muted playsinline preload="none" poster="media/threejs.webp" aria-label="The scene in window light. Three crushed cartons lie beside the standing columns."><source src="media/threejs.mp4" type="video/mp4"></video>
-<div><h2>Three.js</h2><p class="say">Runs live. The same scene plays in a browser.</p><p>Light and shadow came easily, and the scene ran live at 60 frames a second on my Mac. We worked out the fall and the crushed cardboard point by point.</p><p class="use">Use it for something people can touch in a browser.</p><dl class="num"><div><dt>Render time</dt><dd>About 40 seconds</dd></div><div><dt>Lines of code</dt><dd>1,145</dd></div></dl></div></article>
-<article class="tool"><video controls muted playsinline preload="none" poster="media/blender.webp" aria-label="The scene like a photo. Light catches the torn edges of three crushed cartons."><source src="media/blender.mp4" type="video/mp4"></video>
-<div><h2>Blender</h2><p class="say">Looks real. Light, weight, damage.</p><p>It was easy to show the thickness of the cardboard along a tear. Matching the drawing took more work, and so did the fall. Each change took a long time to see.</p><p class="use">Use it for scenes that need to feel real.</p><dl class="num"><div><dt>Render time</dt><dd>About 22 minutes</dd></div><div><dt>Lines of code</dt><dd>1,488, of which 606 are new</dd></div></dl></div></article>
-</div></section>
-<section class="notes"><div class="wrap">
-<article class="txt"><h3>What the numbers do not say</h3><p>We timed 300 frames on one Mac while other renders ran, so the times are rough. Each version has a different level of detail, and Blender reused code from Twelve. For the lines of code we counted only the scene files, without blank lines and comment lines.</p></article>
-<article class="txt"><h3>What we changed</h3><div><p>Our first cards only said what each tool is good for. An AI viewer asked for proof. Now you can watch Manim measure the lean.</p><p style="margin-top:14px">In one version, a program of our own had drawn the Remotion card and a plain browser the HyperFrames card. The light on the Blender card was added afterwards. A film that compares tools should be made with them, so we made all three again.</p><p style="margin-top:14px">We also took the lines of code out of the film. Side by side, they looked like a fair race.</p></div></article>
-<article class="txt"><h3>Who did what</h3><p>I had the idea and set the standard. One AI model directed the film: it wrote the story and the briefs and checked the work. Other AI models wrote the scene code. An AI tool made the sound. Six AI viewers who knew nothing about the project told us what was unclear. We used no picture or video generator.</p></article>
-</div></section>
+<section class="play"><div class="wide intro"><h2>Hold the fall</h2><p class="how">Pull one stack and all five fall. Stop them at any moment. Pick a name to see its whole scene.</p><button type="button" class="hear" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z"/><path class="w" d="M13 7.2a4 4 0 010 5.6M15.2 5a7 7 0 010 10"/></svg><span>Turn on the sound</span></button></div>
+<div id="fall"><noscript><img src="fall/still-l-94.webp" alt="The same fall in five tools, one below the other."></noscript></div></section>
+<section class="tools"><div class="wide"><h2>Try all five tools</h2><p>We used five free tools to code the same ten seconds from the story of my film <a href="../twelve/">Twelve</a>. One drawing set the layout and the timing for all of them.</p></div>
+<article class="t t-manim"><div class="t-pic" data-reel="manim"><canvas width="1920" height="1080" role="img" aria-label="Manim measures the lean in degrees. Three cartons fall, and it writes 12 = 9 + 3."></canvas><input type="range" min="0" max="1000" value="0" aria-label="Move through the Manim scene" data-for="manim"><p class="t-do">Move across the picture. Manim measures the lean.</p></div><div class="t-text"><h3>Manim</h3><p class="say">Explains. Every line is placed by number.</p><p>We could put each line exactly where we wanted it. Turning one shape into another came easily too. A hand-drawn look was harder, because Manim's lines keep the same width from start to finish.</p><p class="use">Use it for explaining a number or an idea.</p><dl class="num"><div><dt>Render time</dt><dd>About 2 minutes</dd></div><div><dt>Lines of code</dt><dd>571</dd></div></dl></div></article>
+<article class="t t-hyper"><div class="t-pic" data-reel="hyperframes"><canvas width="1434" height="807" data-top=".28" role="img" aria-label="A poster with a large number. The letters change weight and width while the number goes from 12 to 9."></canvas><input type="range" min="0" max="1000" value="0" aria-label="Move through the HyperFrames poster" data-for="hyperframes"><p class="t-do">Move across the picture. The letters change weight and width.</p></div><div class="t-text"><h3>HyperFrames</h3><p class="say">Designs. Type and posters in motion.</p><p>We could try a print effect and see the result in seconds. Giving the cartons weight took more work. The code sets every fall as a curve.</p><p class="use">Use it for titles or posters you need to change quickly.</p><dl class="num"><div><dt>Render time</dt><dd>About 5 seconds</dd></div><div><dt>Lines of code</dt><dd>440</dd></div></dl></div></article>
+<article class="t t-rem"><div class="t-pic" data-list><img src="tools/list-12-3.webp" srcset="tools/list-12-3-s.webp 1080w, tools/list-12-3.webp 1920w" sizes="(max-width:700px) 90vw, (max-width:900px) 100vw, 65vw" width="1920" height="1080" alt="Twelve paper cartons, three of them broken." loading="lazy" decoding="async"><div class="t-list"><div role="group" aria-label="Cartons"><span>cartons</span><button type="button" data-d="-1" data-n="cartons" aria-label="One carton less">&minus;</button><output>12</output><button type="button" data-d="1" data-n="cartons" aria-label="One carton more">+</button></div><div role="group" aria-label="Broken cartons"><span>broken</span><button type="button" data-d="-1" data-n="broken" aria-label="One broken carton less">&minus;</button><output>3</output><button type="button" data-d="1" data-n="broken" aria-label="One broken carton more">+</button></div></div><p class="t-do">Change the two numbers and the same code draws the stack again.</p></div><div class="t-text"><h3>Remotion</h3><p class="say">Builds from data. One component draws every carton.</p><p>We only had to describe a carton once. Twelve sets of data gave us twelve cartons. Making them feel heavy was harder, because Remotion has no physics to work out a fall.</p><p class="use">Use it for making many versions from a list.</p><dl class="num"><div><dt>Render time</dt><dd>About 30 seconds</dd></div><div><dt>Lines of code</dt><dd>672</dd></div></dl></div></article>
+<article class="t t-three"><div class="t-pic" data-live><canvas class="live" role="img" aria-label="A live scene with window light and stacks of cartons. You can pull every stack over."></canvas><div class="t-row"><button type="button" class="b-pull">Pull the stack</button><button type="button" class="b-again" hidden>Stack them again</button></div><p class="t-do">Take a carton and pull. This one runs in your browser now.</p><p class="sr" aria-live="polite"></p></div><div class="t-text"><h3>Three.js</h3><p class="say">Runs live. The same scene plays in a browser.</p><p>Light and shadow came easily, and the scene ran live at 60 frames a second on my Mac. We worked out the fall and the crushed cardboard point by point.</p><p class="use">Use it for something people can touch in a browser.</p><dl class="num"><div><dt>Render time</dt><dd>About 40 seconds</dd></div><div><dt>Lines of code</dt><dd>1,145</dd></div></dl></div></article>
+<article class="t t-blend"><div class="t-pic" data-reel="blender"><canvas width="1920" height="1080" role="img" aria-label="Three torn cartons up close. A lamp moves over the cardboard."></canvas><input type="range" min="0" max="1000" value="0" aria-label="Move the lamp in the Blender scene" data-for="blender"><p class="t-do">Move across the picture to come closer and move the lamp.</p></div><div class="t-text"><h3>Blender</h3><p class="say">Looks real. Light, weight, damage.</p><p>It was easy to show the thickness of the cardboard along a tear. Matching the drawing took more work, and so did the fall. Each change took a long time to see.</p><p class="use">Use it for scenes that need to feel real.</p><dl class="num"><div><dt>Render time</dt><dd>About 22 minutes</dd></div><div><dt>Lines of code</dt><dd>1,488, of which 606 are new</dd></div></dl></div></article>
+</section>
+<section class="times"><div class="wide"><h2>Render time, drawn to scale</h2><ol><li data-s="5"><b>HyperFrames</b><span class="line" aria-hidden="true"><i></i></span><span class="tm">About 5 seconds</span></li><li data-s="30"><b>Remotion</b><span class="line" aria-hidden="true"><i></i></span><span class="tm">About 30 seconds</span></li><li data-s="40"><b>Three.js</b><span class="line" aria-hidden="true"><i></i></span><span class="tm">About 40 seconds</span></li><li data-s="120"><b>Manim</b><span class="line" aria-hidden="true"><i></i></span><span class="tm">About 2 minutes</span></li><li data-s="1320"><b>Blender</b><span class="line" aria-hidden="true"><i></i></span><span class="tm">About 22 minutes</span></li></ol><div class="txt"><h3>What the numbers do not say</h3><p>We timed 300 frames on one Mac while other renders ran, so the times are rough. Each version has a different level of detail, and Blender reused code from Twelve. For the lines of code we counted only the scene files, without blank lines and comment lines.</p></div></div></section>
+<section class="gone"><div class="wide"><h2>What we changed</h2></div><div class="three"><figure><video muted loop playsinline preload="none" poster="media/gone-claim.webp" src="media/gone-claim.mp4" aria-label="An early card for Remotion. It says what the tool is good for and shows the old scene."></video><figcaption><p>Our first cards only said what each tool is good for. An AI viewer asked for proof. Now you can watch Manim measure the lean.</p></figcaption></figure><figure><video muted loop playsinline preload="none" poster="media/gone-standin.webp" src="media/gone-standin.mp4" aria-label="An earlier Remotion card: two numbers change and the stack of cartons changes."></video><figcaption><p>In one version, a program of our own had drawn the Remotion card and a plain browser the HyperFrames card. The light on the Blender card was added afterwards. A film that compares tools should be made with them, so we made all three again.</p></figcaption></figure><figure><video muted loop playsinline preload="none" poster="media/gone-lines.webp" src="media/gone-lines.mp4" aria-label="An early card for Blender with its lines of code and its render time."></video><figcaption><p>We also took the lines of code out of the film. Side by side, they looked like a fair race.</p><p class="small">Two of these early cards show older line counts.</p></figcaption></figure></div></section>
+<section class="notes"><div class="wide"><div class="txt"><h3>Who did what</h3><p>I had the idea and set the standard. One AI model directed the film: it wrote the story and the briefs and checked the work. Other AI models wrote the scene code. An AI tool made the sound. Six AI viewers who knew nothing about the project told us what was unclear. We used no picture or video generator.</p></div></div></section>
 </main>
 <footer class="end"><div class="wrap"><h2>What I learned</h2><p>All five tools could tell this story. None of them gave us a believable fall for free. In every version, somebody had to work out how a heavy box falls.</p></div></footer>
+<script src="fall/fall.js" defer></script>
+<script src="page.js" defer></script>
 </body>
 </html>

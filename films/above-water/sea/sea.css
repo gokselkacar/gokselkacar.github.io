@@ -1,0 +1,27 @@
+.trade{position:relative;color:#fbf4e6;--hi:#f0b35a}
+.trade .stage{position:relative;height:min(calc(100svh - 212px),56vw);min-height:min(400px,82svh);overflow:hidden;background:#0d3a4a;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.trade canvas,.trade .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trade .sea{opacity:0;transition:opacity .7s}.trade.live .sea{opacity:1}.trade .ghost{opacity:0;pointer-events:none}
+.trade .grab{z-index:2;position:absolute;left:0;top:0;touch-action:none;cursor:grab;display:none}.trade.live .grab{display:block}.trade.held,.trade.held .grab,.trade.held .stage{cursor:none}
+.g-dot::before,.g-sign::before{content:"";position:absolute;transform:translate(-50%,-50%)}.g-dot::before{width:112px;height:112px;border-radius:50%}.g-sign::before{width:210px;height:76px}
+.trade .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:44%;background:linear-gradient(#03202c00,#03202c8c),radial-gradient(ellipse 62% 90% at 12% 100%,#031c28d9,#031c2800);pointer-events:none}
+.trade .ask{z-index:1;position:absolute;left:clamp(20px,3.2vw,48px);right:20px;bottom:clamp(18px,3.4vh,36px);margin:0;max-width:22em;font:700 clamp(1.5rem,2.5vw,2.25rem)/1.15 Georgia,"Times New Roman",serif;color:#fff;text-shadow:0 1px 14px #02212ecc,0 0 3px #02212e99;pointer-events:none;text-wrap:balance;white-space:pre-line;font-variant-numeric:lining-nums tabular-nums}
+.trade .ask{width:fit-content}.trade .ask.high{bottom:auto;top:clamp(14px,2.6vh,28px)}
+.trade .ask span{font-size:.8em;line-height:1.2}
+.trade .ask.in{animation:ask .6s cubic-bezier(.2,.7,.2,1) both}@keyframes ask{from{opacity:0;transform:translateY(14px)}}
+.trade .dials{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(3,minmax(0,1.6fr)) auto;gap:8px clamp(20px,3vw,48px);align-items:center;padding:16px clamp(20px,3.2vw,48px) 18px;background:#071826}
+.trade .sum{margin:0;display:flex;flex-direction:column}.trade .sum span,.trade .d span{font-size:1rem;color:#cfd9dc}.trade .sum b{font:700 1.875rem/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#5fd6a0}.trade .sum.neg b{color:#ff8d76}
+.trade .d{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;gap:0 12px;min-width:0}.trade .d output{justify-self:end;text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.trade input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:-4px 0;background:none;cursor:ew-resize;touch-action:pan-y}
+.trade input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#f3e2bd calc(var(--p,.5)*100%),#ffffff38 0)}
+.trade input::-moz-range-track{height:5px;border-radius:3px;background:#ffffff38}.trade input::-moz-range-progress{height:5px;border-radius:3px;background:#f3e2bd}
+.trade input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9.5px;border-radius:50%;background:#f3e2bd;border:0}.trade input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f3e2bd;border:0}
+.trade input:focus-visible,.trade .again:focus-visible{outline:3px solid #8fc7ff;outline-offset:-3px;border-radius:4px}
+.trade .again{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.trade.turn .d:nth-of-type(2) span,.trade.wave .d:nth-of-type(3) span{color:#fff}
+.trade.turn .d:nth-of-type(2) input::-webkit-slider-thumb,.trade.wave .d:nth-of-type(3) input::-webkit-slider-thumb,.trade.done .again{animation:tap 1.5s ease-out infinite}@keyframes tap{from{box-shadow:0 0 0 0 #f3e2bdaa}to{box-shadow:0 0 0 18px #f3e2bd00}}
+.trade .told{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.trade .stage{height:min(calc(100svh - 160px),100vw)}.trade .dials{grid-template-columns:1fr 1fr 1fr}.trade .sum{grid-column:1/3;flex-direction:row;align-items:baseline;gap:12px}.trade .again{justify-self:end}.trade .sum{order:-2}.trade .again{order:-1}}
+@media(max-width:620px){.trade .stage{height:min(calc(100svh - 268px),165vw);min-height:360px}.trade .dials{grid-template-columns:1fr auto;gap:2px 16px;padding:12px 20px 16px}.trade .d{grid-column:1/-1}.trade .sum{grid-column:1}.trade .sum span{display:none}.g-dot::before{width:96px;height:96px}.g-sign::before{width:150px;height:60px}}
+@media(prefers-reduced-motion:reduce){.trade *{animation:none!important;transition:none!important}}
+.trade.flat .stage{cursor:default}.trade.flat .ask,.trade.flat .stage::after{display:none}

@@ -19,74 +19,61 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The sea divides two sentences. Above the surface, “Above water, you make money.” Below it, “Under water, you lose it.”">
+<link rel="stylesheet" href="sea/sea.css">
 <style>
-:root{--navy:#071826;--navy2:#10283a;--cream:#f3e2bd;--paper:#fbf4e6;--ink:#152230;--soft:#51606b;--red:#c8301b;--line:#15223030;
---head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;--hand:Georgia,"Times New Roman",serif}
+:root{--navy:#071826;--cream:#f3e2bd;--paper:#fbf4e6;--ink:#152230;--soft:#51606b;--line:#15223030;--head:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 1.0625rem/1.55 var(--body);overflow-wrap:break-word}
-h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}
-p{text-wrap:pretty}
-a{color:inherit;text-underline-offset:4px}
-img,video{display:block;width:100%;height:auto}
+body{margin:0;background:var(--navy);color:var(--ink);font:500 1.0625rem/1.55 var(--body);overflow-wrap:break-word}
+h1,h2,h3,p,figure{margin:0}p{text-wrap:pretty}a{color:inherit;text-underline-offset:4px}video{display:block;width:100%;height:auto}
 :focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
-.wrap{max-width:1160px;margin:auto;padding:0 32px}
+.wrap{max-width:1224px;margin:auto;padding:0 32px}
 .top{background:var(--navy);color:var(--cream);padding-bottom:72px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;padding-top:16px}.bar nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .bar a{min-height:44px;display:inline-flex;align-items:center}
 h1{max-width:11em;text-wrap:balance;font:800 clamp(2.75rem,7.4vw,5.75rem)/.98 var(--head);letter-spacing:-.045em;margin-top:min(5vh,44px)}
 .lead{font-size:clamp(1.1875rem,2.2vw,1.5rem);line-height:1.35;max-width:32em;margin:18px 0 32px}
-video{background:#000;aspect-ratio:16/9;border-radius:4px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:20px;font-size:1rem;color:#d9cba9}
-.meta p{max-width:36em}
-.meta a{color:var(--cream);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.film video{background:#000;aspect-ratio:16/9;border-radius:4px}
+.meta{margin-top:20px;color:#d9cba9}
 details{margin-top:14px;color:#d9cba9;max-width:46em}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--cream)}
-summary::before{content:"+";font-size:1.4em;line-height:1;width:.7em}
-details[open] summary::before{content:"\2212"}
-details p+p{margin-top:12px}
-h2{font:800 clamp(2rem,4.6vw,3.25rem)/1.05 var(--head);letter-spacing:-.03em;text-wrap:balance}
-.made{padding:80px 0 0}
-.part{margin-top:64px}
-.txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:start;margin-bottom:28px}
-h3{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em;text-wrap:balance}
-figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
-.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.looks b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
-.looks img+img{margin-top:12px}
-.looks img,.strip img{border-radius:3px}
-.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.strip b{display:block;font:700 1rem/1.3 var(--head);margin-bottom:8px}
-.brief{background:#fff;border-left:6px solid var(--red);padding:28px 32px}
-.brief p{font:italic 400 clamp(1.25rem,2.4vw,1.625rem)/1.4 var(--hand)}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:32px;border-top:2px solid var(--ink);padding-top:20px}
-.who dt{font:700 1.1875rem/1.2 var(--head);margin-bottom:8px}
-.end{background:var(--navy);color:var(--cream);margin-top:104px;padding:80px 0 88px}
-.end p{font:700 clamp(1.5rem,3.4vw,2.375rem)/1.25 var(--head);letter-spacing:-.02em;max-width:26em;margin-top:18px}
-.end h2{font-size:1.125rem;letter-spacing:0;color:#d9cba9}
-.end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
-@media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.strip,.who{grid-template-columns:1fr}.who{gap:22px}
-.looks{grid-template-columns:1fr;gap:24px}.looks div>span{display:grid;grid-template-columns:1fr 1fr;gap:8px}.looks img+img{margin-top:0}.made{padding-top:72px}.part{margin-top:52px}.brief{padding:22px 20px}.top .film{margin:0 -20px}video{border-radius:0}}
-.task{padding:80px 0 0}.task p{font-size:clamp(1.1875rem,2vw,1.4375rem);line-height:1.45;max-width:36em;margin-top:18px}
-.tool{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;margin-top:72px}
-.tool h2{margin-bottom:10px}.say{font:700 1.25rem/1.3 var(--head);margin-bottom:14px}.use{font-weight:700;margin-top:14px}
-.num{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}.num dt{font-size:1rem;color:var(--soft)}.num dd{font:700 1.25rem/1.3 var(--head)}
-.notes{padding-top:40px}.notes .txt{margin:56px 0 0}
-@media(max-width:760px){.tool{grid-template-columns:1fr;margin-top:56px}.tool video{margin:0 -20px;width:calc(100% + 40px)}.task{padding-top:56px}}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--cream)}summary::before{content:"+";font-size:1.4em;line-height:1;width:.7em}details[open] summary::before{content:"\2212"}details p+p{margin-top:12px}
+h2{font:800 clamp(2.125rem,4.9vw,3.75rem)/1.02 var(--head);letter-spacing:-.035em;text-wrap:balance}
+.txt{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:16px 56px;align-items:start}
 .body p{max-width:36em}.body p+p{margin-top:14px}
-.why{padding-top:80px}.why .txt{margin:0}
-.read{padding-top:32px}.read img{border-radius:4px}.read h2{margin-bottom:18px}.read p+p{margin-top:14px}
-.chart{padding-top:104px}.chart img{border:1px solid var(--line);border-radius:4px}
-.changed{padding-top:104px}.changed .part{margin-top:40px}.changed .part+.part{margin-top:64px}.changed .part>p{font-size:1.1875rem;line-height:1.45;max-width:36em;margin-bottom:24px}
-.chart figure{max-width:860px}.phone{display:none}
-.notes h2{font:700 clamp(1.4375rem,2.6vw,1.875rem)/1.15 var(--head);letter-spacing:-.02em}
-mark{background:#ffd84d;color:#152230;padding:1px 5px}.slot{outline:2px dashed var(--red);outline-offset:14px}
-@media(max-width:640px){.chart .phone{display:block;width:66%;margin-top:12px}}
-@media(max-width:760px){.paid figure{display:none}.changed .paid>p{margin-bottom:0}.why .txt,.chart .txt{row-gap:18px}.why{padding-top:56px}.why .txt{margin:0}.read{padding-top:0}.read .tool{margin-top:56px}.chart,.changed{padding-top:72px}.changed .part+.part{margin-top:48px}.read .tool>img{margin:0 -20px;width:calc(100% + 40px);max-width:none;border-radius:0}}
+.lines{background:var(--paper);padding:clamp(56px,7.5vw,104px) 0}
+.body.big p{font-size:clamp(1.1875rem,1.9vw,1.4375rem);line-height:1.4}
+.try{background:var(--navy);color:var(--paper);padding:22px 0 clamp(56px,7vw,96px)}.try .txt{grid-template-columns:auto minmax(0,1fr);gap:12px 56px;margin-bottom:18px;align-items:center}.try h2{font-size:clamp(2.125rem,3.5vw,3.25rem)}.try .body{display:flex;align-items:center;justify-content:space-between;gap:12px 36px}.try .body p{max-width:25em}.try .hear{margin:0;white-space:nowrap}
+@media(max-width:1020px){.try{padding-top:48px}.try .txt{grid-template-columns:1fr}.try .body{flex-wrap:wrap}}
+.try .body p{font-size:clamp(1.125rem,1.5vw,1.25rem);line-height:1.4}
+.small{margin-top:22px;font-size:1rem;line-height:1.5;color:#c4d0d4;max-width:54em}
+.hear{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:700;color:var(--cream);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.hear svg{width:24px;height:24px;fill:currentColor}.hear .w{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;opacity:.25}.hear[aria-pressed=true] .w{opacity:1}
+.try :focus-visible,.apart :focus-visible{outline:3px solid #8fc7ff;outline-offset:3px}
+.apart{background:#0b2b38;color:var(--paper);padding:clamp(56px,6vw,88px) 0 clamp(36px,4vw,56px)}.apart .txt{align-items:end}
+.apart canvas{display:block;width:100%;height:clamp(360px,calc(100svh - 360px),56.25vw);margin-top:clamp(24px,3vw,40px);background:#15414e url(media/apart.webp) center/cover;touch-action:pan-y;cursor:ew-resize}
+.apart input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:8px 0 0;background:none;cursor:ew-resize}
+.apart input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--cream) calc(var(--p,0)*100%),#ffffff38 0)}.apart input::-moz-range-track{height:5px;border-radius:3px;background:#ffffff38}.apart input::-moz-range-progress{height:5px;background:var(--cream)}
+.apart input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9.5px;border-radius:50%;background:var(--cream);border:0}.apart input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--cream);border:0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:8px 0 12px;min-height:44px;color:#b9c9cc}.tabs b{display:block;font:700 1.25rem/1.3 var(--head);letter-spacing:-.01em}.tabs span{display:block;margin-top:2px;font-size:1rem;line-height:1.4}.tabs [aria-pressed=true]{color:#fff}.tabs [aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--cream);text-underline-offset:6px}
+.apart.flat input{display:none}.apart.flat .tabs{margin-top:20px}.apart.flat .tabs button{cursor:default;color:var(--paper)}
+.garden{background:#e9c9a9;color:#2b1a10;padding:clamp(56px,7vw,100px) 0}
+.garden figure{margin-top:clamp(24px,3.4vw,44px)}.garden video{aspect-ratio:16/9;background:#a0623f;border-radius:3px}
+.sounds{background:var(--paper);padding:clamp(56px,7vw,100px) 0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2vw,26px) clamp(12px,1.6vw,22px);margin-top:clamp(24px,3.4vw,44px)}
+.sound{all:unset;box-sizing:border-box;cursor:pointer;display:block;--p:0}.sound.first{grid-column:1/3;grid-row:1/3}
+.sound .pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d3a4a;border-radius:3px}.sound video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sound .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:#0f8a57;transform:scaleX(var(--p));transform-origin:0 50%}
+.sound i{position:absolute;right:12px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--navy);display:grid;place-items:center;transition:transform .15s}.sound i svg{width:16px;height:16px;fill:var(--cream);margin-left:2px}.sound.on i{transform:scale(0)}.sound:hover i{background:#0f6f49}
+.sound b{display:block;margin-top:8px;font:700 1.125rem/1.35 var(--head);letter-spacing:-.01em}.sound.first b{font-size:1.5rem}.sound>span:last-child:not(.pic){font-size:1.0625rem}
+.sound:focus-visible{outline:3px solid #2f7be0;outline-offset:4px}
+.notes{background:#d5e6e3;padding:clamp(48px,5vw,72px) 0 clamp(56px,5.4vw,80px)}.notes .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,3.4vw,48px) clamp(36px,5vw,72px)}.notes .txt{display:block;border-top:3px solid #0f6f74;padding-top:14px}.notes h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;margin-bottom:10px}.notes .body p+p{margin-top:10px}
+.end{background:var(--navy);color:var(--cream);padding:80px 0 88px}.end p{font:700 clamp(1.5rem,3.4vw,2.375rem)/1.25 var(--head);letter-spacing:-.02em;max-width:26em;margin-top:18px}.end h2{font-size:1.125rem;letter-spacing:0;color:#d9cba9}.end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
+@media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.top .film{margin:0 -20px}.film video{border-radius:0}.apart canvas{height:min(110vw,64svh)}.tabs{grid-template-columns:1fr 1fr;gap:4px 18px}.garden figure{margin-left:-20px;margin-right:-20px}.garden video{border-radius:0}.board{grid-template-columns:1fr 1fr}.sound.first{grid-column:1/-1;grid-row:auto}.notes .wrap{grid-template-columns:1fr;gap:30px}}
+@media(prefers-reduced-motion:reduce){.sound i{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><a href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">The project behind the film</a></div>
+<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><nav aria-label="More"><a href="https://gokselkacar.github.io/films/">All my videos</a><a href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">The project behind the film</a></nav></div>
 <h1>Above water</h1>
 <p class="lead">When my trade goes under, the camera and the sound go with it.</p>
 <div class="film"><video controls playsinline preload="none" poster="media/poster.webp" aria-label="Above water, a 34-second film with sound">
@@ -94,21 +81,34 @@ mark{background:#ffd84d;color:#152230;padding:1px 5px}.slot{outline:2px dashed v
 <div class="meta"><p>34 seconds, with sound. A demo of Options Master, my app for simulating option trades.</p></div>
 <details><summary>Read a description of the film</summary>
 <p>We’re at the surface of the sea. The first sentence hangs in the air. “Above water, you make money.” About a second later the next sentence sinks into the sea. “Under water, you lose it.”</p><p>The app rises out of the sea and fills the picture. Its frame reads “Simulated option trade”.</p><p>A white hand drags the stock price. A green dot on the chart shows my profit. It pauses at the surface, turns red and sinks. The camera and the sound go under with it. At −$150.06 the hand pulls it back up.</p><p>The hand moves the days forward. The sun races across the sky. Day turns to night. The stock price stays put, but my profit falls from $118.29 to $14.68.</p><p>The hand changes the expected swings in the stock price. At 21.6% there’s a storm. At 1% the sea is a mirror.</p><p>At sunset “Options Master” rises over the calm sea. “Try the trade before it’s real.” The hand touches the app once more. A ring spreads across the water.</p></details>
-</div></header>
-<main>
-<section class="why"><div class="wrap"><div class="txt"><h2>How I made it</h2><div class="body"><p>I was disappointed with “Up one dollar”, my earlier film about the app. I had words on almost every shot. This time I asked for a film that would make me want to touch the app.</p><p>We recorded the app frame by frame as we dragged the controls with a mouse. Code in a browser drew all 2,046 frames. The recording moved the sun and the camera, raised the waves and set the pitch of the sound.</p></div></div></div></section>
-<section class="read"><div class="wrap"><div class="tool"><img src="media/read.webp" width="1280" height="720" loading="lazy" alt="The app stands half in the sea. The $0 line of its chart is level with the water. The green result, +$112.16, is above the surface. The hatched loss area is under water."><div class="body"><h2>How to read the picture</h2><p>The $0 line on my chart is the surface of the sea.</p><p>Above it I’m ahead. Below it I’m losing money.</p><p>The sun shows the days passing.</p><p>The bigger the expected swings in the stock price, the higher the waves.</p></div></div></div></section>
-<section class="changed"><div class="wrap"><h2>What I changed</h2>
-<div class="part"><p>I gave two AI agents the same request. Each made a demo on its own. In the garden, a loss pulled a cloud over the sun. At sea, a loss took me under water. I thought the garden was nice, but the sound of the leaves bothered me a little. I chose the sea.</p><figure><div class="strip"><div><b>The garden</b><img src="media/two-1.webp" width="960" height="540" loading="lazy" alt="The app lies on a table in the sun. A loss of $33.25 shows in red and a cloud dims the light."></div><div><b>The sea</b><img src="media/two-2.webp" width="960" height="540" loading="lazy" alt="The app under water. A hand holds the red dot at a loss of more than $130."></div></div></figure></div>
-<div class="part"><p>I liked the pictures, but what did water have to do with options? We added two sentences at the start. One stays in the air. The other sinks.</p><figure><div class="strip"><div><b>Before</b><img src="media/open-1.webp" width="960" height="540" loading="lazy" alt="The first picture of the older version: a wet screen with +$54.19 and no explanation."></div><div><b>After</b><img src="media/open-2.webp" width="960" height="540" loading="lazy" alt="The new first picture. “Above water, you make money.” stands over the sea, “Under water, you lose it.” below the surface."></div></div></figure></div>
-<div class="part"><p>I wanted to make the kind of film you’d see at a product launch. The ending gave me the name of the app. What could I do with it? We added “Try the trade before it’s real.”</p><figure><div class="strip"><div><b>Before</b><img src="media/end-1.webp" width="960" height="540" loading="lazy" alt="The older ending. Only “Options Master” stands over the app at sunset."></div><div><b>After</b><img src="media/end-2.webp" width="960" height="540" loading="lazy" alt="The new ending. “Try the trade before it’s real.” stands under “Options Master”."></div></div></figure></div>
-</div></section>
+</div></header><main>
+<section class="lines"><div class="wrap"><div class="txt"><h2>How to read the picture</h2><div class="body big"><p>The $0 line on my chart is the surface of the sea.</p><p>Above it I’m ahead. Below it I’m losing money.</p><p>The sun shows the days passing.</p><p>The bigger the expected swings in the stock price, the higher the waves.</p></div></div></div></section>
+<section class="try"><div class="wrap"><div class="txt"><h2>Try the trade yourself</h2><div class="body"><p>Pull the dot to change the stock price. Then drag the sun and let only the days pass.</p><button type="button" class="hear" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z"/><path class="w" d="M13 7.2a4 4 0 010 5.6M15.2 5a7 7 0 010 10"/></svg><span>Turn on the sound</span></button></div></div></div>
+<div id="trade"></div>
+<div class="wrap"><p class="small">The stock is fictional. The numbers are model estimates, no investment advice. This page calculates them with a standard option formula. Some amounts differ from the film by a few cents.</p></div></section>
+<section class="apart" id="apart"><div class="wrap"><div class="txt"><h2>Take the sea apart</h2><div class="body"><p>Code draws this sea while you watch. It is a lighter version of the sea in the film, where one picture could take about 2.4 seconds.</p></div></div></div>
+<canvas width="1600" height="900" role="img" aria-label="The sea at the surface, shown in four steps"></canvas>
+<div class="wrap"><input type="range" min="0" max="3" step="0.01" value="0" aria-label="Steps of the sea, from bare waves to all of it"><div class="tabs"><button type="button" data-k="0" aria-pressed="false"><b>Waves</b><span>Many small and large waves.</span></button><button type="button" data-k="1" aria-pressed="false"><b>Sky</b><span>The surface mirrors sun and clouds.</span></button><button type="button" data-k="2" aria-pressed="false"><b>Water</b><span>Light sinks in and turns green.</span></button><button type="button" data-k="3" aria-pressed="false"><b>All of it</b><span>Sun glints and foam on the crests.</span></button></div></div></section>
+<section class="garden"><div class="wrap"><div class="txt"><h2>The garden version</h2><div class="body"><p>I gave two AI agents the same request. Each made a demo on its own. In the garden, a loss pulled a cloud over the sun. At sea, a loss took me under water. I thought the garden was nice, but the sound of the leaves bothered me a little. I chose the sea.</p></div></div>
+<figure><video muted playsinline loop preload="none" poster="media/garden.webp" data-large="media/garden.mp4" data-small="media/garden-small.mp4" aria-label="The garden version: the app lies on a table in the sun. A finger’s shadow pulls the dot into a loss and a cloud covers the sun. Pulled back into profit, the light returns."></video></figure></div></section>
+<section class="sounds"><div class="wrap"><div class="txt"><h2>Play the sounds</h2><div class="body"><p>Code made every sound from the same recording as the picture. Here each part plays alone.</p></div></div><div class="board"><button type="button" class="sound first"><span class="pic"><video playsinline preload="none" poster="media/h-sings.webp" src="media/h-sings.mp4" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 0l13 8-13 8z"/></svg></i></span><b>The dot sings</b><span>Its pitch follows profit and loss.</span></button><button type="button" class="sound"><span class="pic"><video playsinline preload="none" poster="media/h-dive.webp" src="media/h-dive.mp4" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 0l13 8-13 8z"/></svg></i></span><b>Under water</b></button><button type="button" class="sound"><span class="pic"><video playsinline preload="none" poster="media/h-out.webp" src="media/h-out.mp4" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 0l13 8-13 8z"/></svg></i></span><b>Back in the air</b></button><button type="button" class="sound"><span class="pic"><video playsinline preload="none" poster="media/h-days.webp" src="media/h-days.mp4" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 0l13 8-13 8z"/></svg></i></span><b>Days go by</b></button><button type="button" class="sound"><span class="pic"><video playsinline preload="none" poster="media/h-storm.webp" src="media/h-storm.mp4" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 0l13 8-13 8z"/></svg></i></span><b>The storm</b></button></div></div></section>
 <section class="notes"><div class="wrap">
+<div class="txt"><h2>How I made it</h2><div class="body"><p>I was disappointed with “Up one dollar”, my earlier film about the app. I had words on almost every shot. This time I asked for a film that would make me want to touch the app.</p><p>We recorded the app frame by frame as we dragged the controls with a mouse. Code in a browser drew all 2,046 frames. The recording moved the sun and the camera, raised the waves and set the pitch of the sound.</p></div></div>
+<div class="txt"><h2>What I changed</h2><div class="body"><p>I liked the pictures, but what did water have to do with options? We added two sentences at the start. One stays in the air. The other sinks.</p><p>I wanted to make the kind of film you’d see at a product launch. The ending gave me the name of the app. What could I do with it? We added “Try the trade before it’s real.”</p></div></div>
 <div class="txt"><h2>What is true in it</h2><div class="body"><p>Options Master runs on my own computer. We chose the stock price, the days and the expected swings. The app drew the chart and calculated every dollar amount. We drew the white hand where the mouse was. In the storm, the waves hide my profit for a moment.</p><p>The stock is fictional. The numbers are model estimates. The app has no connection to a broker and places no orders.</p></div></div>
 <div class="txt"><h2>Who did what</h2><div class="body"><p>I watched the versions at normal speed, chose between them and pointed out what was missing. AI agents came up with the sea and wrote the code for the pictures and sound. Each agent watched its own film and redid the weakest parts. An AI suggested the words at the start and end. I approved them.</p></div></div>
 </div></section>
 </main>
 <footer class="end"><div class="wrap"><h2>What I learned</h2><p>I liked the pictures and still didn’t understand the film. Two short sentences at the start fixed that.</p>
 <a href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">See the project: Options Master</a></div></footer>
+<script src="sea/glsl.js" defer></script>
+<script src="sea/scene.js" defer></script>
+<script src="sea/engine.js" defer></script>
+<script src="sea/light.js" defer></script>
+<script src="sea/trade.js" defer></script>
+<script src="sea/mount.js" defer></script>
+<script src="sea/apart.js" defer></script>
+<script src="sea/sound.js" defer></script>
+<script src="page.js" defer></script>
 </body>
 </html>

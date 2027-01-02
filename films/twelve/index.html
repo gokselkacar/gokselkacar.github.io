@@ -66,11 +66,58 @@ figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
 .end a{display:inline-flex;min-height:44px;align-items:center;margin-top:28px;font-weight:600}
 @media(max-width:760px){.wrap{padding:0 20px}.top{padding-bottom:48px}.txt{grid-template-columns:1fr}.strip,.who{grid-template-columns:1fr}.who{gap:22px}
 .looks{grid-template-columns:1fr;gap:24px}.looks div>span{display:grid;grid-template-columns:1fr 1fr;gap:8px}.looks img+img{margin-top:0}.made{padding-top:72px}.part{margin-top:52px}.brief{padding:22px 20px}.top .film{margin:0 -20px}video{border-radius:0}}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 24px}
+main section{position:relative}
+.big h2{font-size:clamp(2.1rem,4.6vw,4rem);line-height:1;letter-spacing:-.04em;margin:0}
+.big .say{font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.5;margin:0}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 56px;align-items:end}
+.looks3{background:#fbf4e6;padding:clamp(64px,8vw,120px) 0 clamp(40px,5vw,72px)}
+.rough{background:#26282a;color:#eceae4;padding:clamp(64px,8vw,120px) 0 clamp(40px,5vw,72px)}
+.cards{background:#2b1b10;color:#f6e6cb;padding:clamp(64px,8vw,120px) 0 clamp(48px,5vw,80px)}
+.wipe{--a:33.33;--b:66.66;position:relative;margin-top:clamp(24px,3.4vw,48px);width:100%;aspect-ratio:16/9;max-height:92vh;overflow:hidden;background:#071826;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wipe .layer{position:absolute;inset:0;background:center/cover no-repeat}
+.wipe .layer:nth-child(2){clip-path:inset(0 0 0 calc(var(--a)*1%))}
+.wipe .layer:nth-child(3){clip-path:inset(0 0 0 calc(var(--b)*1%))}
+.two{position:absolute;inset:0}.two video:nth-child(2){clip-path:inset(0 calc((100 - var(--a))*1%) 0 0)}
+.wipe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.edge{all:unset;position:absolute;top:0;bottom:0;left:calc(var(--a)*1%);width:56px;margin-left:-28px;cursor:ew-resize;touch-action:pan-y}
+.edge:nth-of-type(2){left:calc(var(--b)*1%)}
+.edge::before{content:"";position:absolute;left:26.5px;top:0;bottom:0;width:3px;background:#fbf0d8;box-shadow:0 0 0 1px #0718262e}
+.edge i{position:absolute;left:0;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#f2c27c,#c5832f 46%,#8a561a 78%,#5d390f);box-shadow:0 0 0 3px #071826,0 3px 14px #0006}
+.edge i::before,.edge i::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;border:solid #1b1206;border-width:0 3px 3px 0}
+.edge i::before{left:15px;transform:rotate(135deg)}.edge i::after{right:15px;transform:rotate(-45deg)}
+.edge:focus-visible i{outline:3px solid #8fc1ff;outline-offset:4px}
+.under{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center;margin-top:18px}
+.names{display:flex;flex:1 1 340px;justify-content:space-between;gap:16px;font:700 1.125rem/1.3 var(--head);letter-spacing:-.01em}
+.moments{display:flex;gap:10px}
+.moments button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 18px;font-weight:700;border:2px solid var(--ink);border-radius:5px}
+.moments button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.moments button:focus-visible{outline:3px solid #2f7be0;outline-offset:3px}
+.crush{margin-top:clamp(24px,3.4vw,48px);cursor:ew-resize;touch-action:pan-y}
+.crush video{display:block;width:100%;aspect-ratio:2564/960;background:#14110f;pointer-events:none}
+.cards .under{display:block}.cards .names{display:grid;grid-template-columns:1fr 1fr}.cards .names b+b{padding-left:2px}
+.time{display:block;margin-top:22px;font-weight:700}
+.time input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:4px 0 0;background:none;cursor:ew-resize}
+.time input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#c89258 0 9px,#8b5d31 9px 12px)}
+.time input::-moz-range-track{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#c89258 0 9px,#8b5d31 9px 12px)}
+.time input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:38px;margin-top:-15px;border:0;border-radius:3px;background:linear-gradient(90deg,transparent 18px,#7a4d26 18px 26px,transparent 26px),#d8a264;box-shadow:0 0 0 2px #2b1b10}
+.time input::-moz-range-thumb{width:44px;height:38px;border:0;border-radius:3px;background:linear-gradient(90deg,transparent 18px,#7a4d26 18px 26px,transparent 26px),#d8a264}
+.time input:focus-visible{outline:3px solid #8fc1ff;outline-offset:2px}
+.tail{padding:clamp(64px,8vw,120px) 0 0}.tail h2{font-size:clamp(1.5rem,2.7vw,2.125rem);line-height:1.12}.tail .txt{margin-bottom:56px}.tail .txt+.who{margin-top:-16px}.tail .who{margin-bottom:56px}
+.hear{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:1rem;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.hear svg{width:22px;height:22px;fill:currentColor}.hear .w{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;opacity:.25}.hear[aria-pressed=true] .w{opacity:1}
+.hear:focus-visible{outline:3px solid #8fc1ff;outline-offset:4px}
+.papers{margin:0;max-width:70ch}.papers p{margin-top:8px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.wipe{aspect-ratio:4/5;max-height:none}.crush video{aspect-ratio:720/1084}.cards .names{display:none}.names{flex-basis:100%;font-size:1rem}.tail .txt{margin-bottom:44px}.edge{width:48px;margin-left:-24px}.edge::before{left:22.5px}.edge i{width:48px;height:48px;margin-top:-24px}.edge i::before{left:12px}.edge i::after{right:12px}}
+
+.names.three b{transition:opacity .2s}.names.three{overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:16px}.looks3 .under{justify-content:center;margin-top:14px}
+@media(max-width:760px){.crush{position:relative}.crush::before,.crush::after{position:absolute;left:20px;top:12px;font:700 1rem/1.3 var(--head);color:#fff;text-shadow:0 1px 3px #071826}.crush::before{content:"Before"}.crush::after{content:"After";top:calc(50% + 14px)}}
 </style>
+<link rel="stylesheet" href="hand/hand.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><a href="https://gokselkacar.github.io/how-i-work/invoice-check/">The project behind the film</a></div>
+<div class="bar"><a href="https://gokselkacar.github.io/">Goksel Kacaroglu</a><nav aria-label="More"><a href="https://gokselkacar.github.io/films/">All my videos</a><a href="https://gokselkacar.github.io/how-i-work/invoice-check/">The project behind the film</a></nav></div>
 <h1>Twelve</h1>
 <p class="lead">Can you spot the $151.01 mistake that ten automatic checks missed?</p>
 <div class="film"><video controls playsinline preload="none" poster="media/poster.webp" aria-label="Twelve, a 66-second film with sound">
@@ -82,29 +129,42 @@ figcaption{margin-top:12px;font-size:1rem;color:var(--soft)}
 <p>A brass machine makes ten checks. It looks only at the printed 12s, with the pencil note right below them, and stamps "Checks passed". A large brass sign says "Eight AI models. Same papers." The camera goes into the pencilled 3 and the world becomes real: nine cartons and three empty places. The pencil shows what the bill should say: 9 cartons, $453.03. A paper strip lights seven of its eight holes, one for each model that caught the mistake. On a board in the bakery stands: "That was one invoice. See how eight AI models did on all 30."</p></details>
 </div></header>
 <main>
-<section class="made"><div class="wrap"><h2>How I made it</h2>
-<article class="part"><div class="txt"><h3>Two ways to read the paper</h3><p>The story uses one case from my test with 30 fictional invoices for a fictional bakery. I compared three looks for the same two moments and couldn't choose between the realistic one and the print in two inks. So the story changed to use both. Ink is what the system reads. When the camera enters the pencil line, we see what happened.</p></div>
-<figure><div class="looks">
-<div><b>Realistic</b><span><img src="media/look1.webp" width="800" height="450" loading="lazy" alt="Realistic look: a stack of cartons falls beside a truck in the rain."><img src="media/note1.webp" width="800" height="450" loading="lazy" alt="Realistic look: the delivery note with the pencil note."></span></div>
-<div><b>Handmade</b><span><img src="media/look2.webp" width="800" height="450" loading="lazy" alt="Handmade look: the same fall, like a small model made of card and string."><img src="media/note2.webp" width="800" height="450" loading="lazy" alt="Handmade look: the same delivery note on green board."></span></div>
-<div><b>Two inks</b><span><img src="media/look3.webp" width="800" height="450" loading="lazy" alt="Two-ink look: the same fall as a print in dark blue and cream, with red."><img src="media/note3.webp" width="800" height="450" loading="lazy" alt="Two-ink look: the same delivery note as a print."></span></div>
-</div><figcaption>The same two moments in each look.</figcaption></figure></article>
-<article class="part"><div class="txt"><h3>A rough film in grey</h3><p>The whole story first ran in grey blocks, with the timing and the sound already in. Light and texture came later. If a scene doesn't work as plain blocks, better pictures won't save it.</p></div>
-<figure><div class="looks">
-<div><b>The unloading</b><span><img src="media/rough1.webp" width="960" height="540" loading="lazy" alt="Rough film: grey blocks in four columns, the last one leaning."><img src="media/now1.webp" width="960" height="540" loading="lazy" alt="The film now: cartons in the rain behind a truck, the last column leaning."></span></div>
-<div><b>The checks</b><span><img src="media/rough2.webp" width="960" height="540" loading="lazy" alt="Rough film: papers on a grey belt under small lamps."><img src="media/now2.webp" width="960" height="540" loading="lazy" alt="The film now: brass frames show three 12s, with the pencil note right below them."></span></div>
-<div><b>The empty places</b><span><img src="media/rough3.webp" width="960" height="540" loading="lazy" alt="Rough film: nine grey blocks and three outlines."><img src="media/now3.webp" width="960" height="540" loading="lazy" alt="The film now: nine cartons and three empty places in warm light."></span></div>
-</div><figcaption>Three moments in the rough film, and the same moments now.</figcaption></figure></article>
-<article class="part"><div class="txt"><h3>The cartons looked fake</h3><p>The first crushed cartons felt a bit fake to me. The cardboard wrinkled like foil. Every carton had the same damage and was still a perfect cube. Now the card folds in large, flat pieces and each carton breaks in its own way. One is torn open, so you can see the flat takeaway boxes inside.</p></div>
-<figure><div class="strip"><div><b>Before</b><img src="media/boxes-before.webp" width="1280" height="720" loading="lazy" alt="Three cube-shaped cartons with small, soft wrinkles at one corner."></div><div><b>After</b><img src="media/boxes-after.webp" width="1280" height="720" loading="lazy" alt="One carton is dented, one is folded in half and one is torn open."></div></div><figcaption>The first crushed cartons and the ones in the film now.</figcaption></figure></article>
-<article class="part"><div class="txt"><h3>Fresh eyes caught the wrong date</h3><p>In the first full version, the order and the invoice carried the date and number of the delivery note. Everyone who worked on the film had missed it. A new AI viewer caught it. Ten times, a viewer that knew nothing about the project watched the film or looked at pictures from it, told the story back and named what was wrong.</p></div>
-<figure><div class="strip"><div><b>Before</b><img src="media/date-before.webp" width="867" height="194" loading="lazy" alt="The invoice says November 24, 2026, and DN-07170, the number of the delivery note."></div><div><b>After</b><img src="media/date-after.webp" width="867" height="194" loading="lazy" alt="The invoice says November 25, 2026, and S1-62786, its own number."></div></div><figcaption>The top of the invoice, before and after the fix.</figcaption></figure></article>
-<article class="part"><div class="txt"><h3>Who did what</h3><p>I used AI for most of the work and no video or picture generator. Every picture comes from code that runs in Blender, a free 3D program.</p></div>
+<section class="check" id="check" aria-labelledby="check-h" data-lamps='[0.567,1.6,2.667,3.667,4.667,5.667,6.633,7.533,8.0,10.0]'>
+<div class="stage"><canvas aria-hidden="true"></canvas>
+<div class="machine" aria-hidden="true"><video muted playsinline preload="none" data-large="media/machine.mp4" data-small="media/machine-s.mp4"></video></div>
+<video class="way" muted playsinline preload="none" data-large="media/way.mp4" data-small="media/way-s.mp4" aria-hidden="true"></video>
+<div class="still" data-src="media/still.webp" data-small="media/still-s.webp"></div>
+<noscript><img class="still on" src="media/still.webp" alt="" width="2560" height="1440"></noscript>
+<div class="head"><h2 id="check-h">Now you check it</h2><p>An order, a delivery note and an invoice. Ten automatic checks pass the invoice. It is still $151.01 too high. Can you find out why?</p></div>
+<div class="pickers" role="group" aria-label="Bring a paper to the front"><button type="button" data-paper="order">Order</button><button type="button" data-paper="note">Delivery note</button><button type="button" data-paper="invoice">Invoice</button></div></div>
+<p class="sr" role="status"></p>
+<div class="foot"><p class="line" aria-live="polite"></p>
+<button type="button" class="hear" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3L10.5 4v12L6 12.5H3z"/><path class="w" d="M13 7.2a4 4 0 010 5.6M15.2 5a7 7 0 010 10"/></svg><span>Turn on the sound</span></button>
+<ol class="ten" aria-label="The ten checks"><li><i></i><span>Known bank account.</span></li><li><i></i><span>Delivery note found.</span></li><li><i></i><span>Freight agreed.</span></li><li><i></i><span>Not paid before.</span></li><li><i></i><span>Item ordered.</span></li><li><i></i><span>Same unit.</span></li><li><i></i><span>Same price.</span></li><li><i></i><span>Not more than ordered.</span></li><li><i></i><span>Not more than delivered.</span></li><li><i></i><span>Total adds up.</span></li></ol>
+<div class="result"><p>Ten checks missed it. The pencil note was right under the printed 12.</p><button type="button" class="plate again">Put the papers back</button></div>
+<details class="papers"><summary>Read the three papers as text</summary><p>Order PO-6122, November 18, 2026. Harrowfen Packaging, for Marlpit Row Bakery. Takeaway box, large: 12 cartons.</p><p>Delivery note DN-07170, November 24, 2026, order PO-6122. Takeaway box, large: 12 cartons. In pencil: 3 cartons crushed. Sent back with the driver.</p><p>Invoice S1-62786, November 25, 2026, order PO-6122. Takeaway box, large: 12 cartons. Total with tax: $604.04. Stamped: Checks passed.</p><p>The papers, the supplier and the bakery are fictional.</p></details></div>
+</section>
+<section class="big looks3"><div class="wrap duo"><h2>Two ways to read the paper</h2><p class="say">The story uses one case from my test with 30 fictional invoices for a fictional bakery. I compared three looks for the same two moments and couldn't choose between the realistic one and the print in two inks. So the story changed to use both. Ink is what the system reads. When the camera enters the pencil line, we see what happened.</p></div>
+<div class="wipe" data-wipe><div class="layer" data-src="media/fall-1" role="img" aria-label="Realistic look: a stack of cartons falls beside a truck in the rain."></div><div class="layer" data-src="media/fall-2" role="img" aria-label="Handmade look: the same fall, like a small model made of card and string."></div><div class="layer" data-src="media/fall-3" role="img" aria-label="Two-ink look: the same fall as a print in dark blue and cream, with red."></div>
+<button type="button" class="edge" role="slider" aria-label="Edge between realistic and handmade" aria-valuemin="0" aria-valuemax="100"><i></i></button><button type="button" class="edge" role="slider" aria-label="Edge between handmade and two inks" aria-valuemin="0" aria-valuemax="100"><i></i></button></div>
+<div class="names three"><b>Realistic</b><b>Handmade</b><b>Two inks</b></div><div class="wrap under"><div class="moments" role="group" aria-label="Choose the moment"><button type="button" aria-pressed="true" data-moment="fall">The fall</button><button type="button" aria-pressed="false" data-moment="note">The note</button></div></div></section>
+<section class="big rough"><div class="wrap duo"><h2>A rough film in grey</h2><p class="say">The whole story first ran in grey blocks, with the timing and the sound already in. Light and texture came later. If a scene doesn't work as plain blocks, better pictures won't save it.</p></div>
+<div class="wipe run"><div class="two" role="img" aria-label="Twelve cartons come off a truck and three of them fall. On the left the rough film in grey blocks, on the right the finished film, at the same moment."><video muted playsinline preload="none" data-large="media/film.mp4" data-small="media/film-s.mp4" aria-hidden="true"></video><video muted playsinline preload="none" data-large="media/rough.mp4" data-small="media/rough-s.mp4" aria-hidden="true"></video></div><button type="button" class="edge" role="slider" aria-label="Move to compare the rough film with the finished film" aria-valuemin="0" aria-valuemax="100"><i></i></button></div>
+<div class="wrap under"><div class="names"><b>Rough film</b><b>The film now</b></div></div></section>
+<section class="big cards"><div class="wrap duo"><h2>The cartons looked fake</h2><p class="say">The first crushed cartons felt a bit fake to me. The cardboard wrinkled like foil. Every carton had the same damage and was still a perfect cube. Now the card folds in large, flat pieces and each carton breaks in its own way. One is torn open, so you can see the flat takeaway boxes inside.</p></div>
+<div class="crush" role="img" aria-label="Before: three cartons fall and stay perfect cubes with small, soft wrinkles at one corner. After: the same fall. One carton is dented, one is folded in half and one is torn open."><video muted playsinline preload="none" data-large="media/crush.mp4" data-small="media/crush-s.mp4" aria-hidden="true"></video></div>
+<div class="wrap under"><div class="names"><b>Before</b><b>After</b></div><label class="time"><span>Drag to let them fall</span><input type="range" min="0" max="1" step="0.001" value="0" aria-label="Move through the fall"></label></div></section>
+<section class="tail"><div class="wrap">
+<article class="txt"><h2>Fresh eyes caught the wrong date</h2><p>In the first full version, the order and the invoice carried the date and number of the delivery note. Everyone who worked on the film had missed it. A new AI viewer caught it. Ten times, a viewer that knew nothing about the project watched the film or looked at pictures from it, told the story back and named what was wrong.</p></article>
+<article class="txt"><h2>Who did what</h2><p>I used AI for most of the work and no video or picture generator. Every picture comes from code that runs in Blender, a free 3D program.</p></article>
 <dl class="who"><div><dt>Me</dt><dd>I started the project and set the standard. I chose the look and one of three pieces of music, and I sent back what felt wrong.</dd></div><div><dt>One AI model, as director</dt><dd>It wrote the story and the briefs, checked the facts and reviewed the pictures.</dd></div><div><dt>Other AI models</dt><dd>They wrote the scene code, made the sound and watched the film with fresh eyes.</dd></div></dl>
-<figure><blockquote class="brief"><p>The most important irony is large. While the lamp for "Not more than delivered." lights, the handwriting fills at least a third of the picture's width, and stays readable on a phone.</p></blockquote><figcaption>One of the briefs, shortened.</figcaption></figure></article>
+<figure><blockquote class="brief"><p>The most important irony is large. While the lamp for "Not more than delivered." lights, the handwriting fills at least a third of the picture's width, and stays readable on a phone.</p></blockquote><figcaption>One of the briefs, shortened.</figcaption></figure>
 </div></section>
 </main>
 <footer class="end"><div class="wrap"><h2>What I learned</h2><p>The film is about a wrong number that all the papers agreed on. My own film had a wrong date on two papers, right in the first two seconds. Only a viewer who didn't know the story saw it.</p>
 <a href="https://gokselkacar.github.io/how-i-work/invoice-check/">See the test: Does this invoice match?</a></div></footer>
+<script src="hand/hand.js" defer></script>
+<script src="page.js" defer></script>
+
 </body>
 </html>

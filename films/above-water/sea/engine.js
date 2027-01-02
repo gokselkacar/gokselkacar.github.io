@@ -1,0 +1,75 @@
+// Runs the sea: waves, ripples, sky, light under water, the picture, the sharp layer. One Sea for one canvas.
+(() => {
+const G = window.SEA_GLSL, TAU = Math.PI * 2;
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function waves(L, lmin, lmax, n, chop, spread, rms, seed, p) {
+  const r = rng(seed), g = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(TAU * r()), w = [], seen = new Set();
+  while (w.length < n) { const lam = Math.exp(Math.log(lmin) + r() * Math.log(lmax / lmin)), a = g() * spread + .6, i = Math.round(L / lam * Math.cos(a)), j = Math.round(L / lam * Math.sin(a)), k = i + ',' + j; if (seen.has(k) || (!i && !j)) continue; seen.add(k); w.push([i, j, (L / Math.hypot(i, j)) ** p * (.6 + .7 * r()), r() * TAU]); }
+  const q = rms / Math.sqrt(w.reduce((s, x) => s + x[2] * x[2], 0) / 2); w.forEach(x => x[2] *= q); return { L, chop, w, flat: new Float32Array(w.flat()) };
+}
+const CASC = [waves(64, 3.2, 40, 64, 1.05, .55, .42, 3, 1.25), waves(8.7, .24, 2.6, 80, .9, .9, .034, 5, 1.05), waves(1.27, .032, .3, 72, .5, 1.4, .003, 9, 1)];
+const om = (i, j, L) => { const K = Math.hypot(i, j) * TAU / L; return Math.sqrt(9.81 * K + .000074 * K ** 3); };
+CASC.forEach(c => c.w.forEach(w => { w.push(om(w[0], w[1], c.L)); }));
+// height of the sea at one place (big waves, and the middle ones when asked)
+const height = (x, z, amp, t, mid) => { let s = 0; const k = TAU / 64; for (const w of CASC[0].w) s += Math.cos(k * (w[0] * x + w[1] * z) - w[4] * t + w[3]) * w[2]; s *= amp[0]; if (mid) { let m = 0; const q = TAU / 8.7, u = .8 * x - .6 * z, v = .6 * x + .8 * z; for (const w of CASC[1].w) m += Math.cos(q * (w[0] * u + w[1] * v) - w[4] * t + w[3]) * w[2]; s += m * amp[1]; } return s; };
+
+class Sea {
+  constructor(canvas, o = {}) { this.canvas = canvas; this.o = o; this.q = 1; this.rip = []; this.cur = 0; this.skyRow = 0; this.skySun = null; this.P = {}; this.src = new Float32Array(24); this.nsrc = 0; this.acc = 0; }
+  async load(base) {
+    const gl = this.gl = this.canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!this.o.keep }); if (!gl) throw new Error('no webgl2');
+    if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('no float targets'); gl.getExtension('OES_texture_float_linear'); const par = gl.getExtension('KHR_parallel_shader_compile');
+    this.va = gl.createVertexArray(); gl.bindVertexArray(this.va); gl.disable(gl.DEPTH_TEST);
+    const list = { wave: [G.VS, G.WAVE], chop: [G.VS, G.CHOP], rip: [G.VS, G.RIP], rips: [G.VS, G.RIPS], cau: [G.CAU_V, G.CAU_F], tra: [G.VS, G.TRA], sky: [G.VS, G.SKY], scene: [G.VS, G.SCENE], ball: [G.BALL_V, G.BALL_F], down: [G.VS, G.DOWN], up: [G.VS, G.UP], post: [G.VS, G.POST], art: [G.VS, G.ARTP] };
+    const S = {}; const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+    for (const n in list) { const p = gl.createProgram(), a = sh(gl.VERTEX_SHADER, list[n][0]), b = sh(gl.FRAGMENT_SHADER, list[n][1]); gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p); S[n] = [p, a, b]; await new Promise(f => setTimeout(f)); }
+    for (const n in S) { const [p, a, b] = S[n]; if (par) while (!gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR)) { await new Promise(f => setTimeout(f, 16)); if (gl.isContextLost()) throw new Error('lost'); }
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(n + ' ' + (gl.getShaderInfoLog(a) || '') + (gl.getShaderInfoLog(b) || '') + gl.getProgramInfoLog(p));
+      const u = {}, c = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < c; i++) { const x = gl.getActiveUniform(p, i); u[x.name.replace('[0]', '')] = { l: gl.getUniformLocation(p, x.name), t: x.type, n: x.size }; } this.P[n] = { p, u }; await new Promise(f => setTimeout(f)); }
+    const img = async u => createImageBitmap(await (await fetch(base + u)).blob(), { colorSpaceConversion: 'none' });
+    const [ga, wo] = await Promise.all([img('glyphs.png'), img('words.png')]); this.glyph = this.upload(ga); this.words = this.upload(wo);
+    // noise, one table for all
+    { const n = 256, r = rng(77), d = new Uint8Array(n * n); for (let i = 0; i < d.length; i++) d[i] = r() * 256; const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, n, n, 0, gl.RED, gl.UNSIGNED_BYTE, d); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_2D, a, b); this.noise = { t, w: n, h: n }; }
+    this.curveT = this.tex(256, 1, gl.R32F, 0, 0, gl.getExtension('OES_texture_float_linear') ? 1 : 0); this.curveF = new Float32Array(256);
+    const N = this.o.waves || 256; this.R = {}; for (let i = 0; i < 3; i++) { this.R['d' + i] = this.fbo(this.tex(N, N, gl.RGBA32F, 1, 0, 1)); this.R['c' + i] = this.fbo(this.tex(N, N, gl.RGBA16F, 1, 1), this.tex(N, N, gl.RGBA16F, 1, 1)); }
+    const M = 384; this.rip = [0, 1].map(() => this.fbo(this.tex(M, M, gl.RGBA32F, 0, 0, 1))); for (const r of this.rip) { this.to(r); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); } this.R.rips = this.fbo(this.tex(M, M, gl.RGBA16F, 0, 1));
+    const sm = this.o.small; this.R.cau = this.fbo(this.tex(sm ? 384 : 768, sm ? 384 : 768, gl.RGBA16F, 0, 1)); this.cg = sm ? 130 : 230; this.R.tra = this.fbo(this.tex(64, 512, gl.RGBA16F, 0, 0)); this.R.sky = this.fbo(this.tex(sm ? 768 : 1792, sm ? 256 : 512, gl.RGBA16F, 0, 1)); if (!this.o.bare) this.R.art = this.fbo(this.tex(2048, 1152, gl.RGBA16F, 0, 1));
+    this.to(this.R.tra); this.use('tra', {}); this.tri(); this.steps = sm ? 16 : 22; this.vol = sm ? 6 : 9;
+    this.win = [-3.84, -1.7, 7.68, 0]; this.map = [-3.2, -3.4, 6.4, 6.4]; this.artR = [-1.95, -1.05, 3.9, 2.6];
+  }
+  tex(w, h, f, wrap, mip, lin = 1) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, mip ? Math.floor(Math.log2(Math.max(w, h))) + 1 : 1, f, w, h); const m = lin ? gl.LINEAR : gl.NEAREST, c = wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE; for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : m], [gl.TEXTURE_MAG_FILTER, m], [gl.TEXTURE_WRAP_S, c], [gl.TEXTURE_WRAP_T, c]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return { t, w, h }; }
+  upload(im) { const gl = this.gl, t = this.tex(im.width, im.height, gl.R8, 0, 1); gl.bindTexture(gl.TEXTURE_2D, t.t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RED, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); return t; }
+  fbo(...ts) { const gl = this.gl, f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); ts.forEach((x, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, x.t, 0)); gl.drawBuffers(ts.map((_, i) => gl.COLOR_ATTACHMENT0 + i)); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('target'); return { f, w: ts[0].w, h: ts[0].h, ts }; }
+  to(F) { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, F ? F.f : null); gl.viewport(0, 0, F ? F.w : this.canvas.width, F ? F.h : this.canvas.height); }
+  tri() { this.gl.drawArrays(this.gl.TRIANGLES, 0, 3); }
+  mips(t) { const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, t.t); gl.generateMipmap(gl.TEXTURE_2D); }
+  use(n, o, ts) { const gl = this.gl, P = this.P[n]; gl.useProgram(P.p); let k = 0; for (const a in ts || {}) { const q = P.u[a]; if (!q || !ts[a]) continue; gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, ts[a].t); gl.uniform1i(q.l, k++); }
+    for (const a in o) { const q = P.u[a]; if (!q) continue; const v = o[a]; switch (q.t) { case gl.FLOAT: gl.uniform1f(q.l, v); break; case gl.FLOAT_VEC2: gl.uniform2fv(q.l, v); break; case gl.FLOAT_VEC3: gl.uniform3fv(q.l, v); break; case gl.FLOAT_VEC4: gl.uniform4fv(q.l, v); break; case gl.INT: gl.uniform1i(q.l, v); } } }
+  size(w, h, scale) { // w, h: real pixels of the canvas; scale: share of them the sea itself is worked out for
+    const gl = this.gl; w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h)); if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+    const a = Math.max(2, Math.round(w * scale)), b = Math.max(2, Math.round(h * scale)); if (this.R.main && this.R.main.w === a && this.R.main.h === b) return; const kill = F => F && F.ts.forEach(t => gl.deleteTexture(t.t)); kill(this.R.main); kill(this.R.main2); (this.R.b || []).forEach(x => x.forEach(kill));
+    this.R.main = this.fbo(this.tex(a, b, gl.RGBA16F, 0, 0)); this.R.main2 = this.fbo(this.tex(a, b, gl.RGBA16F, 0, 0)); this.R.b = []; let x = a, y = b; for (let i = 0; i < 6; i++) { x = Math.ceil(x / 2); y = Math.ceil(y / 2); this.R.b.push([this.fbo(this.tex(x, y, gl.RGBA16F, 0, 0)), this.fbo(this.tex(x, y, gl.RGBA16F, 0, 0))]); } }
+  push(x, z, r, f) { if (this.nsrc < 6) { this.src.set([x, z, r, f], this.nsrc * 4); this.nsrc++; } }
+  // s: everything about this moment
+  draw(s, dt) {
+    const gl = this.gl, R = this.R; gl.bindVertexArray(this.va); gl.disable(gl.BLEND);
+    for (let i = 0; i < 3; i++) { const c = CASC[i]; this.to(R['d' + i]); this.use('wave', { uL: c.L, uTime: s.time, uAmp: s.amp[i], uChop: c.chop, uN: c.w.length, uW: c.flat }); this.tri(); this.to(R['c' + i]); this.use('chop', { uL: c.L }, { uD: R['d' + i].ts[0] }); this.tri(); this.mips(R['c' + i].ts[0]); this.mips(R['c' + i].ts[1]); }
+    this.acc = Math.min(4, this.acc + dt * 120); while (this.acc >= 1) { this.acc--; this.to(this.rip[1 - this.cur]); this.use('rip', { uWin: this.win, uDt: 1 / 120, uSrc: this.src }, { uS: this.rip[this.cur].ts[0] }); this.tri(); this.cur = 1 - this.cur; } this.src.fill(0); this.nsrc = 0; this.to(R.rips); this.use('rips', { uWin: this.win }, { uS: this.rip[this.cur].ts[0] }); this.tri(); this.mips(R.rips.ts[0]);
+    // the sky only as far as it changed
+    const z = this.skySun, far = !z || Math.hypot(z[0] - s.sun[0], z[1] - s.sun[1], z[2] - s.sun[2]) > .0004; this.odd = !this.odd; const skip = far && z && this.odd && Math.hypot(z[0] - s.sun[0], z[1] - s.sun[1], z[2] - s.sun[2]) < .25; if (!skip) { this.to(R.sky); const slice = far ? 1 : 12; if (slice > 1) { const h = Math.ceil(R.sky.h / slice); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, this.skyRow * h, R.sky.w, h); } else { this.skySun = s.sun.slice(); this.skyRow = 0; }
+    this.use('sky', { uSun: s.sun, uCl: s.cloud }, { uTra: R.tra.ts[0], uNoise: this.noise }); this.tri(); gl.disable(gl.SCISSOR_TEST); if (slice === 1 || this.skyRow === slice - 1) this.mips(R.sky.ts[0]); this.skyRow = (this.skyRow + 1) % 12; }
+    if (skip && this.lit0) Object.assign(s, this.lit0); else this.lit0 = { exp: s.exp, sunE: s.sunE, ambE: s.ambE }; // the light waits for its sky, or the picture flickers while the sun races
+    const W = { uC1: R.c0.ts[0], uC2: R.c1.ts[0], uC3: R.c2.ts[0], uRip: R.rips.ts[0] }, L = CASC.map(c => c.L);
+    this.to(R.cau); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (s.key[1] > -.01) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); this.use('cau', { uWin: this.win, uMap: this.map, uSun: s.key, uL: L, uG: this.cg }, W); gl.drawArrays(gl.TRIANGLES, 0, this.cg * this.cg * 6); gl.disable(gl.BLEND); } this.mips(R.cau.ts[0]);
+    const cam = { uC: s.C, uF: s.F, uX: s.X, uY: s.Y, uTan: s.tan, uNear: s.near, uRes: [R.main.w, R.main.h] }, lit = { uSun: s.key, uSunE: s.sunE, uAmb: s.ambE, uMap: this.map, uTurb: s.turb, uInvE: 1 / s.exp, uTime: s.time }, art = { uShow: s.show ? 1 : 0, uDom: s.dom, uDot: s.dot, uSign: s.sign, uTxt: s.txt, uTx2: s.tx2, uHand: s.hand, uTone: s.tone, uStk: s.stk }, words = { uW1: s.w1, uW2: s.w2, uWA: s.wa }, T = { uSky: R.sky.ts[0], uCau: R.cau.ts[0], uNoise: this.noise, uGlyph: this.glyph, uWords: this.words, uCurve: this.curveT };
+    if (s.show) { gl.bindTexture(gl.TEXTURE_2D, this.curveT.t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 256, 1, gl.RED, gl.FLOAT, this.curveF); this.to(R.art); this.use('art', { ...art, uArtR: this.artR, uTime: s.time }, T); this.tri(); this.mips(R.art.ts[0]); }
+    this.to(R.main); this.use('scene', { ...cam, ...lit, ...words, uTone: s.tone, uShow: s.show ? 1 : 0, uL: L, uBand: s.band, uWin: this.win, uArtR: this.artR, uPose: s.pose, uMode: [s.mode[0], s.mode[1], s.mode[2] * R.main.w], uFoamK: s.foam, uSteps: this.steps, uVol: this.vol, uGlow: s.glow }, { ...T, ...W, uFoam: R.c0.ts[1], uFoam2: R.c1.ts[1], uArt: R.art && R.art.ts[0] }); this.tri();
+    let A = R.main.ts[0]; if (s.nb) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, R.main.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, R.main2.f); gl.blitFramebuffer(0, 0, R.main.w, R.main.h, 0, 0, R.main.w, R.main.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); this.to(R.main2); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); this.use('ball', { ...cam, ...lit, uB: s.balls }, { ...T, uDep: R.main.ts[0] }); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, s.nb); gl.disable(gl.BLEND); A = R.main2.ts[0]; }
+    let src = A; for (const b of R.b) { this.to(b[0]); this.use('down', {}, { uS: src }); this.tri(); src = b[0].ts[0]; } for (let i = R.b.length - 2; i >= 0; i--) { this.to(R.b[i][1]); this.use('up', {}, { uS: i === R.b.length - 2 ? R.b[i + 1][0].ts[0] : R.b[i + 1][1].ts[0], uB: R.b[i][0].ts[0] }); this.tri(); }
+    this.to(null); this.use('post', { ...cam, uRes: [this.canvas.width, this.canvas.height], ...lit, ...words, ...art, uPose: s.pose, uExp: s.exp, uBloom: s.bloom, uDrops: s.drops, uDropT: s.dropT, uKeep: s.keep || [9, 9, 0, 0], uFade: s.fade, uWB: s.wb, uEdge: s.mode[3] ? s.mode[2] * this.canvas.width : -1 }, { ...T, uA: A, uBl: R.b[0][1].ts[0] }); this.tri();
+  }
+  probe(s) { // for making the light table once: sky light and sun colour
+    const gl = this.gl, R = this.R; this.to(R.sky); this.use('sky', { uSun: s.sun, uCl: s.cloud }, { uTra: R.tra.ts[0], uNoise: this.noise }); this.tri(); const d = new Float32Array(R.sky.w * R.sky.h * 4); gl.readPixels(0, 0, R.sky.w, R.sky.h, gl.RGBA, gl.FLOAT, d); const o = [0, 0, 0], W = R.sky.w, H = R.sky.h; let n = 0; for (let y = 0; y < H; y += 2) { const e = (y / H) ** 2 * Math.PI / 2, w = (y / H) * Math.cos(e) * Math.sin(e + .25); for (let x = 0; x < W; x += 4) { const i = (y * W + x) * 4; o[0] += d[i] * w; o[1] += d[i + 1] * w; o[2] += d[i + 2] * w; n += w; } } this.to(R.tra); const t = new Float32Array(64 * 512 * 4); gl.readPixels(0, 0, 64, 512, gl.RGBA, gl.FLOAT, t); const i = Math.round((s.sun[1] + .35) / 1.35 * 512 - .5) * 64 * 4 + 4; return { amb: o.map(x => x / n), sun: [t[i], t[i + 1], t[i + 2]] }; }
+  end() { const e = this.gl && this.gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
+}
+window.Sea = Sea; window.SEA = { height, CASC };
+})();
