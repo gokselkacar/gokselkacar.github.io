@@ -268,6 +268,7 @@ thead th { font-size: .9375rem; color: var(--soft); }
 .film { display: grid; grid-template: "v t" 1fr "v w" auto "v f" auto "v u" auto "v l" 1fr / minmax(0, 1.72fr) minmax(0, 1fr); column-gap: 48px; margin-top: 20px; padding: 0 44px 0 0; background: #071826; color: #f3e2bd; border-radius: 4px; overflow: hidden; }
 .say { margin-top: 8px; color: var(--soft); text-wrap: pretty; }
 .film + .film { margin-top: 28px; }
+.all-videos { margin-top: 24px; font-size: 1.1875rem; } .all-videos .go { gap: 10px; } .all-videos svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* Each film card takes a dark colour from its own film. The default is dark blue. */
 .film[aria-labelledby="two-wishes"] { background: #35100e; }
 .film[aria-labelledby="twelve"] { background: #2a1a12; }
@@ -1032,14 +1033,7 @@ footer { margin-top: 26px; }
   <p class="uses">Made with Manim, HyperFrames, Remotion, Three.js, Blender and AI</p>
   <div class="links"><a class="go" href="films/five-ways/">Watch the film</a></div>
 </article>
-<article class="film item" aria-labelledby="up-one-dollar">
-  <h3 id="up-one-dollar">Up one dollar<svg class="to" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></h3>
-  <div class="screen"><video muted playsinline preload="none" poster="films/up-one-dollar/media/roll.webp" src="films/up-one-dollar/media/roll.mp4" data-once aria-hidden="true" tabindex="-1"></video><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg>0:56</span></div>
-  <p class="what">A 56-second film about a simulated option trade</p>
-  <p class="found">I guessed right. The stock rose to $101. Why did my option lose value?</p>
-  <p class="uses">Made with Blender, Python, JavaScript and AI, including the sound.</p>
-  <div class="links"><a class="go" href="films/up-one-dollar/">Watch the film</a><a class="code" href="https://github.com/gokselkacar/selected-products/blob/main/products/options-master.md">See the project</a></div>
-</article>
+  <p class="links all-videos"><a class="go" href="films/">See all videos<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a></p>
 </section>
 
 <section class="flow" aria-labelledby="workflow">
